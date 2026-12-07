@@ -390,7 +390,7 @@ A design refresh lives at `/v2/` beside the live site, for the owner to review
 before anything replaces the current pages. Nothing outside `public/v2/` and
 `scripts/build-v2.py` changed.
 
-- New logo: a crown drawn as a roofline over an arched door (`public/v2/brand/mark.svg`),
+- New logo: a crown whose top forms the R of Reign, over an arched door (`public/v2/brand/mark.svg`),
   with a favicon that flips for dark mode and PNG icons at 32/180/192/512.
 - Layout on the gilbertanderson.com design system: display headline with accent
   and warm words, mono kickers, hairlines instead of shadows, ink primary buttons.
