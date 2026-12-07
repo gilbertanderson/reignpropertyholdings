@@ -381,3 +381,25 @@ results, if you want to dig:
 ```
 ~/.claude/projects/-Users-gilbertanderson-Development/7a56dec6-ca24-4e17-9e09-7e356403d896/subagents/workflows/wf_ba53c9ca-b7f/journal.jsonl
 ```
+
+---
+
+## Design v2 preview (/v2/), 2026-12-07
+
+A design refresh lives at `/v2/` beside the live site, for the owner to review
+before anything replaces the current pages. Nothing outside `public/v2/` and
+`scripts/build-v2.py` changed.
+
+- New logo: a crown whose top forms the R of Reign, over an arched door (`public/v2/brand/mark.svg`),
+  with a favicon that flips for dark mode and PNG icons at 32/180/192/512.
+- Layout on the gilbertanderson.com design system: display headline with accent
+  and warm words, mono kickers, hairlines instead of shadows, ink primary buttons.
+- Flow is renter-first: header Apply button and Resident login on every page, a
+  featured open listing in the hero, a five-step path that deep-links into the
+  apply page, a sticky step rail on apply, and a "one TurboTenant account" map.
+- Property, about and contact content is lifted from the live pages by
+  `scripts/build-v2.py`, so no property fact was retyped. Re-run it after
+  editing a live page.
+- `/v2/` pages are `noindex` with canonicals to the live pages.
+- Open: promoting v2 to the root (and swapping the root favicon/manifest) waits
+  for the owner's go-ahead.

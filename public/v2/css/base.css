@@ -1,0 +1,1520 @@
+/* Reign Property Holdings — shared styles */
+
+:root {
+  --blue-600: #0B63CE;
+  --blue-700: #094FA6;
+  --blue-50: #EAF1FB;
+  --ink-900: #111214;
+  --ink-700: #34352F;
+  --ink-500: #5A5B55;
+  --ink-300: #8C8B84;
+  --line: #DBDAD3;
+  --bg: #FAFAF7;
+  --bg-alt: #EFEEE9;
+  --radius: 12px;
+  --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.06), 0 1px 3px rgba(16, 24, 40, 0.08);
+  --shadow-md: 0 4px 10px rgba(16, 24, 40, 0.08), 0 2px 4px rgba(16, 24, 40, 0.06);
+  --shadow-lg: 0 12px 28px rgba(16, 24, 40, 0.14);
+  --container: 1180px;
+
+  /* Raised surfaces — cards, header, inputs. Split out from --bg so dark mode
+     can lift them off the page background rather than painting everything flat. */
+  --surface: #FFFFFF;
+  --status-ok-bg: #eafaf0;
+  --status-ok-line: #b7ebc9;
+  --status-ok-ink: #146c3f;
+  --status-bad-bg: #fdecec;
+  --status-bad-line: #f5c2c2;
+  --status-bad-ink: #a12626;
+
+  /* Gilbert Anderson design system (gilbertanderson.com/storybook/).
+     Values mirror its tokens.json; that file wins where they differ. */
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --radius-sm: 4px;
+  --touch: 44px;
+  --cta: 52px;
+  --on-ink: #FAFAF7;
+  --warm: #BF7300;
+  /* Fixed dark panel (hero overlay, CTA band, footer): ink in light mode,
+     a raised surface in dark mode so it still separates from the page. */
+  --panel: #111214;
+  --panel-line: rgba(255, 255, 255, 0.12);
+
+  color-scheme: light;
+}
+
+/* Dark theme.
+   Three states: with no data-theme attribute the OS setting decides, and an
+   explicit data-theme on <html> overrides it in either direction. The media
+   query is guarded against data-theme="light" so choosing light on a
+   dark-set OS actually holds. Only tokens are redefined — every rule below
+   this block styles both themes. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --blue-600: #6CB2FF;
+    --blue-700: #9CCBFF;
+    --blue-50: #14233A;
+    --ink-900: #ECECEA;
+    --ink-700: #CACAC5;
+    --ink-500: #A9A9A3;
+    --ink-300: #75756F;
+    --line: #2B2D31;
+    --bg: #101113;
+    --bg-alt: #16171A;
+    --surface: #1A1B1E;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4), 0 1px 3px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 10px rgba(0, 0, 0, 0.45), 0 2px 4px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.55);
+    --status-ok-bg: #10281a;
+    --status-ok-line: #1f5236;
+    --status-ok-ink: #7ee0a6;
+    --status-bad-bg: #2b1416;
+    --status-bad-line: #5c2429;
+    --status-bad-ink: #f5a6a6;
+    --on-ink: #101113;
+    --warm: #FFC266;
+    --panel: #1A1B1E;
+    --panel-line: #2B2D31;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --blue-600: #6CB2FF;
+  --blue-700: #9CCBFF;
+  --blue-50: #14233A;
+  --ink-900: #ECECEA;
+  --ink-700: #CACAC5;
+  --ink-500: #A9A9A3;
+  --ink-300: #75756F;
+  --line: #2B2D31;
+  --bg: #101113;
+  --bg-alt: #16171A;
+  --surface: #1A1B1E;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4), 0 1px 3px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 10px rgba(0, 0, 0, 0.45), 0 2px 4px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.55);
+  --status-ok-bg: #10281a;
+  --status-ok-line: #1f5236;
+  --status-ok-ink: #7ee0a6;
+  --status-bad-bg: #2b1416;
+  --status-bad-line: #5c2429;
+  --status-bad-ink: #f5a6a6;
+  --on-ink: #101113;
+  --warm: #FFC266;
+  --panel: #1A1B1E;
+  --panel-line: #2B2D31;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+/* A `display` set by any class (e.g. .btn's `display: inline-flex`) wins a
+   cascade tie against the UA stylesheet's `[hidden] { display: none }` —
+   same specificity, author sheet loads after the UA one. Discovered when
+   `.hidden = true` on a `.btn` element silently did nothing. This makes the
+   hidden attribute unconditional everywhere, matching what every call site
+   in this codebase already assumes it does. */
+[hidden] { display: none !important; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--ink-900);
+  background: var(--bg);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; display: block; }
+
+a { color: inherit; text-decoration: none; }
+
+.container {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Phones get 16px gutters instead of 24px. On a 360px screen the wider pair
+   spends 48px — 13% of the viewport — before any content starts, and the
+   sidebar's email address is the one string on the site with no slack to give
+   up (see .sidebar-contact-item below). 16px is the standard mobile gutter. */
+@media (max-width: 480px) {
+  .container { padding: 0 16px; }
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  font-family: inherit;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 0.05s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+  white-space: nowrap;
+}
+
+.btn:active { transform: translateY(1px); }
+
+/* 508 Avenue E has no furnished-stay listing (see functions/_shared/stays.js),
+   so its Book button is a real <button disabled> rather than a link to a
+   #stays section that doesn't exist there. */
+.btn:disabled,
+.btn.is-disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.btn-primary {
+  background: var(--blue-600);
+  color: #fff;
+  box-shadow: var(--shadow-sm);
+}
+.btn-primary:hover { background: var(--blue-700); }
+
+.btn-outline {
+  background: var(--surface);
+  color: var(--ink-900);
+  border-color: var(--line);
+}
+.btn-outline:hover { border-color: var(--ink-300); background: var(--bg-alt); }
+
+.btn-white {
+  /* Always sits on the dark CTA band, so ground and ink are both fixed:
+     --blue-700 lightens in dark mode and would go pale-on-white. */
+  background: #fff;
+  color: #111214;
+}
+.btn-white:hover { background: var(--blue-50); }
+
+.btn-block { width: 100%; }
+.btn-lg { padding: 14px 28px; font-size: 1rem; }
+.btn-sm { padding: 8px 16px; font-size: 0.85rem; }
+
+/* ---------- Top nav ---------- */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: -0.01em;
+  color: var(--ink-900);
+  white-space: nowrap;
+}
+
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: var(--ink-900);
+  color: var(--on-ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1rem;
+}
+
+.brand-sub {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-500);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.nav-links a {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--ink-700);
+  padding: 8px 0;
+  border-bottom: 2px solid transparent;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--blue-700);
+  border-bottom-color: var(--blue-600);
+}
+
+.nav-cta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+}
+.nav-toggle span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--ink-900);
+  margin: 5px 0;
+}
+
+/* The links carry their own 12px of vertical padding, so the panel adds none
+   of its own — stacking both put the first item's text 25px below the divider
+   and the last item's 32px above the panel's bottom edge, top- and
+   bottom-heavy and uneven with each other. With the panel at 0, each end is
+   an even 12px.
+   The sides are set here rather than left to .container (this element carries
+   both classes): a bare `padding` shorthand overrode the container's 24px
+   inset, so the links sat flush against the screen edge while the brand above
+   them stayed inset. */
+.mobile-panel {
+  display: none;
+  border-top: 1px solid var(--line);
+  padding: 0 24px;
+}
+.mobile-panel a {
+  display: block;
+  /* No side padding: the 24px above is the inset, so the link text lines up
+     with the brand instead of sitting 4px inside it. */
+  padding: 12px 0;
+  font-weight: 600;
+  color: var(--ink-700);
+  border-bottom: 1px solid var(--line);
+}
+.mobile-panel a:last-child {
+  border-bottom: none;
+}
+.mobile-panel.open { display: block; }
+
+@media (max-width: 860px) {
+  .nav-links { display: none; }
+  .nav-toggle { display: block; }
+}
+
+@media (max-width: 480px) {
+  .nav-cta .btn-primary { display: none; }
+}
+
+@media (max-width: 480px) {
+  /* Keep the full "Reign Property Holdings" and drop only the location
+     sub-line. The mark is a logo tile, not an inline letter, so trimming the
+     word "Reign" just reads as "R Property Holdings". Scoped to the header:
+     the original unscoped rule also blanked the footer's brand text. */
+  .site-header .brand-sub { display: none; }
+  .site-header .brand { font-size: 0.95rem; }
+  .brand-mark { width: 34px; height: 34px; font-size: 1rem; }
+}
+
+/* Very narrow phones: let the name wrap rather than overflow the bar. */
+@media (max-width: 360px) {
+  .site-header .brand { font-size: 0.88rem; white-space: normal; }
+}
+
+/* ---------- Hero ---------- */
+
+/* Homepage hero. The image lives here rather than in an inline style so the
+   media query below can hand phones a smaller file — an inline
+   background-image outranks any stylesheet rule, which made that impossible
+   while it sat on the element. Each image-set is preceded by a plain url()
+   fallback for browsers that don't parse image-set. */
+.hero {
+  position: relative;
+  color: #fff;
+  padding: 110px 0 90px;
+  background-size: cover;
+  background-position: center;
+  background-color: var(--panel);
+  background-image: url('../images/properties/1332-tricou/exterior-front.jpg');
+  background-image: image-set(
+    url('../images/properties/1332-tricou/exterior-front-1600.webp') type('image/webp'),
+    url('../images/properties/1332-tricou/exterior-front.jpg') type('image/jpeg')
+  );
+}
+
+@media (max-width: 700px) {
+  .hero {
+    background-image: url('../images/properties/1332-tricou/exterior-front.jpg');
+    background-image: image-set(
+      url('../images/properties/1332-tricou/exterior-front-800.webp') type('image/webp'),
+      url('../images/properties/1332-tricou/exterior-front.jpg') type('image/jpeg')
+    );
+  }
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(17, 18, 20, 0.70) 0%, rgba(17, 18, 20, 0.80) 60%, rgba(17, 18, 20, 0.92) 100%);
+}
+
+.hero-inner { position: relative; z-index: 1; }
+
+.eyebrow {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 4.2vw, 3.3rem);
+  line-height: 1.12;
+  margin: 0 0 18px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  max-width: 720px;
+}
+
+.hero p.lead {
+  font-size: 1.15rem;
+  color: rgba(255, 255, 255, 0.86);
+  max-width: 560px;
+  margin: 0 0 34px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 40px;
+  margin-top: 56px;
+  flex-wrap: wrap;
+}
+
+.hero-stat strong {
+  display: block;
+  font-size: 1.8rem;
+  font-weight: 800;
+}
+.hero-stat span {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* ---------- Page header (non-home hero) ---------- */
+
+.page-header {
+  background: var(--bg-alt);
+  border-bottom: 1px solid var(--line);
+  padding: 48px 0;
+}
+.page-header h1 {
+  margin: 0 0 8px;
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.page-header p {
+  color: var(--ink-500);
+  margin: 0;
+  max-width: 640px;
+}
+.breadcrumb {
+  font-size: 0.85rem;
+  color: var(--ink-500);
+  margin-bottom: 14px;
+}
+.breadcrumb a { color: var(--blue-700); font-weight: 600; }
+
+/* ---------- Sections ---------- */
+
+section { padding: 72px 0; }
+.section-tight { padding: 48px 0; }
+.section-alt { background: var(--bg-alt); }
+
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 36px;
+  flex-wrap: wrap;
+}
+
+.section-head h2 {
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  font-weight: 800;
+  margin: 0 0 6px;
+  letter-spacing: -0.01em;
+}
+.section-head p {
+  color: var(--ink-500);
+  margin: 0;
+  max-width: 560px;
+}
+
+.kicker {
+  color: var(--blue-700);
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  display: block;
+}
+
+/* ---------- Value grid ---------- */
+
+.value-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.value-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 28px;
+}
+
+.value-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: var(--blue-50);
+  color: var(--blue-700);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+  font-size: 1.3rem;
+}
+
+.value-card h3 {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+.value-card p {
+  margin: 0;
+  color: var(--ink-500);
+  font-size: 0.94rem;
+}
+
+.mission-grid { grid-template-columns: 1.3fr 1fr; }
+
+@media (max-width: 860px) {
+  .value-grid { grid-template-columns: 1fr; }
+}
+
+/* ---------- Property cards ---------- */
+
+.property-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+}
+
+@media (max-width: 780px) {
+  .property-grid { grid-template-columns: 1fr; }
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-3px);
+}
+
+.card-photo {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--bg-alt);
+}
+.card-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: rgba(20, 24, 30, 0.78);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: 999px;
+  letter-spacing: 0.02em;
+}
+
+.card-photo-count {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  background: rgba(20, 24, 30, 0.72);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+/* Vertical padding is symmetric. It used to run 20px top / 24px bottom, which
+   left the Book/Rent row sitting on more air than the specs row at the top —
+   the card read as bottom-heavy once that row replaced the single link. */
+.card-body {
+  padding: 20px 22px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Every block below sets both margins explicitly, so the card's rhythm is
+   readable in one place rather than emerging from defaults:
+   20 (body) · 10 · 12 · 12 · 16 (tags→footer) · 16 (footer gap) · 20 (body).
+   Specs and address stay a tight 10px pair; the status line gets an equal
+   12px on each side instead of the old 14-above/10-below, which pulled it
+   toward the tags and away from the address it belongs with. */
+.card-specs {
+  display: flex;
+  gap: 16px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin: 0 0 10px;
+  color: var(--ink-900);
+}
+.card-specs span { font-weight: 400; color: var(--ink-500); font-size: 0.85rem; margin-left: 4px; }
+
+.card-address {
+  color: var(--ink-700);
+  font-size: 0.95rem;
+  margin: 0 0 12px;
+}
+
+/* Furnished-stay availability on a card, filled in by main.js from
+   /api/availability. Hidden until there's a real date to show. */
+.card-availability {
+  margin: 0 0 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--blue-700);
+}
+
+.card-tags {
+  display: flex;
+  gap: 8px;
+  margin: 0 0 16px;
+  flex-wrap: wrap;
+}
+
+.tag {
+  background: var(--bg-alt);
+  border: 1px solid var(--line);
+  color: var(--ink-700);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 999px;
+}
+
+.card-footer {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.card-footer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.card-footer-actions {
+  display: flex;
+  gap: 8px;
+}
+.card-footer-actions .btn { flex: 1; }
+
+.card-link {
+  font-weight: 700;
+  color: var(--blue-700);
+  font-size: 0.92rem;
+}
+.card-link:hover { text-decoration: underline; }
+
+/* ---------- Property detail ---------- */
+
+/* Main photo with a compact thumbnail strip beneath it. The strip flows as
+   columns rather than a fixed side column, so a listing with 8 photos takes
+   no more vertical room than one with 4 — the old 2-up layout let the
+   aspect-ratio'd thumbs outgrow the main image and leave dead space below it. */
+.gallery {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+/* Height is set directly rather than via aspect-ratio + max-height: that pair
+   shrinks the element's WIDTH to preserve the ratio once the height clamps,
+   which leaves dead space to the right. A clamped height keeps the photo
+   full-bleed at every viewport while capping how tall it can get. */
+/* The hero shows each photo whole, at its own aspect ratio.
+   It used to be a fixed-height box with object-fit: cover, which cropped 36%
+   off the height of every listing photo — rooflines and ceilings got cut and
+   the result looked tighter and softer than the same photo on Zillow. The
+   trade-off accepted here is that the page height shifts a little when
+   switching photos, which is how the listing portals do it too. */
+.gallery-main {
+  background: var(--bg-alt);
+  border-radius: 12px;
+  overflow: hidden;
+  line-height: 0;
+}
+.gallery-main img { width: 100%; height: auto; display: block; }
+
+/* Airbnb-style strip: one horizontal row of fixed-size tiles you can swipe. */
+.gallery-thumbs {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  gap: 8px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 2px 2px 6px;
+  margin: 0 -2px;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: 2px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(15, 23, 42, 0.25) transparent;
+}
+
+.gallery-thumbs::-webkit-scrollbar {
+  height: 6px;
+}
+
+.gallery-thumbs::-webkit-scrollbar-thumb {
+  background: rgba(15, 23, 42, 0.2);
+  border-radius: 999px;
+}
+
+/* Room groups preserve photo order without forcing extra rows. */
+.gallery-thumb-group {
+  display: contents;
+}
+
+.gallery-thumbs button {
+  flex: 0 0 auto;
+  width: 88px;
+  height: 66px;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--bg-alt);
+  scroll-snap-align: start;
+  opacity: 0.72;
+  transition: opacity 0.15s ease, box-shadow 0.15s ease;
+  box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.1);
+}
+.gallery-thumbs button:hover { opacity: 0.92; }
+.gallery-thumbs button img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.gallery-thumbs button.active {
+  opacity: 1;
+  box-shadow: inset 0 0 0 2px var(--ink-900);
+}
+
+@media (min-width: 781px) {
+  .gallery-thumbs button {
+    width: 96px;
+    height: 72px;
+  }
+}
+
+.detail-layout {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 48px;
+  align-items: start;
+  margin-top: 40px;
+}
+.detail-layout > * { min-width: 0; }
+
+@media (max-width: 900px) {
+  /* Stacked, the 48px column gap becomes a row gap and lands on top of the
+     last section's own 36px bottom margin — 84px of dead space between the
+     content and the sidebar card. Drop the doubled-up margin and tighten the
+     gap to one deliberate step. */
+  .detail-layout { grid-template-columns: 1fr; gap: 32px; }
+  .detail-layout > div > .detail-section:last-child { margin-bottom: 0; }
+}
+
+.detail-title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.detail-title-row h1 {
+  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+  font-weight: 800;
+  margin: 0;
+}
+
+.detail-address {
+  color: var(--ink-500);
+  font-size: 1.02rem;
+  margin-bottom: 22px;
+}
+
+.spec-strip {
+  display: flex;
+  gap: 28px;
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+}
+
+.spec-strip div strong {
+  display: block;
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+.spec-strip div span {
+  font-size: 0.82rem;
+  color: var(--ink-500);
+}
+
+.detail-section { margin-bottom: 36px; }
+.detail-section h2 {
+  font-size: 1.15rem;
+  font-weight: 800;
+  margin: 0 0 14px;
+}
+.detail-section p { color: var(--ink-700); margin: 0 0 12px; }
+
+.fact-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px 24px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.fact-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.95rem;
+  color: var(--ink-700);
+}
+.fact-list li .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--blue-600);
+  flex-shrink: 0;
+}
+
+.sidebar-card {
+  position: sticky;
+  top: 96px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 26px;
+  box-shadow: var(--shadow-md);
+}
+.sidebar-card h3 {
+  margin: 0 0 6px;
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+.sidebar-card p {
+  color: var(--ink-500);
+  font-size: 0.9rem;
+  margin: 0 0 20px;
+}
+.sidebar-contact-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+}
+/* Rules go BETWEEN contact rows, never above the first one. Keyed off the
+   adjacent sibling rather than :first-of-type, which silently broke when the
+   Book/Rent <div> became the first div in the card and pushed the phone row
+   out of "first of type" — leaving a stray line hugging the buttons. */
+.sidebar-contact-item + .sidebar-contact-item { border-top: 1px solid var(--line); }
+.sidebar-contact-item .icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: var(--blue-50);
+  color: var(--blue-700);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.sidebar-contact-item > div { min-width: 0; }
+.sidebar-contact-item strong { display: block; font-size: 0.95rem; overflow-wrap: break-word; }
+/* admin@reignpropertyholdings.com is the widest unbreakable string on the
+   site, so the row is budgeted around it rather than the other way round.
+   At 0.88rem it needs ~238px in the fallback face the browser paints before
+   Inter arrives (font-display: swap) — measure against that face, not Inter,
+   since it is wider and it is what visitors see first.
+   Desktop is comfortable: the fixed 380px sidebar leaves ~278px for the text
+   after the card padding, icon and gap. Phones were not. Stacked, the card
+   spans the viewport minus the gutters, which left ~240px at 390px wide —
+   about 2px of slack — and less than the address needs at 375px and below,
+   so it wrapped mid-word. The media queries below buy that width back. */
+.sidebar-contact-item a[href^="mailto:"] { font-size: 0.88rem; }
+.sidebar-contact-item span { font-size: 0.82rem; color: var(--ink-500); }
+
+/* Phones: reclaim width for the email address from every element in the row.
+   With the 16px container gutters above, this gives ~16px of slack at 360px
+   (Galaxy/Pixel) and more at 375px and up, instead of the wrap reported on a
+   phone. Budget per side: gutter 16 · card 20 · icon 32 · gap 10. */
+@media (max-width: 480px) {
+  .sidebar-card { padding: 20px; }
+  .sidebar-contact-item { gap: 10px; }
+  .sidebar-contact-item .icon { width: 32px; height: 32px; }
+  .sidebar-contact-item a[href^="mailto:"] { font-size: 0.85rem; }
+}
+
+/* Below 360px there is no padding left to reclaim — the address only fits if
+   it gets smaller. Rare enough (iPhone SE 1st gen) to be worth the trade
+   against a mid-word wrap. */
+@media (max-width: 359px) {
+  .sidebar-contact-item a[href^="mailto:"] { font-size: 0.72rem; }
+}
+
+.sidebar-card .btn { margin-top: 18px; }
+
+/* The Book/Rent pair. It carries its own bottom margin because what follows
+   it differs per page (a contact row on 1332, the TurboTenant note on the
+   other two) and neither brings a top margin of its own — without this the
+   buttons sit flush against the next element. */
+.sidebar-cta-group { display: flex; gap: 10px; margin: 0 0 20px; }
+.sidebar-cta-group .btn { margin-top: 0; flex: 1; }
+
+/* ---------- Forms ---------- */
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+.form-grid > div { min-width: 0; }
+.form-grid .full { grid-column: 1 / -1; }
+
+@media (max-width: 640px) {
+  .form-grid { grid-template-columns: 1fr; }
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.88rem;
+  margin-bottom: 6px;
+  color: var(--ink-700);
+}
+
+input, textarea, select {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: var(--ink-900);
+  background: var(--surface);
+}
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--blue-600);
+  box-shadow: 0 0 0 3px var(--blue-50);
+}
+
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.form-status {
+  display: none;
+  border-radius: 8px;
+  padding: 14px 16px;
+  font-size: 0.9rem;
+  margin: 18px 0;
+}
+.form-status.visible { display: block; }
+.form-status.success {
+  background: var(--status-ok-bg);
+  border: 1px solid var(--status-ok-line);
+  color: var(--status-ok-ink);
+}
+.form-status.error {
+  background: var(--status-bad-bg);
+  border: 1px solid var(--status-bad-line);
+  color: var(--status-bad-ink);
+}
+
+/* ---------- CTA band ---------- */
+
+.cta-band {
+  background: var(--panel);
+  color: #fff;
+  border-radius: 16px;
+  padding: 52px;
+  text-align: center;
+}
+.cta-band h2 { font-size: clamp(1.5rem, 2.8vw, 2.1rem); margin: 0 0 12px; font-weight: 800; }
+.cta-band p { color: rgba(255,255,255,0.82); margin: 0 0 28px; max-width: 520px; margin-left: auto; margin-right: auto; }
+.cta-band .hero-actions { justify-content: center; }
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  background: var(--panel);
+  border-top: 1px solid var(--panel-line);
+  color: rgba(255, 255, 255, 0.7);
+  padding: 56px 0 28px;
+  margin-top: 40px;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 40px;
+  padding-bottom: 36px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+@media (max-width: 980px) {
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+}
+@media (max-width: 560px) {
+  .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+}
+.footer-grid h4 {
+  color: #fff;
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin: 0 0 14px;
+}
+.footer-grid ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.footer-grid a:hover { color: #fff; }
+.footer-brand p { max-width: 320px; font-size: 0.92rem; }
+.footer-bottom {
+  padding-top: 24px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 0.82rem;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  /* The footer is a fixed dark panel in both themes (--surface flips, this
+     doesn't), so the toggle's own colours are fixed rather than tokenized. */
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: rgba(255, 255, 255, 0.85);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+  line-height: 1.3;
+}
+.theme-toggle:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
+.theme-toggle:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.theme-toggle-icon { font-size: 0.95rem; line-height: 1; }
+
+/* ---------- Misc ---------- */
+
+.text-center { text-align: center; }
+.mt-0 { margin-top: 0; }
+.note {
+  background: var(--blue-50);
+  border: 1px solid var(--line);
+  color: var(--ink-700);
+  border-radius: 8px;
+  padding: 14px 16px;
+  font-size: 0.9rem;
+}
+
+/* ---------- Apply / TurboTenant ---------- */
+
+.powered-by {
+  font-size: 0.8rem;
+  color: var(--ink-500);
+  margin: 12px 0 0;
+}
+.powered-by strong { color: var(--ink-700); }
+
+.step-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.step-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+.step-num {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  background: var(--blue-50);
+  color: var(--blue-700);
+  font-weight: 800;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.step-list strong { display: block; margin-bottom: 4px; }
+.step-list p { margin: 0; color: var(--ink-500); font-size: 0.92rem; }
+
+.apply-options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.apply-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink-900);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.apply-option:hover {
+  border-color: var(--blue-600);
+  box-shadow: var(--shadow-md);
+}
+.apply-option strong { display: block; font-size: 1rem; margin-bottom: 4px; }
+.apply-option > span:first-child { font-size: 0.88rem; color: var(--ink-500); }
+.apply-option-cta {
+  flex-shrink: 0;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--blue-700);
+  white-space: nowrap;
+}
+@media (max-width: 520px) {
+  .apply-option { flex-direction: column; align-items: flex-start; gap: 10px; }
+}
+
+/* ---------- Listing without photos yet ---------- */
+
+.card-photo-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--panel);
+}
+.card-photo-placeholder .placeholder-text {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* Furnished-stay block on the Tricou property pages. Visually set apart from
+   the surrounding detail sections so it doesn't read as part of the long-term
+   listing, which is the primary offer. */
+.stays-block {
+  background: var(--blue-50);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  /* The card CTAs link to #stays and the header is sticky, so leave room for
+     it or the panel lands underneath the nav. */
+  scroll-margin-top: 88px;
+}
+.stays-block h2 { margin-top: 0; }
+.stays-block p:last-of-type { margin-bottom: 0; }
+
+.stays-availability {
+  font-weight: 600;
+}
+
+/* Leased status for TurboTenant listings — public/js/main.js, driven by
+   /api/listing-status. Matches .card-availability's treatment exactly
+   (bold blue-700, no box) rather than a callout, per explicit request:
+   "Leased should have the same styling as 'Furnished stay available now'".
+   Qualified with the `p.` tag prefix so specificity ties (and wins, being
+   later in the file) against .sidebar-card p's `color: var(--ink-500)` —
+   a bare class selector here was one specificity level short and lost
+   that fight. */
+p.listing-status-line,
+p.card-listing-status {
+  font-weight: 600;
+  color: var(--blue-700);
+}
+p.card-listing-status {
+  /* Exact match to .card-availability's spacing — this sits in the same
+     slot (address, then status line, then tags), so it needs the same
+     bottom margin, not the top margin left over from when it sat after
+     the tags instead. */
+  margin: 0 0 12px;
+  font-size: 0.85rem;
+}
+
+.stays-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+/* Buttons sit on the tinted panel, so give them a solid ground rather than
+   letting the tint show through. */
+.stays-links .btn-outline { background: var(--surface); }
+
+/* --- Furnished-stay availability calendar -------------------------------
+   Rendered by js/calendar.js from the Airbnb/VRBO iCal feeds. Display only:
+   the reservation is still made on the booking platform, so days are not
+   interactive and there is no selection state. */
+.stays-calendar {
+  margin-top: 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px 16px 12px;
+}
+
+.cal-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.cal-nav-status {
+  font-weight: 600;
+  color: var(--ink-700);
+}
+.cal-nav-btn {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-700);
+  border-radius: 8px;
+  /* Meets the 44px touch-target floor without dominating the panel. */
+  min-width: 44px;
+  min-height: 44px;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+.cal-nav-btn:hover:not(:disabled) { background: var(--blue-50); }
+.cal-nav-btn:disabled { opacity: 0.4; cursor: default; }
+
+/* Two months side by side where there's room, stacked on a phone. */
+.cal-months {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+}
+
+.cal-month-label {
+  margin: 0 0 8px;
+  font-size: 0.95rem;
+  color: var(--ink-700);
+}
+
+.cal-grid {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.cal-grid th {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--ink-500);
+  padding-bottom: 6px;
+  text-transform: uppercase;
+}
+.cal-day {
+  text-align: center;
+  font-size: 0.85rem;
+  padding: 7px 0;
+  border-radius: 6px;
+}
+.cal-empty { visibility: hidden; }
+
+.cal-day.is-open {
+  background: var(--blue-50);
+  color: var(--ink-900);
+}
+/* Booked days read as struck-through as well as tinted, so the state does
+   not depend on colour alone. */
+.cal-day.is-booked {
+  background: var(--bg-alt);
+  color: var(--ink-300);
+  text-decoration: line-through;
+}
+.cal-day.is-past {
+  color: var(--ink-300);
+  opacity: 0.55;
+}
+.cal-day.is-today {
+  outline: 2px solid var(--blue-600);
+  outline-offset: -2px;
+  font-weight: 700;
+}
+
+.cal-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 14px;
+  font-size: 0.8rem;
+  color: var(--ink-500);
+}
+.cal-legend-item { display: flex; align-items: center; gap: 6px; }
+.cal-swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  display: inline-block;
+}
+.cal-swatch.is-open { background: var(--blue-50); border: 1px solid var(--line); }
+.cal-swatch.is-booked { background: var(--bg-alt); border: 1px solid var(--ink-300); }
+
+.cal-note {
+  margin: 10px 0 0;
+  font-size: 0.78rem;
+  color: var(--ink-500);
+  line-height: 1.45;
+}
+
+/* ---------- Design system layer ----------
+   Type, shape and buttons from Gilbert Anderson's design system: Space Grotesk
+   headings, 4px radius on controls, 44px touch targets (WCAG 2.5.8 / Section
+   508), a solid-ink primary button that stays ink on hover, and an accent
+   focus ring. Colors come from the tokens at the top of this file. */
+
+h1, h2, h3, h4,
+.brand,
+.hero-stat strong,
+.cta-band h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.hero h1 { font-weight: 600; letter-spacing: -0.035em; line-height: 1.02; }
+
+.btn {
+  border-radius: var(--radius-sm);
+  min-height: var(--touch);
+}
+.btn-lg { min-height: var(--cta); }
+.btn-sm { min-height: var(--touch); }
+
+.btn-primary,
+.btn-primary:hover {
+  background: var(--ink-900);
+  color: var(--bg);
+  box-shadow: none;
+}
+.btn-primary:hover { opacity: 0.92; }
+
+.btn:focus-visible,
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--blue-600);
+  outline-offset: 2px;
+}
+.site-footer .theme-toggle:focus-visible,
+.cta-band .btn:focus-visible,
+.hero .btn:focus-visible { outline-color: #fff; }
+
+.brand-mark { border-radius: var(--radius-sm); font-family: var(--font-display); }
+.cta-band { border-radius: var(--radius); border: 1px solid var(--panel-line); }
+
+/* The warm light yellow-orange marks one small highlight per surface. On the
+   always-dark hero it uses the dark-mode value so it reads in both themes. */
+.hero .eyebrow { color: #FFC266; border-color: rgba(255, 194, 102, 0.45); background: rgba(255, 194, 102, 0.10); }
+.eyebrow { border-radius: var(--radius-sm); font-family: var(--font-mono); font-weight: 500; letter-spacing: 0.08em; }
+
+/* ---------- Apply: renter journey ---------- */
+
+.journey-nav ol {
+  list-style: none;
+  margin: 0 0 8px;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.journey-nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--touch);
+  padding: 6px 14px 6px 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.journey-nav a:hover { background: var(--bg-alt); }
+.journey-nav .step-num,
+.step-num {
+  border-radius: var(--radius-sm);
+  background: var(--ink-900);
+  color: var(--bg);
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+.journey-step {
+  /* The site pads every <section> 72px; steps are sections, so reset it. */
+  padding: 28px 0 0;
+  margin: 0 0 8px;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 96px;
+}
+.journey-nav + .journey-step { border-top: 0; padding-top: 16px; }
+.journey-step .fact-list { grid-template-columns: 1fr; gap: 10px; margin-bottom: 16px; }
+.journey-step .fact-list li { align-items: flex-start; }
+.journey-step .fact-list li .dot { margin-top: 8px; }
+.journey-kicker {
+  margin: 0 0 4px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--warm);
+}
+.apply-option { min-height: var(--touch); }
+.apply-option.is-closed .apply-option-cta { color: var(--ink-500); }
+.journey-extras,
+.journey-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 18px;
+}
+.tt-embed { margin-top: 28px; }
+.tt-embed h3 { margin: 0 0 4px; }
+.tt-embed iframe {
+  display: block;
+  width: 100%;
+  height: 720px;
+  margin-top: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+}
+.ready-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.ready-list label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: var(--touch);
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  cursor: pointer;
+}
+.ready-list input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--blue-600);
+  flex-shrink: 0;
+}
+.ready-list label:has(input:checked) { border-color: var(--blue-600); }
+.ready-status { margin: 12px 0 0; font-weight: 600; color: var(--ink-700); }
