@@ -333,6 +333,19 @@ primary button and the accent focus ring. Navy panels became a neutral
 light and dark. If a token changes upstream, copy the new value here; that
 tokens.json wins where they differ.
 
+## 5b. Apply page as a renter journey — shipped (Dec 2026)
+
+`apply.html` walks a prospective tenant through five steps: pick a home, get
+documents ready (a checklist kept in localStorage only), create the TurboTenant
+renter account and apply, screening, then lease and resident-portal setup.
+`/api/turbotenant` (functions/api/turbotenant.js) switches on three optional
+extras from Pages env vars, each hidden until set: TurboTenant's official
+property-list embed (`TURBOTENANT_EMBED_OWNER_ID`, §2a), a showing booking
+link and a pre-screener link. `test/apply-flow.test.mjs` keeps the home picker
+in step with `LISTINGS`. Re-test before relying on: the embed in real browsers
+(TurboTenant warns iframes may be limited), and whether leases are actually
+sent through TurboTenant — step 5 is worded so it doesn't promise that.
+
 ## 6. Conventions worth knowing
 
 - **Every property card carries at least two tags**, enforced by
