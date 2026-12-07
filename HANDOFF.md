@@ -320,6 +320,19 @@ Still outstanding here:
   public again and reports 2BR/**2**BA ("NOLA Jazz House"), matching 1332. Bathroom count
   is what separates it from 1334 (2BR/1BA).
 
+## 5a. Design system — shipped (Dec 2026)
+
+The site now uses Gilbert Anderson's design system (source of truth:
+gilbertanderson.com/storybook/, `frontend/src/design/tokens.json` in the
+gilbertanderson.github.io repo). The existing CSS token names in
+`public/css/style.css` were kept and re-pointed to its values, so every rule and
+`test/theme.test.mjs` still work; a "Design system layer" at the end of the file
+adds Space Grotesk headings, 4px controls, 44px touch targets, the solid-ink
+primary button and the accent focus ring. Navy panels became a neutral
+`--panel`. Verified: `npm test` green, axe WCAG 2.1 AA clean on six pages in
+light and dark. If a token changes upstream, copy the new value here; that
+tokens.json wins where they differ.
+
 ## 6. Conventions worth knowing
 
 - **Every property card carries at least two tags**, enforced by

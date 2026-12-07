@@ -1,17 +1,17 @@
 /* Reign Property Holdings — shared styles */
 
 :root {
-  --blue-600: #0d6efd;
-  --blue-700: #0b5cd1;
-  --blue-50: #eef5ff;
-  --ink-900: #1a1a1a;
-  --ink-700: #3a3d42;
-  --ink-500: #5f6368;
-  --ink-300: #9aa0a6;
-  --line: #e2e5e9;
-  --bg: #ffffff;
-  --bg-alt: #f6f8fa;
-  --radius: 10px;
+  --blue-600: #0B63CE;
+  --blue-700: #094FA6;
+  --blue-50: #EAF1FB;
+  --ink-900: #111214;
+  --ink-700: #34352F;
+  --ink-500: #5A5B55;
+  --ink-300: #8C8B84;
+  --line: #DBDAD3;
+  --bg: #FAFAF7;
+  --bg-alt: #EFEEE9;
+  --radius: 12px;
   --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.06), 0 1px 3px rgba(16, 24, 40, 0.08);
   --shadow-md: 0 4px 10px rgba(16, 24, 40, 0.08), 0 2px 4px rgba(16, 24, 40, 0.06);
   --shadow-lg: 0 12px 28px rgba(16, 24, 40, 0.14);
@@ -19,13 +19,27 @@
 
   /* Raised surfaces — cards, header, inputs. Split out from --bg so dark mode
      can lift them off the page background rather than painting everything flat. */
-  --surface: #ffffff;
+  --surface: #FFFFFF;
   --status-ok-bg: #eafaf0;
   --status-ok-line: #b7ebc9;
   --status-ok-ink: #146c3f;
   --status-bad-bg: #fdecec;
   --status-bad-line: #f5c2c2;
   --status-bad-ink: #a12626;
+
+  /* Gilbert Anderson design system (gilbertanderson.com/storybook/).
+     Values mirror its tokens.json; that file wins where they differ. */
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --radius-sm: 4px;
+  --touch: 44px;
+  --cta: 52px;
+  --on-ink: #FAFAF7;
+  --warm: #BF7300;
+  /* Fixed dark panel (hero overlay, CTA band, footer): ink in light mode,
+     a raised surface in dark mode so it still separates from the page. */
+  --panel: #111214;
+  --panel-line: rgba(255, 255, 255, 0.12);
 
   color-scheme: light;
 }
@@ -38,17 +52,17 @@
    this block styles both themes. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --blue-600: #5b9bff;
-    --blue-700: #7fb2ff;
-    --blue-50: #16263f;
-    --ink-900: #f2f0eb;
-    --ink-700: #c9c4ba;
-    --ink-500: #a19b8f;
-    --ink-300: #726c60;
-    --line: #3a362f;
-    --bg: #1f1e1c;
-    --bg-alt: #26241f;
-    --surface: #2b2924;
+    --blue-600: #6CB2FF;
+    --blue-700: #9CCBFF;
+    --blue-50: #14233A;
+    --ink-900: #ECECEA;
+    --ink-700: #CACAC5;
+    --ink-500: #A9A9A3;
+    --ink-300: #75756F;
+    --line: #2B2D31;
+    --bg: #101113;
+    --bg-alt: #16171A;
+    --surface: #1A1B1E;
     --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4), 0 1px 3px rgba(0, 0, 0, 0.3);
     --shadow-md: 0 4px 10px rgba(0, 0, 0, 0.45), 0 2px 4px rgba(0, 0, 0, 0.3);
     --shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.55);
@@ -58,22 +72,26 @@
     --status-bad-bg: #2b1416;
     --status-bad-line: #5c2429;
     --status-bad-ink: #f5a6a6;
+    --on-ink: #101113;
+    --warm: #FFC266;
+    --panel: #1A1B1E;
+    --panel-line: #2B2D31;
     color-scheme: dark;
   }
 }
 
 :root[data-theme="dark"] {
-  --blue-600: #5b9bff;
-  --blue-700: #7fb2ff;
-  --blue-50: #16263f;
-  --ink-900: #f2f0eb;
-  --ink-700: #c9c4ba;
-  --ink-500: #a19b8f;
-  --ink-300: #726c60;
-  --line: #3a362f;
-  --bg: #1f1e1c;
-  --bg-alt: #26241f;
-  --surface: #2b2924;
+  --blue-600: #6CB2FF;
+  --blue-700: #9CCBFF;
+  --blue-50: #14233A;
+  --ink-900: #ECECEA;
+  --ink-700: #CACAC5;
+  --ink-500: #A9A9A3;
+  --ink-300: #75756F;
+  --line: #2B2D31;
+  --bg: #101113;
+  --bg-alt: #16171A;
+  --surface: #1A1B1E;
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4), 0 1px 3px rgba(0, 0, 0, 0.3);
   --shadow-md: 0 4px 10px rgba(0, 0, 0, 0.45), 0 2px 4px rgba(0, 0, 0, 0.3);
   --shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.55);
@@ -83,6 +101,10 @@
   --status-bad-bg: #2b1416;
   --status-bad-line: #5c2429;
   --status-bad-ink: #f5a6a6;
+  --on-ink: #101113;
+  --warm: #FFC266;
+  --panel: #1A1B1E;
+  --panel-line: #2B2D31;
   color-scheme: dark;
 }
 
@@ -104,7 +126,7 @@ html {
 
 body {
   margin: 0;
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   color: var(--ink-900);
   background: var(--bg);
   line-height: 1.5;
@@ -177,7 +199,7 @@ a { color: inherit; text-decoration: none; }
   /* Always sits on the dark CTA band, so ground and ink are both fixed:
      --blue-700 lightens in dark mode and would go pale-on-white. */
   background: #fff;
-  color: #0b5cd1;
+  color: #111214;
 }
 .btn-white:hover { background: var(--blue-50); }
 
@@ -217,8 +239,8 @@ a { color: inherit; text-decoration: none; }
   width: 34px;
   height: 34px;
   border-radius: 8px;
-  background: linear-gradient(135deg, var(--blue-600), #063f9e);
-  color: #fff;
+  background: var(--ink-900);
+  color: var(--on-ink);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -341,7 +363,7 @@ a { color: inherit; text-decoration: none; }
   padding: 110px 0 90px;
   background-size: cover;
   background-position: center;
-  background-color: #10233f;
+  background-color: var(--panel);
   background-image: url('../images/properties/1332-tricou/exterior-front.jpg');
   background-image: image-set(
     url('../images/properties/1332-tricou/exterior-front-1600.webp') type('image/webp'),
@@ -363,7 +385,7 @@ a { color: inherit; text-decoration: none; }
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(9, 20, 38, 0.72) 0%, rgba(9, 20, 38, 0.82) 60%, rgba(9, 20, 38, 0.92) 100%);
+  background: linear-gradient(180deg, rgba(17, 18, 20, 0.70) 0%, rgba(17, 18, 20, 0.80) 60%, rgba(17, 18, 20, 0.92) 100%);
 }
 
 .hero-inner { position: relative; z-index: 1; }
@@ -1008,7 +1030,7 @@ input:focus, textarea:focus, select:focus {
 /* ---------- CTA band ---------- */
 
 .cta-band {
-  background: linear-gradient(135deg, #0b2545, #123a73);
+  background: var(--panel);
   color: #fff;
   border-radius: 16px;
   padding: 52px;
@@ -1021,7 +1043,8 @@ input:focus, textarea:focus, select:focus {
 /* ---------- Footer ---------- */
 
 .site-footer {
-  background: #0e1a2b;
+  background: var(--panel);
+  border-top: 1px solid var(--panel-line);
   color: rgba(255, 255, 255, 0.7);
   padding: 56px 0 28px;
   margin-top: 40px;
@@ -1084,7 +1107,7 @@ input:focus, textarea:focus, select:focus {
 .mt-0 { margin-top: 0; }
 .note {
   background: var(--blue-50);
-  border: 1px solid #cfe3ff;
+  border: 1px solid var(--line);
   color: var(--ink-700);
   border-radius: 8px;
   padding: 14px 16px;
@@ -1170,7 +1193,7 @@ input:focus, textarea:focus, select:focus {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #0b2545, #123a73);
+  background: var(--panel);
 }
 .card-photo-placeholder .placeholder-text {
   color: rgba(255, 255, 255, 0.72);
@@ -1345,3 +1368,55 @@ p.card-listing-status {
   color: var(--ink-500);
   line-height: 1.45;
 }
+
+/* ---------- Design system layer ----------
+   Type, shape and buttons from Gilbert Anderson's design system: Space Grotesk
+   headings, 4px radius on controls, 44px touch targets (WCAG 2.5.8 / Section
+   508), a solid-ink primary button that stays ink on hover, and an accent
+   focus ring. Colors come from the tokens at the top of this file. */
+
+h1, h2, h3, h4,
+.brand,
+.hero-stat strong,
+.cta-band h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.hero h1 { font-weight: 600; letter-spacing: -0.035em; line-height: 1.02; }
+
+.btn {
+  border-radius: var(--radius-sm);
+  min-height: var(--touch);
+}
+.btn-lg { min-height: var(--cta); }
+.btn-sm { min-height: var(--touch); }
+
+.btn-primary,
+.btn-primary:hover {
+  background: var(--ink-900);
+  color: var(--bg);
+  box-shadow: none;
+}
+.btn-primary:hover { opacity: 0.92; }
+
+.btn:focus-visible,
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--blue-600);
+  outline-offset: 2px;
+}
+.site-footer .theme-toggle:focus-visible,
+.cta-band .btn:focus-visible,
+.hero .btn:focus-visible { outline-color: #fff; }
+
+.brand-mark { border-radius: var(--radius-sm); font-family: var(--font-display); }
+.cta-band { border-radius: var(--radius); border: 1px solid var(--panel-line); }
+
+/* The warm light yellow-orange marks one small highlight per surface. On the
+   always-dark hero it uses the dark-mode value so it reads in both themes. */
+.hero .eyebrow { color: #FFC266; border-color: rgba(255, 194, 102, 0.45); background: rgba(255, 194, 102, 0.10); }
+.eyebrow { border-radius: var(--radius-sm); font-family: var(--font-mono); font-weight: 500; letter-spacing: 0.08em; }
