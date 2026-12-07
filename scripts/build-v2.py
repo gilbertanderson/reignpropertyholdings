@@ -297,7 +297,7 @@ def page_index():
   <div class="container v2-hero-grid">
     <div class="v2-hero-copy">
       <p class="mono-kicker">Woman-owned &middot; Veteran-managed &middot; New Orleans</p>
-      <h1 class="headline" data-headline>Find your <em class="hl">home</em> in New Orleans and <em class="hl-warm">apply</em> in one sitting.</h1>
+      <h1 class="headline" data-headline>Find your <em class="hl">home</em> in <em class="hl-warm">New Orleans</em>.</h1>
       <p class="lead">Renovated homes in Holy Cross and Marrero, managed locally by StrikeWorks. Applications, your lease and rent all run through one free TurboTenant account.</p>
       <div class="hero-actions">
         <a href="/v2/properties.html" class="btn btn-primary btn-lg">Browse homes</a>
