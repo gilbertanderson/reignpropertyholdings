@@ -1420,3 +1420,101 @@ textarea:focus-visible {
    always-dark hero it uses the dark-mode value so it reads in both themes. */
 .hero .eyebrow { color: #FFC266; border-color: rgba(255, 194, 102, 0.45); background: rgba(255, 194, 102, 0.10); }
 .eyebrow { border-radius: var(--radius-sm); font-family: var(--font-mono); font-weight: 500; letter-spacing: 0.08em; }
+
+/* ---------- Apply: renter journey ---------- */
+
+.journey-nav ol {
+  list-style: none;
+  margin: 0 0 8px;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.journey-nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--touch);
+  padding: 6px 14px 6px 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.journey-nav a:hover { background: var(--bg-alt); }
+.journey-nav .step-num,
+.step-num {
+  border-radius: var(--radius-sm);
+  background: var(--ink-900);
+  color: var(--bg);
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+.journey-step {
+  /* The site pads every <section> 72px; steps are sections, so reset it. */
+  padding: 28px 0 0;
+  margin: 0 0 8px;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 96px;
+}
+.journey-nav + .journey-step { border-top: 0; padding-top: 16px; }
+.journey-step .fact-list { grid-template-columns: 1fr; gap: 10px; margin-bottom: 16px; }
+.journey-step .fact-list li { align-items: flex-start; }
+.journey-step .fact-list li .dot { margin-top: 8px; }
+.journey-kicker {
+  margin: 0 0 4px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--warm);
+}
+.apply-option { min-height: var(--touch); }
+.apply-option.is-closed .apply-option-cta { color: var(--ink-500); }
+.journey-extras,
+.journey-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 18px;
+}
+.tt-embed { margin-top: 28px; }
+.tt-embed h3 { margin: 0 0 4px; }
+.tt-embed iframe {
+  display: block;
+  width: 100%;
+  height: 720px;
+  margin-top: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+}
+.ready-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.ready-list label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: var(--touch);
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  cursor: pointer;
+}
+.ready-list input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--blue-600);
+  flex-shrink: 0;
+}
+.ready-list label:has(input:checked) { border-color: var(--blue-600); }
+.ready-status { margin: 12px 0 0; font-weight: 600; color: var(--ink-700); }

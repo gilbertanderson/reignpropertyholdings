@@ -18,6 +18,10 @@ TURBOTENANT_APPLY_URL_1332_TRICOU_ST=
 TURBOTENANT_APPLY_URL_1334_TRICOU_ST=
 TURBOTENANT_APPLY_URL_508_AVENUE_E=
 TURBOTENANT_PORTAL_URL=
+# Optional apply-page extras (see functions/api/turbotenant.js)
+TURBOTENANT_EMBED_OWNER_ID=
+TURBOTENANT_SHOWING_URL=
+TURBOTENANT_PRESCREEN_URL=
 
 # --- Furnished stays iCal feeds (optional) ---
 # Export URLs from VRBO/Airbnb host calendars. Tokens grant read access to

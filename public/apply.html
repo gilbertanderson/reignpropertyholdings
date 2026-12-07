@@ -73,8 +73,8 @@
 <section class="page-header">
   <div class="container">
     <div class="breadcrumb"><a href="index.html">Home</a> / Apply</div>
-    <h1>Apply Online</h1>
-    <p>Rental applications are handled through TurboTenant &mdash; a secure online platform for applications, screening, and rent payments. All the homes below are managed by StrikeWorks; 508 Avenue E is also owned by them.</p>
+    <h1>Apply for a home</h1>
+    <p>From picking a home to moving in, here's the whole path. Applications, screening, your lease and rent payments all run through <strong>TurboTenant</strong>, under one free renter account you set up when you apply. All the homes below are managed by StrikeWorks; 508 Avenue E is also owned by them.</p>
   </div>
 </section>
 
@@ -82,74 +82,45 @@
   <div class="container">
     <div class="detail-layout" style="margin-top:0;">
       <div>
-        <div class="detail-section" style="margin-top:0;">
-          <h2>How it works</h2>
-          <ol class="step-list">
-            <li>
-              <span class="step-num">1</span>
-              <div>
-                <strong>Pick your home</strong>
-                <p>Choose the property you'd like to apply for below, or start a general application if you're flexible on which home.</p>
-              </div>
-            </li>
-            <li>
-              <span class="step-num">2</span>
-              <div>
-                <strong>Complete the TurboTenant application</strong>
-                <p>You'll be taken to TurboTenant to fill out your rental history, employment, and income. Your information is submitted directly to them &mdash; not stored on this website.</p>
-              </div>
-            </li>
-            <li>
-              <span class="step-num">3</span>
-              <div>
-                <strong>Screening &amp; review</strong>
-                <p>TurboTenant runs the credit, background, and eviction-history checks, then shares the report with us. Applicants pay the screening fee directly to TurboTenant.</p>
-              </div>
-            </li>
-            <li>
-              <span class="step-num">4</span>
-              <div>
-                <strong>We follow up</strong>
-                <p>We review completed applications in the order received and reach out with next steps, usually within a couple of business days.</p>
-              </div>
-            </li>
+        <nav class="journey-nav" aria-label="Application steps">
+          <ol>
+            <li><a href="#step-home"><span class="step-num">1</span>Pick a home</a></li>
+            <li><a href="#step-ready"><span class="step-num">2</span>Get ready</a></li>
+            <li><a href="#step-account"><span class="step-num">3</span>Account &amp; application</a></li>
+            <li><a href="#step-review"><span class="step-num">4</span>Screening</a></li>
+            <li><a href="#step-move-in"><span class="step-num">5</span>Lease &amp; move in</a></li>
           </ol>
-        </div>
+        </nav>
 
-        <div class="detail-section">
-          <h2>Apply for a specific home</h2>
+        <section class="detail-section journey-step" id="step-home" aria-labelledby="step-home-h">
+          <p class="journey-kicker">Step 1</p>
+          <h2 id="step-home-h">Pick your home</h2>
+          <p>Each home has its own application on TurboTenant, so start from the home you want. The application is tied to that listing.</p>
           <div class="apply-options">
-            <!-- 1332 is available:false in functions/_shared/turbotenant.js, so
-                 /apply/1332-tricou-st redirects to the contact form. Link the
-                 property page instead of implying an open application; restore
-                 the /apply/ link and "Apply" CTA when the unit reopens. -->
-            <a class="apply-option" href="property-1332-tricou-st.html">
-              <span>
-                <strong>1332 Tricou St</strong>
-                2 bd &middot; 2 ba &middot; 1,088 sqft &middot; New Orleans, LA 70117
-              </span>
-              <span class="apply-option-cta">Not open &mdash; view home &rarr;</span>
-            </a>
-            <a class="apply-option" href="/apply/1334-tricou-st">
+            <!-- Labels follow LISTINGS in functions/_shared/turbotenant.js:
+                 1332 is available:false (not open yet), 508 is leased, 1334 is
+                 open. test/apply-flow.test.mjs keeps these in step. -->
+            <a class="apply-option" href="/apply/1334-tricou-st" data-apply-slug="1334-tricou-st">
               <span>
                 <strong>1334 Tricou St</strong>
                 2 bd &middot; 1 ba &middot; 1,117 sqft &middot; New Orleans, LA 70117
               </span>
-              <span class="apply-option-cta">Apply &rarr;</span>
+              <span class="apply-option-cta">Apply on TurboTenant &rarr;</span>
             </a>
-            <a class="apply-option" href="/apply/508-avenue-e">
+            <a class="apply-option is-closed" href="property-1332-tricou-st.html" data-apply-slug="1332-tricou-st">
+              <span>
+                <strong>1332 Tricou St</strong>
+                2 bd &middot; 2 ba &middot; 1,088 sqft &middot; New Orleans, LA 70117
+              </span>
+              <span class="apply-option-cta">Not open yet &mdash; view home &rarr;</span>
+            </a>
+            <a class="apply-option is-closed" href="property-508-avenue-e.html" data-apply-slug="508-avenue-e">
               <span>
                 <strong>508 Avenue E</strong>
                 2 bd &middot; 2 ba &middot; 900 sqft &middot; Marrero, LA 70072 &middot; owned &amp; managed by StrikeWorks
               </span>
-              <span class="apply-option-cta">Apply &rarr;</span>
+              <span class="apply-option-cta">Leased &mdash; view home &rarr;</span>
             </a>
-            <!-- Not an /apply/ route: the account-wide application resolves only
-                 through env.TURBOTENANT_APPLY_URL, which is unset and has no
-                 checked-in fallback, so /apply/start lands on the contact form
-                 anyway. Point at the contact form directly and label it for what
-                 it is. Give this the /apply/start link and an "Apply" CTA once an
-                 account-wide TurboTenant application URL exists. -->
             <a class="apply-option" href="contact.html">
               <span>
                 <strong>No specific home yet</strong>
@@ -158,25 +129,62 @@
               <span class="apply-option-cta">Get in touch &rarr;</span>
             </a>
           </div>
-          <p class="powered-by">Applications are hosted by <strong>TurboTenant</strong>. The Apply links above open TurboTenant's secure application in a new step.</p>
-        </div>
+          <div class="journey-extras" data-tt-extras hidden>
+            <a class="btn btn-outline" data-tt-link="showings" hidden target="_blank" rel="noopener">Book a showing</a>
+            <a class="btn btn-outline" data-tt-link="prescreen" hidden target="_blank" rel="noopener">Check if you pre-qualify</a>
+          </div>
+          <div class="tt-embed" data-tt-embed hidden>
+            <h3>Every home listed on TurboTenant right now</h3>
+            <p class="powered-by">Live from TurboTenant. If the list doesn't load in your browser, use the homes above.</p>
+          </div>
+        </section>
 
-        <div class="detail-section">
-          <h2>What you'll need</h2>
-          <ul class="fact-list">
-            <li><span class="dot"></span>Government-issued photo ID</li>
-            <li><span class="dot"></span>Proof of income (recent pay stubs or offer letter)</li>
-            <li><span class="dot"></span>Two years of residence history with landlord contacts</li>
-            <li><span class="dot"></span>Employer contact information</li>
-            <li><span class="dot"></span>Details for every adult who will live in the home &mdash; each applies separately</li>
+        <section class="detail-section journey-step" id="step-ready" aria-labelledby="step-ready-h">
+          <p class="journey-kicker">Step 2</p>
+          <h2 id="step-ready-h">Get your documents ready</h2>
+          <p>Having these on hand before you start means you can finish the application in one sitting. Tick them off as you go; your checklist stays on this device only.</p>
+          <ul class="ready-list" data-ready-list>
+            <li><label><input type="checkbox" value="id"> Government-issued photo ID</label></li>
+            <li><label><input type="checkbox" value="income"> Proof of income (recent pay stubs or an offer letter)</label></li>
+            <li><label><input type="checkbox" value="history"> Two years of residence history, with landlord contacts</label></li>
+            <li><label><input type="checkbox" value="employer"> Employer contact information</label></li>
+            <li><label><input type="checkbox" value="adults"> The name and email of every adult who will live in the home</label></li>
           </ul>
-        </div>
+          <p class="ready-status" data-ready-status aria-live="polite"></p>
+        </section>
 
-        <div class="detail-section">
-          <h2>Already a resident?</h2>
-          <p>Current residents use the TurboTenant resident portal to pay rent online, set up autopay, and submit maintenance requests.</p>
+        <section class="detail-section journey-step" id="step-account" aria-labelledby="step-account-h">
+          <p class="journey-kicker">Step 3</p>
+          <h2 id="step-account-h">Create your TurboTenant account and apply</h2>
+          <p>When you press Apply, you leave this site for TurboTenant's secure application. The first time, TurboTenant asks you to create a free renter account.</p>
+          <ul class="fact-list">
+            <li><span class="dot"></span><span><strong>Use an email you check often.</strong> Your application status, lease and rent payments all live under that one account, so keep using the same email throughout.</span></li>
+            <li><span class="dot"></span><span><strong>Every adult applies separately.</strong> Each person 18 or older who will live in the home needs their own application under their own account.</span></li>
+            <li><span class="dot"></span><span><strong>Your details go to TurboTenant, not this site.</strong> Nothing you enter in the application is stored here.</span></li>
+          </ul>
+          <div class="journey-actions">
+            <a href="/apply/1334-tricou-st" class="btn btn-primary btn-lg">Apply for 1334 Tricou St</a>
+            <a href="contact.html" class="btn btn-outline btn-lg">Ask a question first</a>
+          </div>
+        </section>
+
+        <section class="detail-section journey-step" id="step-review" aria-labelledby="step-review-h">
+          <p class="journey-kicker">Step 4</p>
+          <h2 id="step-review-h">Screening and our review</h2>
+          <p>TurboTenant runs the credit, background and eviction-history checks and shares the report with us. Applicants pay the screening fee directly to TurboTenant. We review completed applications in the order they arrive and reach out with next steps, usually within a couple of business days. You can sign in to TurboTenant any time to see where your application stands.</p>
+        </section>
+
+        <section class="detail-section journey-step" id="step-move-in" aria-labelledby="step-move-in-h">
+          <p class="journey-kicker">Step 5</p>
+          <h2 id="step-move-in-h">Sign your lease and set up your resident account</h2>
+          <p>Once you're approved, we'll walk you through the lease and move-in. After you move in, the same TurboTenant account becomes your resident portal:</p>
+          <ul class="fact-list">
+            <li><span class="dot"></span>Pay rent online and turn on autopay</li>
+            <li><span class="dot"></span>Submit and track maintenance requests</li>
+            <li><span class="dot"></span>Keep your lease and payment history in one place</li>
+          </ul>
           <a href="/portal" class="btn btn-outline">Open the Resident Portal</a>
-        </div>
+        </section>
 
         <p class="note">Reign Property Holdings is an equal housing opportunity provider. We evaluate every application by the same criteria, without regard to race, color, religion, sex, familial status, national origin, or disability.</p>
       </div>
@@ -193,6 +201,7 @@
           <div><strong><a href="mailto:admin@reignpropertyholdings.com">admin@reignpropertyholdings.com</a></strong><span>Email us</span></div>
         </div>
         <a href="contact.html" class="btn btn-primary btn-block">Contact Us</a>
+        <p class="powered-by">Already applied? <a href="/portal">Sign in to TurboTenant</a> to check your status.</p>
       </aside>
     </div>
   </div>
@@ -248,5 +257,6 @@
 </footer>
 
 <script src="js/main.js"></script>
+<script src="js/apply.js"></script>
 </body>
 </html>

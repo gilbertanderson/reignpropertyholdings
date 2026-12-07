@@ -59,6 +59,9 @@ values — `wrangler pages dev public` loads it automatically.
 | `TURBOTENANT_APPLY_URL_1334_TRICOU_ST` | no | Overrides the checked-in link for 1334 Tricou St |
 | `TURBOTENANT_APPLY_URL_508_AVENUE_E` | no | Overrides the checked-in link for 508 Avenue E |
 | `TURBOTENANT_PORTAL_URL` | no | Resident portal link (defaults to `https://rental.turbotenant.com/`) |
+| `TURBOTENANT_EMBED_OWNER_ID` | no | Shows TurboTenant's official property-list embed on the apply page. Copy from Account → Settings → Advanced; don't guess |
+| `TURBOTENANT_SHOWING_URL` | no | Adds a "Book a showing" button on the apply page (Showing Scheduling link) |
+| `TURBOTENANT_PRESCREEN_URL` | no | Adds a "Check if you pre-qualify" button on the apply page (pre-screener link) |
 | `STAYS_ICAL_1332_VRBO` | no | VRBO iCal export for 1332 Tricou St furnished stays |
 | `STAYS_ICAL_1332_AIRBNB` | no | Airbnb iCal export for 1332 Tricou St furnished stays |
 | `STAYS_ICAL_1334_VRBO` | no | VRBO iCal export for 1334 Tricou St furnished stays |
