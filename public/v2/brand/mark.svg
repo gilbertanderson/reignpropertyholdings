@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Reign Property Holdings">
+  <title>Reign Property Holdings</title>
+  <!-- Crown and roofline in one: three peaks, the tallest a gable over an
+       arched door, standing on a single base line. -->
+  <path fill="currentColor" fill-rule="evenodd" d="M10 47V24l11.5 9L32 13l10.5 20L54 24v23H10Zm18.5 0V39a3.5 3.5 0 0 1 7 0v8h-7Z"/>
+  <rect x="10" y="50.5" width="44" height="3.5" fill="currentColor"/>
+</svg>

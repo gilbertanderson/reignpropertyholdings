@@ -1,0 +1,526 @@
+"""Build public/v2/ for the Reign Property Holdings design refresh.
+
+Home, Homes (properties), and Apply are written fresh. About, Contact and the
+three property pages keep their exact content (facts come from the live pages,
+never retyped) and get the new chrome around it.
+
+Usage: python3 -I scripts/build-v2.py public
+
+Re-run after editing a live page so /v2/ picks up the change. v2.css,
+v2.js and brand/ are hand-written and not touched by this script.
+"""
+import re
+import shutil
+import sys
+from pathlib import Path
+
+PUB = Path(sys.argv[1])
+OUT = PUB / "v2"
+(OUT / "css").mkdir(parents=True, exist_ok=True)
+(OUT / "js").mkdir(parents=True, exist_ok=True)
+
+ARROW = "&rarr;"
+
+NAV = [
+    ("properties.html", "Homes"),
+    ("apply.html", "How to apply"),
+    ("about.html", "About"),
+    ("contact.html", "Contact"),
+]
+
+
+def href(page):
+    return "/v2/" if page == "index.html" else f"/v2/{page}"
+
+
+def head(title, desc, live_path, extra=""):
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<!-- /v2/ is a design preview beside the live site: keep it out of search and
+     point search engines at the live page it will replace. -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://reignpropertyholdings.com{live_path}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/v2/css/base.css">
+<link rel="stylesheet" href="/v2/css/v2.css">
+<link rel="icon" type="image/svg+xml" href="/v2/brand/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/v2/brand/icon-32.png">
+<link rel="apple-touch-icon" href="/v2/brand/icon-180.png">
+<link rel="manifest" href="/v2/brand/site.webmanifest">
+<meta name="theme-color" content="#111214">
+{extra}<script src="/js/theme.js"></script>
+</head>
+<body class="v2">
+<a class="skip-link" href="#main">Skip to content</a>
+"""
+
+
+def header(active):
+    links = "\n".join(
+        f'      <a href="{href(p)}"{" aria-current=\"page\"" if p == active else ""}>{label}</a>'
+        for p, label in NAV
+    )
+    mobile = "\n".join(f'    <a href="{href(p)}">{label}</a>' for p, label in NAV)
+    return f"""
+<header class="site-header">
+  <div class="container nav">
+    <a href="/v2/" class="brand" aria-label="Reign Property Holdings, home">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M10 47V24l11.5 9L32 13l10.5 20L54 24v23H10Zm18.5 0V39a3.5 3.5 0 0 1 7 0v8h-7Z"/><rect x="10" y="50.5" width="44" height="3.5" fill="currentColor"/></svg>
+      <span class="brand-name">Reign<span class="brand-sub">Property Holdings &middot; New Orleans</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+{links}
+    </nav>
+    <div class="nav-cta">
+      <a href="/portal" class="nav-portal">Resident login</a>
+      <a href="/v2/apply.html" class="btn btn-primary">Apply</a>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="mobile-panel container">
+    <a href="/v2/">Home</a>
+{mobile}
+    <a href="/portal">Resident login</a>
+  </div>
+</header>
+<main id="main">
+"""
+
+
+def footer(scripts=()):
+    tags = "\n".join(f'<script{" type=\"module\"" if "calendar" in s else ""} src="{s}"></script>' for s in ("/js/main.js", *scripts, "/v2/js/v2.js"))
+    return f"""</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <p class="footer-pitch">Looking for a home in New Orleans? <a href="/v2/apply.html">Start your application {ARROW}</a></p>
+    </div>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="brand">
+          <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M10 47V24l11.5 9L32 13l10.5 20L54 24v23H10Zm18.5 0V39a3.5 3.5 0 0 1 7 0v8h-7Z"/><rect x="10" y="50.5" width="44" height="3.5" fill="currentColor"/></svg>
+          <span>Reign Property Holdings</span>
+        </div>
+        <p>A Louisiana-based, woman-owned real estate investment company acquiring and renovating quality rental housing across the Greater New Orleans area, professionally managed by StrikeWorks, a veteran-owned company.</p>
+      </div>
+      <div>
+        <h4>Renters</h4>
+        <ul>
+          <li><a href="/v2/properties.html">Browse homes</a></li>
+          <li><a href="/v2/apply.html">How to apply</a></li>
+          <li><a href="/v2/apply.html#step-account">Your TurboTenant account</a></li>
+          <li><a href="/v2/contact.html">Ask a question</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Residents</h4>
+        <ul>
+          <li><a href="/portal">Resident login</a></li>
+          <li><a href="/portal">Pay rent</a></li>
+          <li><a href="/portal">Maintenance request</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:5043502120">(504) 350-2120</a></li>
+          <li><a href="mailto:admin@reignpropertyholdings.com">admin@reignpropertyholdings.com</a></li>
+          <li>Serving Greater New Orleans, LA</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Reign Property Holdings LLC. Equal housing opportunity.</span>
+      <span class="footer-preview">Design preview (v2) &middot; <a href="/">Current site</a></span>
+      <button type="button" class="theme-toggle" data-theme-toggle>
+        <span class="theme-toggle-icon" aria-hidden="true">&#127760;</span>
+        <span data-theme-toggle-label>Theme</span>
+      </button>
+    </div>
+  </div>
+</footer>
+
+{tags}
+</body>
+</html>
+"""
+
+
+# ---------------------------------------------------------------------------
+# Reused content: lift a page's body between </header> and <footer, then point
+# its links at /v2/ and its assets at the site root.
+
+def lift(name):
+    html = (PUB / name).read_text()
+    body = html.split("</header>", 1)[1].split('<footer class="site-footer">', 1)[0]
+    return rewrite(body)
+
+
+def rewrite(body):
+    body = re.sub(r'href="index\.html"', 'href="/v2/"', body)
+    body = re.sub(r'href="([a-z0-9-]+\.html)([#?][^"]*)?"', lambda m: f'href="/v2/{m.group(1)}{m.group(2) or ""}"', body)
+    body = re.sub(r'(?<=["\s,])images/', '/images/', body)
+    return body
+
+
+# ---------------------------------------------------------------------------
+# Property cards. Facts copied verbatim from public/properties.html.
+
+PROPS = [
+    dict(
+        slug="1334-tricou-st", page="property-1334-tricou-st.html", name="1334 Tricou St",
+        city="New Orleans, LA 70117", type="Multi-Family", photos="10 photos",
+        specs="2 <span>bd</span> 1 <span>ba</span> 1,117 <span>sqft</span>",
+        tags=["Open Concept", "Covered Porch"], stays=True,
+        img="1334-tricou/exterior-front", widths=[400, 800, 1200, 1600], w=1600, h=1067,
+        status=("open", "Open for applications"),
+    ),
+    dict(
+        slug="1332-tricou-st", page="property-1332-tricou-st.html", name="1332 Tricou St",
+        city="New Orleans, LA 70117", type="Multi-Family", photos="11 photos",
+        specs="2 <span>bd</span> 2 <span>ba</span> 1,088 <span>sqft</span>",
+        tags=["Central Air", "Off-Street Parking"], stays=True,
+        img="1332-tricou/exterior-front", widths=[400, 800, 1200], w=1600, h=1067,
+        status=("soon", "Not open for applications yet"),
+    ),
+    dict(
+        slug="508-avenue-e", page="property-508-avenue-e.html", name="508 Avenue E",
+        city="Marrero, LA 70072", type="Single Family", photos="19 photos",
+        specs="2 <span>bd</span> 2 <span>ba</span> 900 <span>sqft</span>",
+        tags=["Renovated", "Off-Street Parking"], stays=False,
+        img="508-avenue-e/exterior-front-original", widths=[400, 800, 1024], w=1024, h=682,
+        status=None,  # Leased label comes from /api/listing-status
+    ),
+]
+
+
+def card(p, lazy=True):
+    srcset = ", ".join(f"/images/properties/{p['img']}-{w}.webp {w}w" for w in p["widths"])
+    if p["stays"]:
+        body_attr = f' data-stays="{p["slug"]}"'
+        status_line = '<p class="card-availability" data-stays-availability data-stays-compact hidden></p>'
+        book = f'<a href="/v2/{p["page"]}#stays" class="btn btn-outline btn-sm">Book</a>'
+    else:
+        body_attr = ""
+        status_line = f'<p class="card-listing-status" data-listing-status-label="{p["slug"]}" data-listing-status-compact hidden></p>'
+        book = '<button type="button" class="btn btn-outline btn-sm" disabled>Book</button>'
+    rent_cls = "btn-primary" if p["status"] and p["status"][0] == "open" else "btn-outline"
+    pill = (
+        f'<span class="status-pill status-{p["status"][0]}">{p["status"][1]}</span>'
+        if p["status"] else ""
+    )
+    tags = "\n            ".join(f'<span class="tag">{t}</span>' for t in p["tags"])
+    loading = ' loading="lazy"' if lazy else ""
+    alt = f"Front exterior of {p['name']}, {p['city'].rsplit(' ', 1)[0]}"
+    return f"""
+      <article class="card">
+        <a href="/v2/{p['page']}" class="card-photo" tabindex="-1" aria-hidden="true">
+          <span class="card-badge">{p['type']}</span>
+          <span class="card-photo-count">{p['photos']}</span>
+          <picture>
+            <source type="image/webp" srcset="{srcset}" sizes="(max-width: 700px) 100vw, 380px">
+            <img src="/images/properties/{p['img']}.jpg" alt="{alt}" width="{p['w']}" height="{p['h']}"{loading}>
+          </picture>
+        </a>
+        <div class="card-body"{body_attr}>
+          {pill}
+          <h3 class="card-address"><a href="/v2/{p['page']}">{p['name']}</a></h3>
+          <div class="card-city">{p['city']}</div>
+          <div class="card-specs">{p['specs']}</div>
+          {status_line}
+          <div class="card-tags">
+            {tags}
+          </div>
+          <div class="card-footer">
+            <a href="/v2/{p['page']}" class="card-link">View home {ARROW}</a>
+            <div class="card-footer-actions">
+              {book}
+              <a href="/apply/{p['slug']}" class="btn {rent_cls} btn-sm">Rent</a>
+            </div>
+          </div>
+        </div>
+      </article>"""
+
+
+def cards():
+    return "".join(card(p) for p in PROPS)
+
+
+# ---------------------------------------------------------------------------
+# The renter path, shared by home and apply.
+
+STEPS = [
+    ("step-home", "Pick a home", "Each home has its own application, so start from the one you want."),
+    ("step-ready", "Get ready", "Have your ID, proof of income and rental history on hand."),
+    ("step-account", "Create your account", "Set up a free TurboTenant renter account and apply."),
+    ("step-review", "Screening", "TurboTenant runs the checks; we review and reach out."),
+    ("step-move-in", "Lease &amp; move in", "Sign, move in, and pay rent from the same account."),
+]
+
+
+def path_strip():
+    items = "\n".join(
+        f"""        <li>
+          <a href="/v2/apply.html#{sid}">
+            <span class="path-num">0{i}</span>
+            <strong>{title}</strong>
+            <span>{text}</span>
+          </a>
+        </li>"""
+        for i, (sid, title, text) in enumerate(STEPS, 1)
+    )
+    return f"""<ol class="path-strip">
+{items}
+      </ol>"""
+
+
+# ---------------------------------------------------------------------------
+# Pages
+
+def page_index():
+    feat = PROPS[0]
+    srcset = ", ".join(f"/images/properties/{feat['img']}-{w}.webp {w}w" for w in feat["widths"])
+    return head(
+        "Reign Property Holdings | Rental homes in New Orleans",
+        "Renovated rental homes in New Orleans, managed locally by veteran-owned StrikeWorks. Pick a home and apply online through TurboTenant.",
+        "/",
+    ) + header("index.html") + f"""
+<section class="v2-hero">
+  <div class="container v2-hero-grid">
+    <div class="v2-hero-copy">
+      <p class="mono-kicker">Woman-owned &middot; Veteran-managed &middot; New Orleans</p>
+      <h1 class="headline" data-headline>Find your <em class="hl">home</em> in New Orleans and <em class="hl-warm">apply</em> in one sitting.</h1>
+      <p class="lead">Renovated homes in Holy Cross and Marrero, managed locally by StrikeWorks. Applications, your lease and rent all run through one free TurboTenant account.</p>
+      <div class="hero-actions">
+        <a href="/v2/properties.html" class="btn btn-primary btn-lg">Browse homes</a>
+        <a href="/v2/apply.html" class="btn btn-outline btn-lg">How applying works</a>
+      </div>
+    </div>
+
+    <aside class="feature-card" aria-labelledby="feature-h">
+      <a href="/v2/{feat['page']}" class="feature-photo" tabindex="-1" aria-hidden="true">
+        <picture>
+          <source type="image/webp" srcset="{srcset}" sizes="(max-width: 900px) 100vw, 460px">
+          <img src="/images/properties/{feat['img']}.jpg" alt="" width="{feat['w']}" height="{feat['h']}" fetchpriority="high">
+        </picture>
+      </a>
+      <div class="feature-body">
+        <span class="status-pill status-open">Open for applications</span>
+        <h2 id="feature-h"><a href="/v2/{feat['page']}">{feat['name']}</a></h2>
+        <p class="card-city">{feat['city']} &middot; Holy Cross</p>
+        <div class="card-specs">{feat['specs']}</div>
+        <div class="feature-actions">
+          <a href="/apply/{feat['slug']}" class="btn btn-primary btn-block">Apply on TurboTenant</a>
+          <a href="/v2/{feat['page']}" class="btn btn-outline btn-block">See the home</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="v2-section" aria-labelledby="path-h">
+  <div class="container">
+    <div class="v2-section-head">
+      <p class="mono-kicker">Renting with us</p>
+      <h2 id="path-h">From first look to move-in, in five steps.</h2>
+      <p>Everything after you pick a home happens in one TurboTenant renter account: your application, screening, lease, rent and maintenance requests.</p>
+    </div>
+    {path_strip()}
+  </div>
+</section>
+
+<section class="v2-section v2-section-alt" aria-labelledby="homes-h">
+  <div class="container">
+    <div class="v2-section-head v2-section-head-row">
+      <div>
+        <p class="mono-kicker">Our homes</p>
+        <h2 id="homes-h">Homes we own and manage</h2>
+        <p>Two homes owned by Reign Property Holdings in New Orleans, plus a home owned by StrikeWorks in Marrero. All are managed by StrikeWorks.</p>
+      </div>
+      <a href="/v2/properties.html" class="text-link">All homes {ARROW}</a>
+    </div>
+    <div class="property-grid">{cards()}
+    </div>
+  </div>
+</section>
+
+<section class="v2-section" aria-labelledby="residents-h">
+  <div class="container resident-band">
+    <div>
+      <p class="mono-kicker">Already a resident?</p>
+      <h2 id="residents-h">Your home, one login away.</h2>
+      <p>Sign in with the same TurboTenant account you applied with.</p>
+    </div>
+    <ul class="resident-actions">
+      <li><a href="/portal"><strong>Pay rent</strong><span>Pay online or turn on autopay</span></a></li>
+      <li><a href="/portal"><strong>Request maintenance</strong><span>Submit and track a repair</span></a></li>
+      <li><a href="/portal"><strong>Your lease</strong><span>Lease and payment history</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="v2-section v2-section-alt" aria-labelledby="why-h">
+  <div class="container">
+    <div class="v2-section-head">
+      <p class="mono-kicker">Why rent with Reign</p>
+      <h2 id="why-h">Local owners, a local manager, and homes done right.</h2>
+    </div>
+    <div class="why-grid">
+      <div>
+        <h3>Thoughtful renovations</h3>
+        <p>Every home is renovated with durable finishes, stainless appliances, custom cabinetry and updated flooring before it's leased.</p>
+      </div>
+      <div>
+        <h3>Local and responsive</h3>
+        <p>StrikeWorks, a veteran-owned company, manages every home, so you get a quick, direct answer from someone who knows New Orleans.</p>
+      </div>
+      <div>
+        <h3>Woman-owned, family-operated</h3>
+        <p>A family-run owner working with a local manager means a personal, hands-on approach, not a call center.</p>
+      </div>
+    </div>
+  </div>
+</section>
+""" + footer()
+
+
+def page_properties():
+    return head(
+        "Homes for rent | Reign Property Holdings",
+        "Rental homes in New Orleans and Marrero managed by StrikeWorks. See what's open and apply through TurboTenant.",
+        "/properties.html",
+    ) + header("properties.html") + f"""
+<section class="v2-page-head">
+  <div class="container">
+    <p class="mono-kicker"><a href="/v2/">Home</a> / Homes</p>
+    <h1>Homes for rent</h1>
+    <p class="lead">Rental homes owned by Reign Property Holdings in New Orleans, plus a home owned by StrikeWorks in Marrero. All are managed by StrikeWorks. Press <strong>Rent</strong> to apply for a long-term lease through TurboTenant, or <strong>Book</strong> for a furnished stay of 30 nights or more.</p>
+  </div>
+</section>
+
+<section class="v2-section v2-section-tight">
+  <div class="container">
+    <div class="property-grid">{cards()}
+    </div>
+    <div class="callout">
+      <div>
+        <h2>Not sure which home?</h2>
+        <p>Availability and pricing change through the year. Ask us about any home, or about a future opening.</p>
+      </div>
+      <div class="callout-actions">
+        <a href="/v2/apply.html" class="btn btn-primary">How applying works</a>
+        <a href="/v2/contact.html" class="btn btn-outline">Ask a question</a>
+      </div>
+    </div>
+  </div>
+</section>
+""" + footer()
+
+
+def page_apply():
+    # Step bodies come from the live apply page so the copy and listing state
+    # stay identical; only the frame and step rail are new.
+    live = (PUB / "apply.html").read_text()
+    steps_html = "".join(re.findall(r'(<section class="detail-section journey-step".*?</section>)', live, re.S))
+    steps_html = rewrite(steps_html)
+    steps_html = steps_html.replace('class="detail-section journey-step"', 'class="journey-step"')
+    equal = re.search(r'(<p class="note">Reign Property Holdings is an equal housing.*?</p>)', live, re.S).group(1)
+
+    rail = "\n".join(
+        f'          <li><a href="#{sid}" data-step-link><span class="step-num">{i}</span><span>{title}</span></a></li>'
+        for i, (sid, title, _t) in enumerate(STEPS, 1)
+    )
+    account = """
+        <figure class="account-map" aria-labelledby="account-map-h">
+          <figcaption id="account-map-h">One TurboTenant account, start to finish</figcaption>
+          <ol>
+            <li><strong>Apply</strong><span>Application and screening</span></li>
+            <li><strong>Sign</strong><span>Your lease</span></li>
+            <li><strong>Pay</strong><span>Rent and autopay</span></li>
+            <li><strong>Request</strong><span>Maintenance</span></li>
+          </ol>
+        </figure>"""
+    steps_html = steps_html.replace(
+        '<div class="journey-actions">', account + '\n          <div class="journey-actions">', 1
+    )
+
+    return head(
+        "How to apply | Reign Property Holdings",
+        "Pick a home, set up your free TurboTenant renter account and apply. The whole path from application to move-in.",
+        "/apply.html",
+    ) + header("apply.html") + f"""
+<section class="v2-page-head">
+  <div class="container">
+    <p class="mono-kicker"><a href="/v2/">Home</a> / How to apply</p>
+    <h1>Apply for a home</h1>
+    <p class="lead">Here's the whole path, from picking a home to moving in. Applications, screening, your lease and rent payments all run through <strong>TurboTenant</strong>, under one free renter account you set up when you apply.</p>
+  </div>
+</section>
+
+<section class="v2-section v2-section-tight">
+  <div class="container apply-layout">
+    <nav class="step-rail" aria-label="Application steps">
+      <ol>
+{rail}
+      </ol>
+      <div class="step-rail-help">
+        <p><strong>Questions before applying?</strong> Ask about availability, pricing or screening before you pay an application fee.</p>
+        <p><a href="tel:5043502120">(504) 350-2120</a><br><a href="/v2/contact.html">Send a message</a></p>
+        <p class="powered-by">Already applied? <a href="/portal">Sign in to TurboTenant</a> to check your status.</p>
+      </div>
+    </nav>
+    <div class="apply-steps">
+      {steps_html}
+      {equal}
+    </div>
+  </div>
+</section>
+""" + footer(("/js/apply.js",))
+
+
+def page_lifted(name, title, desc, live_path, active, scripts=()):
+    body = lift(name)
+    # Old page headers become the new page head style.
+    body = body.replace('<section class="page-header">', '<section class="v2-page-head">')
+    body = re.sub(r'<div class="breadcrumb">(.*?)</div>', r'<p class="mono-kicker">\1</p>', body)
+    # Replace the old CTA band styling hook with the new callout.
+    body = body.replace('class="btn btn-white btn-lg"', 'class="btn btn-primary btn-lg"')
+    return head(title, desc, live_path) + header(active) + body + footer(scripts)
+
+
+def property_page(name):
+    html = (PUB / name).read_text()
+    title = re.search(r"<title>(.*?)</title>", html).group(1)
+    desc = re.search(r'<meta name="description" content="([^"]*)"', html).group(1)
+    ld = re.search(r'(<script type="application/ld\+json">.*?</script>)', html, re.S)
+    page = page_lifted(name, title, desc, f"/{name}", "properties.html", ("/js/calendar.js",))
+    return page
+
+
+def write(name, html):
+    (OUT / name).write_text(html)
+    print("wrote", OUT / name)
+
+
+shutil.copyfile(PUB / "css" / "style.css", OUT / "css" / "base.css")
+write("index.html", page_index())
+write("properties.html", page_properties())
+write("apply.html", page_apply())
+write("about.html", page_lifted(
+    "about.html", "About | Reign Property Holdings",
+    "A Louisiana-based, woman-owned real estate investment company, with homes managed by veteran-owned StrikeWorks.",
+    "/about.html", "about.html"))
+write("contact.html", page_lifted(
+    "contact.html", "Contact | Reign Property Holdings",
+    "Questions about a home or applying? Call, text or send a message.",
+    "/contact.html", "contact.html"))
+for prop in ("property-1332-tricou-st.html", "property-1334-tricou-st.html", "property-508-avenue-e.html"):
+    write(prop, property_page(prop))

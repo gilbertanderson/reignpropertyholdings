@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>
+    .tile { fill: #111214; } .glyph { fill: #FAFAF7; } .peak { fill: #FFC266; }
+    @media (prefers-color-scheme: dark) { .tile { fill: #ECECEA; } .glyph { fill: #111214; } .peak { fill: #BF7300; } }
+  </style>
+  <rect class="tile" width="64" height="64" rx="14"/>
+  <path class="glyph" fill-rule="evenodd" d="M12 46V25.5l10.5 8.2L32 15.5l9.5 18.2L52 25.5V46H12Zm16.8 0v-6.8a3.2 3.2 0 0 1 6.4 0V46h-6.4Z"/>
+  <circle class="peak" cx="32" cy="11" r="2.6"/>
+  <rect class="glyph" x="12" y="49" width="40" height="3.2"/>
+</svg>
