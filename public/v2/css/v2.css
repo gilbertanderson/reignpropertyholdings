@@ -493,6 +493,10 @@ body.v2 { font-size: 1.0625rem; line-height: 1.6; }
 .logo3d.is-hover-mode.is-r .logo3d-turn { transform: rotateZ(90deg); }
 .logo3d.is-hover-mode .logo3d-r { fill: var(--c0); transition: fill 300ms ease; }
 .logo3d.is-hover-mode.is-r .logo3d-r { fill: var(--c1); transition-delay: 700ms; }
+@media (prefers-reduced-motion: reduce) {
+  .logo3d.is-hover-mode .logo3d-turn,
+  .logo3d.is-hover-mode .logo3d-r { transition: none; }
+}
 .headline .hl, .headline .hl-warm { cursor: default; }
 
 /* Theme switch: a 44px sun/moon icon button, as on gilbertanderson.com. */

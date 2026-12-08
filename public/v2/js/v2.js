@@ -80,9 +80,11 @@
 (function () {
   var logo = document.querySelector("[data-logo3d]");
   if (!logo) return;
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  // Reduced motion keeps hover and click; the CSS makes the change instant.
   var pinned = false;
-  var hover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  // any-hover, not hover: a touchscreen laptop reports its touch screen as
+  // the primary pointer, but its mouse or trackpad can still hover.
+  var hover = window.matchMedia("(any-hover: hover)").matches;
   if (hover) logo.classList.add("is-hover-mode");
   var on = function () { logo.classList.add("is-r"); };
   var off = function () { if (!pinned) logo.classList.remove("is-r"); };

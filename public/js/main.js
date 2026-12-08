@@ -1,5 +1,8 @@
 // Mobile nav toggle
-document.addEventListener("DOMContentLoaded", function () {
+(function (fn) {
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fn);
+  else fn();
+})(function () {
   var toggle = document.querySelector(".nav-toggle");
   var panel = document.querySelector(".mobile-panel");
   if (toggle && panel) {
