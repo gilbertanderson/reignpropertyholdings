@@ -194,20 +194,20 @@ def rewrite(body):
 
 PROPS = [
     dict(
-        slug="1334-tricou-st", page="property-1334-tricou-st.html", name="1334 Tricou St",
-        city="New Orleans, LA 70117", type="Multi-Family", photos="10 photos",
-        specs="2 <span>bd</span> 1 <span>ba</span> 1,117 <span>sqft</span>",
-        tags=["Open Concept", "Covered Porch"], stays=True,
-        img="1334-tricou/exterior-front", widths=[400, 800, 1200, 1600], w=1600, h=1067,
-        status=("open", "Open for applications"),
-    ),
-    dict(
         slug="1332-tricou-st", page="property-1332-tricou-st.html", name="1332 Tricou St",
         city="New Orleans, LA 70117", type="Multi-Family", photos="11 photos",
         specs="2 <span>bd</span> 2 <span>ba</span> 1,088 <span>sqft</span>",
         tags=["Central Air", "Off-Street Parking"], stays=True,
         img="1332-tricou/exterior-front", widths=[400, 800, 1200], w=1600, h=1067,
-        status=("soon", "Not open for applications yet"),
+        status=("open", "Open month to month"),
+    ),
+    dict(
+        slug="1334-tricou-st", page="property-1334-tricou-st.html", name="1334 Tricou St",
+        city="New Orleans, LA 70117", type="Multi-Family", photos="10 photos",
+        specs="2 <span>bd</span> 1 <span>ba</span> 1,117 <span>sqft</span>",
+        tags=["Open Concept", "Covered Porch"], stays=True,
+        img="1334-tricou/exterior-front", widths=[400, 800, 1200, 1600], w=1600, h=1067,
+        status=("booked", "Booked"),
     ),
     dict(
         slug="508-avenue-e", page="property-508-avenue-e.html", name="508 Avenue E",
@@ -369,7 +369,7 @@ def page_index():
         </picture>
       </a>
       <div class="now-leasing-body">
-        <span class="status-pill status-open">Open for applications</span>
+        <span class="status-pill status-open">{feat["status"][1]}</span>
         <h2 id="feature-h"><a href="/v2/{feat['page']}">{feat['name']}</a></h2>
         <p class="card-city">{feat['city']} &middot; Holy Cross</p>
         <div class="card-specs">{feat['specs']}</div>
