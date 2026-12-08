@@ -6,8 +6,10 @@
   <rect class="tile" width="64" height="64" rx="14"/>
   <g class="glyph" transform="translate(32 32.5) scale(0.88) translate(-32 -32.5)">
     <path d="M10 47V21l9.25 10.18V47Z"/>
-    <path fill-rule="evenodd" d="M20.75 47V28.48A20 20 0 0 1 32 16A20 20 0 0 1 44 32l10-11v26H20.75Zm6.75 0V36.5a4.5 4.5 0 0 1 9 0V47h-9Z"/>
+    <path fill-rule="evenodd" d="M20.75 47V28.48A20 20 0 0 1 32 16A20 20 0 0 1 44 32V44.12L54 33.12V47H20.75ZM27.5 47V36.5a4.5 4.5 0 0 1 9 0V47h-9Z"/>
+    <path d="M45.5 30.35L54 21V30.89L45.5 40.24Z"/>
     <rect x="10" y="50.5" width="9.25" height="3.5"/>
-    <rect x="20.75" y="50.5" width="33.25" height="3.5"/>
+    <rect x="20.75" y="50.5" width="23.25" height="3.5"/>
+    <rect x="45.5" y="50.5" width="8.5" height="3.5"/>
   </g>
 </svg>
