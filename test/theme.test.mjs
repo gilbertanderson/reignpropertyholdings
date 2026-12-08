@@ -38,8 +38,14 @@ for (const page of pages) {
   t(`${page}: theme.js has no defer/async`, !/theme\.js"[^>]*\b(defer|async)\b/.test(html));
   t(`${page}: theme.js is inside <head>`, html.indexOf('js/theme.js') < html.indexOf('</head>'));
 
-  t(`${page}: has a toggle button`, /data-theme-toggle(?!-)/.test(html));
-  t(`${page}: toggle carries a label span`, /data-theme-toggle-label/.test(html));
+  // The switch can be turned off in build-v2.py (THEME_SWITCH). Then the page
+  // must say so with data-theme-auto, so theme.js drops stored overrides and
+  // nobody is stuck in a theme they can no longer change.
+  if (/data-theme-toggle(?!-)/.test(html)) {
+    t(`${page}: toggle carries a label span`, /data-theme-toggle-label/.test(html));
+  } else {
+    t(`${page}: no switch, so the page follows the system theme`, /<html[^>]*data-theme-auto/.test(html));
+  }
 }
 
 // --- CSS ------------------------------------------------------------------
