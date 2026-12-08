@@ -74,33 +74,64 @@
 })();
 
 // Home hero: the logo rests as the crown and turns into the blue R. On a
-// desktop pointer it turns while you point at "home", "New Orleans" or a home.
+// desktop pointer it turns while you point at "home" or a home card.
 // A click (or tap) on the logo turns it and keeps it turned until the next
 // click, on any device; that also stops the touch loop.
 (function () {
   var logo = document.querySelector("[data-logo3d]");
-  if (!logo) return;
   // Reduced motion keeps hover and click; the CSS makes the change instant.
   var pinned = false;
   // any-hover, not hover: a touchscreen laptop reports its touch screen as
   // the primary pointer, but its mouse or trackpad can still hover.
   var hover = window.matchMedia("(any-hover: hover)").matches;
-  if (hover) logo.classList.add("is-hover-mode");
-  var on = function () { logo.classList.add("is-r"); };
-  var off = function () { if (!pinned) logo.classList.remove("is-r"); };
-  if (hover) {
-    var targets = document.querySelectorAll(".headline .hl, .headline .hl-warm, .now-leasing, .card");
-    Array.prototype.forEach.call(targets, function (el) {
-      el.addEventListener("mouseenter", on);
-      el.addEventListener("mouseleave", off);
-      el.addEventListener("focusin", on);
-      el.addEventListener("focusout", off);
+  if (logo) {
+    if (hover) logo.classList.add("is-hover-mode");
+    var on = function () { logo.classList.add("is-r"); };
+    var off = function () { if (!pinned) logo.classList.remove("is-r"); };
+    if (hover) {
+      var rTargets = document.querySelectorAll(
+        ".headline .hl, .now-leasing, .card"
+      );
+      Array.prototype.forEach.call(rTargets, function (el) {
+        el.addEventListener("mouseenter", on);
+        el.addEventListener("mouseleave", off);
+        el.addEventListener("focusin", on);
+        el.addEventListener("focusout", off);
+      });
+    }
+    logo.style.cursor = "pointer";
+    logo.addEventListener("click", function () {
+      logo.classList.add("is-hover-mode");
+      pinned = !pinned;
+      logo.classList.toggle("is-r", pinned);
     });
   }
-  logo.style.cursor = "pointer";
-  logo.addEventListener("click", function () {
-    logo.classList.add("is-hover-mode");
-    pinned = !pinned;
-    logo.classList.toggle("is-r", pinned);
+
+  // New Orleans, apply/book CTAs: warm the header mark, Reign, and hero 3D logo.
+  var root = document.documentElement;
+  var warmLabel = /^(How applying works|Book|See the home)$/;
+  var syncWarm = function () {
+    var active = document.activeElement;
+    var on = warmTargets.some(function (el) {
+      return el.matches(":hover") || el === active || (active && el.contains(active));
+    });
+    root.classList.toggle("is-logo-warm", on);
+  };
+  var warmOn = function () { syncWarm(); };
+  var warmOff = function () { requestAnimationFrame(syncWarm); };
+  var warmTargets = [];
+  document.querySelectorAll(".headline .hl-warm").forEach(function (el) {
+    if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "0");
+    warmTargets.push(el);
+  });
+  document.querySelectorAll("a.btn, button.btn").forEach(function (el) {
+    var label = (el.textContent || "").replace(/\s+/g, " ").trim();
+    if (warmLabel.test(label)) warmTargets.push(el);
+  });
+  warmTargets.forEach(function (el) {
+    el.addEventListener("mouseenter", warmOn);
+    el.addEventListener("mouseleave", warmOff);
+    el.addEventListener("focusin", warmOn);
+    el.addEventListener("focusout", warmOff);
   });
 })();

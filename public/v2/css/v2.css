@@ -377,6 +377,17 @@ body.v2 { font-size: 1.0625rem; line-height: 1.6; }
 .v2 .site-header .brand:focus-visible .brand-r { fill: var(--blue-600); }
 .v2 .site-header .brand:hover .brand-primary,
 .v2 .site-header .brand:focus-visible .brand-primary { color: var(--blue-600); }
+/* CTA / New Orleans hover: whole mark and Reign use --warm (v2.js adds .is-logo-warm). */
+html.is-logo-warm .v2 .site-header .brand-mark { color: var(--warm); }
+html.is-logo-warm .v2 .site-header .brand-mark .brand-ink,
+html.is-logo-warm .v2 .site-header .brand-mark .brand-r { fill: currentColor; }
+html.is-logo-warm .v2 .site-header .brand-primary { color: var(--warm); }
+html.is-logo-warm .v2 .site-header .brand:hover .brand-mark,
+html.is-logo-warm .v2 .site-header .brand:focus-visible .brand-mark { color: var(--ink-900); }
+html.is-logo-warm .v2 .site-header .brand:hover .brand-r,
+html.is-logo-warm .v2 .site-header .brand:focus-visible .brand-r { fill: var(--blue-600); }
+html.is-logo-warm .v2 .site-header .brand:hover .brand-primary,
+html.is-logo-warm .v2 .site-header .brand:focus-visible .brand-primary { color: var(--blue-600); }
 @media (prefers-reduced-motion: reduce) {
   .v2 .brand-mark .brand-ink,
   .v2 .brand-mark .brand-r { transition: none; }
@@ -493,11 +504,29 @@ body.v2 { font-size: 1.0625rem; line-height: 1.6; }
   --logo3d-face-blue: var(--blue-600);
   --logo3d-side-blue: #084A9A;
   --logo3d-edge-blue: #2F6DB8;
+  --logo3d-face-warm: var(--warm);
+  --logo3d-side-warm: #8F5600;
+  --logo3d-edge-warm: #D98E26;
 }
-:root[data-theme="dark"] .logo3d { --logo3d-side-blue: #3F7FC4; --logo3d-edge-blue: #2A5A8F; }
+:root[data-theme="dark"] .logo3d {
+  --logo3d-side-blue: #3F7FC4; --logo3d-edge-blue: #2A5A8F;
+  --logo3d-side-warm: #B87A1A; --logo3d-edge-warm: #FFD699;
+}
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .logo3d { --logo3d-side-blue: #3F7FC4; --logo3d-edge-blue: #2A5A8F; }
+  :root:not([data-theme="light"]) .logo3d {
+    --logo3d-side-blue: #3F7FC4; --logo3d-edge-blue: #2A5A8F;
+    --logo3d-side-warm: #B87A1A; --logo3d-edge-warm: #FFD699;
+  }
 }
+html.is-logo-warm .logo3d {
+  --logo3d-face: var(--logo3d-face-warm);
+  --logo3d-side: var(--logo3d-side-warm);
+  --logo3d-edge: var(--logo3d-edge-warm);
+  --logo3d-face-blue: var(--logo3d-face-warm);
+  --logo3d-side-blue: var(--logo3d-side-warm);
+  --logo3d-edge-blue: var(--logo3d-edge-warm);
+}
+html.is-logo-warm .logo3d-layer .logo3d-r { animation: none; }
 .logo3d-layer { --c0: var(--logo3d-side); --c1: var(--logo3d-side-blue); }
 .logo3d-layer:first-child { --c0: var(--logo3d-face); --c1: var(--logo3d-face-blue); }
 .logo3d-layer:last-child { --c0: var(--logo3d-edge); --c1: var(--logo3d-edge-blue); }
@@ -529,6 +558,8 @@ body.v2 { font-size: 1.0625rem; line-height: 1.6; }
   .logo3d.is-hover-mode .logo3d-r { transition: none; }
 }
 .headline .hl, .headline .hl-warm { cursor: default; }
+.headline .hl-warm:focus { outline: none; }
+.headline .hl-warm:focus-visible { outline: 2px solid var(--blue-600); outline-offset: 4px; border-radius: 2px; }
 
 /* Theme switch: 44px circular sun/moon button, matching gilbertanderson.com. */
 .theme-switch {
