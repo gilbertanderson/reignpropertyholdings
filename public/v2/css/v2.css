@@ -446,3 +446,28 @@ body.v2 { font-size: 1.0625rem; line-height: 1.6; }
   .now-leasing { grid-template-columns: 1fr; gap: 16px; }
   .now-leasing-actions { padding: 0; }
 }
+
+/* Turned blue: once the mark reaches 90 degrees, the crown body (the R)
+   goes blue and the base bar keeps its ink. Same 9s clock as the turn. */
+.logo3d {
+  --logo3d-face-blue: var(--blue-600);
+  --logo3d-side-blue: #084A9A;
+  --logo3d-edge-blue: #2F6DB8;
+}
+:root[data-theme="dark"] .logo3d { --logo3d-side-blue: #3F7FC4; --logo3d-edge-blue: #2A5A8F; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .logo3d { --logo3d-side-blue: #3F7FC4; --logo3d-edge-blue: #2A5A8F; }
+}
+.logo3d-layer { --c0: var(--logo3d-side); --c1: var(--logo3d-side-blue); }
+.logo3d-layer:first-child { --c0: var(--logo3d-face); --c1: var(--logo3d-face-blue); }
+.logo3d-layer:last-child { --c0: var(--logo3d-edge); --c1: var(--logo3d-edge-blue); }
+.logo3d-layer .logo3d-ink { fill: var(--c0); }
+.logo3d-layer .logo3d-r { fill: var(--c0); animation: logo3d-r-blue 9s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+@keyframes logo3d-r-blue {
+  0%, 42% { fill: var(--c0); }
+  47%, 80% { fill: var(--c1); }
+  86%, 100% { fill: var(--c0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo3d-layer .logo3d-r { animation: none; }
+}

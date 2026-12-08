@@ -390,7 +390,7 @@ A design refresh lives at `/v2/` beside the live site, for the owner to review
 before anything replaces the current pages. Nothing outside `public/v2/` and
 `scripts/build-v2.py` changed.
 
-- New logo: a crown that reads as an R when turned 90 degrees clockwise (base line = stem, round point = bowl, right point = leg) (`public/v2/brand/mark.svg`),
+- New logo: a crown that reads as an R when turned 90 degrees clockwise (base line = stem, round point = bowl, right point = leg), with a small break at x=20 that sets the left point apart from the R. In the home hero it turns in 3D and the R goes blue at 90 degrees (`public/v2/brand/mark.svg`),
   with a favicon that flips for dark mode and PNG icons at 32/180/192/512.
 - Layout on the gilbertanderson.com design system: display headline with accent
   and warm words, mono kickers, hairlines instead of shadows, ink primary buttons.
