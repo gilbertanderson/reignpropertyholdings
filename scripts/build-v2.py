@@ -24,8 +24,7 @@ OUT = PUB / "v2"
 # --root builds the live site: pages go to public/ (assets stay under /v2/),
 # and the content is lifted from public/v1/, the archived pre-refresh pages.
 ROOT = "--root" in sys.argv
-# --preview builds the live content into public/v3/ (noindex) with the
-# rebuilt theme toggle, so it can be tried before it goes to the root.
+# --preview builds the live content into public/v3/ (noindex).
 PREVIEW = "--preview" in sys.argv
 SRC = PUB / "v1" if (ROOT or PREVIEW) else PUB
 (OUT / "css").mkdir(parents=True, exist_ok=True)
@@ -41,21 +40,15 @@ NAV = [
 ]
 
 
-# The sun/moon theme switch is off for now (Dec 8 2026, Gilbert's call)
-# while it is made reliable. With it off, pages carry data-theme-auto, so
-# theme.js ignores any stored override and the site follows the system
-# setting. Set THEME_SWITCH = True to bring it back in the header and footer.
-THEME_SWITCH = PREVIEW
-# The rebuilt toggle: a sun/moon slider. Its look comes from CSS keyed on the
-# page's theme (not on state the script has to keep in sync), and theme.js
-# handles clicks through one document-level listener bound in <head>, so it
-# works however late the rest of the page's scripts run.
-THEME_SWITCH_HTML = ('''      <button type="button" class="theme-flip" data-theme-flip aria-label="Dark mode" aria-pressed="false">
-        <span class="theme-flip-track" aria-hidden="true">
-          <svg class="theme-flip-sun" viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-          <svg class="theme-flip-moon" viewBox="0 0 24 24" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-          <span class="theme-flip-knob"></span>
-        </span>
+# Sun/moon theme switch (same circular control as gilbertanderson.com), left of
+# Resident Login in the header and again in the footer. Icons and pressed state
+# come from CSS / a head-bound click listener, so the control stays in sync
+# even if later scripts run late. Set THEME_SWITCH = False to follow system
+# only (pages then carry data-theme-auto).
+THEME_SWITCH = True
+THEME_SWITCH_HTML = ('''      <button type="button" class="theme-switch" data-theme-flip aria-label="Switch to dark mode" aria-pressed="false">
+        <svg class="theme-switch-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="theme-switch-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       </button>
 ''' if THEME_SWITCH else "")
 HTML_TAG = '<html lang="en">' if THEME_SWITCH else '<html lang="en" data-theme-auto>'
@@ -94,6 +87,20 @@ def head(title, desc, live_path, extra=""):
 """
 
 
+def brand_mark_svg():
+    # Same R/ink split as the hero 3D mark: only the R pieces go blue on hover.
+    return (
+        f'<svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">'
+        f'<path class="brand-ink" d="{LOGO_LEFT}"/>'
+        f'<path class="brand-r" fill-rule="evenodd" d="{LOGO_R}"/>'
+        f'<path class="brand-ink" d="{LOGO_LEG}"/>'
+        f'<rect class="brand-ink" x="10" y="48.5" width="8.5" height="3.5"/>'
+        f'<rect class="brand-r" x="20" y="48.5" width="24" height="3.5"/>'
+        f'<rect class="brand-r" x="45.5" y="48.5" width="8.5" height="3.5"/>'
+        f'</svg>'
+    )
+
+
 def header(active):
     links = "\n".join(
         f'      <a href="{href(p)}"{" aria-current=\"page\"" if p == active else ""}>{label}</a>'
@@ -104,8 +111,8 @@ def header(active):
 <header class="site-header">
   <div class="container nav">
     <a href="/v2/" class="brand" aria-label="Reign Property Holdings, home">
-      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10 47V21l8.5 9.35V47Z"/><path fill="currentColor" fill-rule="evenodd" d="M20 47V32A20 20 0 0 1 32 16A20 20 0 0 1 44 32L54 21V35.71L43.74 47H20ZM27.5 47V36.5a4.5 4.5 0 0 1 9 0V47h-9Z"/><path fill="currentColor" d="M54 37.94V47H45.76Z"/><rect x="10" y="48.5" width="8.5" height="3.5" fill="currentColor"/><rect x="20" y="48.5" width="24" height="3.5" fill="currentColor"/><rect x="45.5" y="48.5" width="8.5" height="3.5" fill="currentColor"/></svg>
-      <span class="brand-name">Reign<span class="brand-sub">Property Holdings &middot; New Orleans</span></span>
+      {brand_mark_svg()}
+      <span class="brand-name"><span class="brand-primary">Reign</span><span class="brand-sub">Property Holdings</span></span>
     </a>
     <nav class="nav-links" aria-label="Main">
 {links}
@@ -138,7 +145,7 @@ def footer(scripts=()):
     <div class="footer-grid">
       <div class="footer-brand">
         <div class="brand">
-          <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10 47V21l8.5 9.35V47Z"/><path fill="currentColor" fill-rule="evenodd" d="M20 47V32A20 20 0 0 1 32 16A20 20 0 0 1 44 32L54 21V35.71L43.74 47H20ZM27.5 47V36.5a4.5 4.5 0 0 1 9 0V47h-9Z"/><path fill="currentColor" d="M54 37.94V47H45.76Z"/><rect x="10" y="48.5" width="8.5" height="3.5" fill="currentColor"/><rect x="20" y="48.5" width="24" height="3.5" fill="currentColor"/><rect x="45.5" y="48.5" width="8.5" height="3.5" fill="currentColor"/></svg>
+          {brand_mark_svg()}
           <span>Reign Property Holdings</span>
         </div>
         <p>A Louisiana-based, woman-owned real estate investment company acquiring and renovating quality rental housing across the Greater New Orleans area, professionally managed by StrikeWorks, a veteran-owned company.</p>

@@ -41,8 +41,12 @@ for (const page of pages) {
   // The switch can be turned off in build-v2.py (THEME_SWITCH). Then the page
   // must say so with data-theme-auto, so theme.js drops stored overrides and
   // nobody is stuck in a theme they can no longer change.
-  if (/data-theme-toggle(?!-)/.test(html)) {
-    t(`${page}: toggle carries a label span`, /data-theme-toggle-label/.test(html));
+  const hasToggle = /data-theme-toggle(?!-)/.test(html);
+  const hasFlip = /data-theme-flip/.test(html);
+  if (hasToggle || hasFlip) {
+    if (hasToggle) t(`${page}: toggle carries a label span`, /data-theme-toggle-label/.test(html));
+    if (hasFlip) t(`${page}: flip toggle left of Resident Login`, /data-theme-flip[\s\S]*?nav-portal|nav-cta[\s\S]*?data-theme-flip[\s\S]*?nav-portal/.test(html));
+    t(`${page}: switch on, so no data-theme-auto`, !/<html[^>]*data-theme-auto/.test(html));
   } else {
     t(`${page}: no switch, so the page follows the system theme`, /<html[^>]*data-theme-auto/.test(html));
   }

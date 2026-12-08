@@ -50,7 +50,7 @@ const { server, base } = local ? await serve() : { server: null, base: process.e
 const browser = await playwright.chromium.launch();
 
 const SITES = [
-  { name: 'root', prefix: '/', toggle: false },
+  { name: 'root', prefix: '/', toggle: true },
   { name: 'v3', prefix: '/v3/', toggle: true },
 ];
 const PAGES = ['', 'properties.html', 'apply.html', 'about.html', 'contact.html', 'property-1332-tricou-st.html'];

@@ -45,7 +45,10 @@
   function syncFlips() {
     var dark = shownTheme() === "dark";
     var flips = document.querySelectorAll("[data-theme-flip]");
-    for (var i = 0; i < flips.length; i++) flips[i].setAttribute("aria-pressed", dark ? "true" : "false");
+    for (var i = 0; i < flips.length; i++) {
+      flips[i].setAttribute("aria-pressed", dark ? "true" : "false");
+      flips[i].setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+    }
   }
   document.addEventListener("click", function (event) {
     var target = event.target;
