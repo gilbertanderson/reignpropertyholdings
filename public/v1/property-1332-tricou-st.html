@@ -206,20 +206,16 @@
         </div>
       </div>
 
-      <!-- This home is marked available:false in functions/_shared/turbotenant.js,
-           so /apply/1332-tricou-st redirects to the contact form rather than an
-           application. Rent still links there and stays enabled — the fallback
-           is graceful, and the copy below sets the expectation. Book is the
-           primary button because the furnished stay is the offer that exists
-           today; when the unit reopens for long-term leasing, flip that flag
-           and swap which of the two carries btn-primary. -->
+      <!-- Open month to month (functions/_shared/turbotenant.js): rent through
+           TurboTenant, or book a furnished stay on VRBO or Airbnb. -->
       <aside class="sidebar-card">
         <h3>Interested in this property?</h3>
-        <p>Book a furnished stay of 30 nights or more, or apply for the long-term lease &mdash; we&rsquo;ll follow up if it isn&rsquo;t taking long-term applications right now.</p>
+        <p>Open now, month to month. Apply online through TurboTenant, or book a furnished stay of 30 nights or more on VRBO or Airbnb.</p>
         <div class="sidebar-cta-group">
-          <a href="#stays" class="btn btn-primary">Book</a>
-          <a href="/apply/1332-tricou-st" class="btn btn-outline">Rent</a>
+          <a href="#stays" class="btn btn-outline">Book</a>
+          <a href="/apply/1332-tricou-st" class="btn btn-primary">Rent</a>
         </div>
+        <p class="powered-by">Applications are handled securely by <strong>TurboTenant</strong>, where you&rsquo;ll create a free renter account to apply. <a href="/v1/apply.html#step-ready">See how applying works</a>.</p>
         <div class="sidebar-contact-item">
           <div class="icon">&#128222;</div>
           <div><strong><a href="tel:5043502120">(504) 350-2120</a></strong><span>Call or text</span></div>
