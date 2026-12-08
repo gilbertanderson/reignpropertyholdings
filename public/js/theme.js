@@ -32,6 +32,12 @@
 
   // Runs synchronously, before <body> — this is the line that prevents the
   // flash. Everything else in this file can safely wait for DOMContentLoaded.
+  // Pages built with the switch turned off say so with data-theme-auto: follow
+  // the system setting and drop any override a visitor saved earlier.
+  if (root.hasAttribute("data-theme-auto")) {
+    apply(null);
+    return;
+  }
   apply(stored());
 
   // Run once the DOM is parsed. If this script ever runs late (deferred, or
