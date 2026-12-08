@@ -126,10 +126,24 @@
     var source = gallery.querySelector(".gallery-main [data-gallery-source]");
     var thumbs = gallery.querySelectorAll(".gallery-thumbs button");
 
+    // Center a thumbnail by scrolling the strip sideways only. scrollIntoView
+    // also scrolls the window when the strip is below the fold, which made
+    // every property page load already scrolled down on desktop.
+    var strip = gallery.querySelector(".gallery-thumbs");
+    function centerThumb(btn, smooth) {
+      if (!strip) return;
+      var left = btn.offsetLeft - (strip.clientWidth - btn.offsetWidth) / 2;
+      if (strip.scrollTo) {
+        strip.scrollTo({ left: left, behavior: smooth ? "smooth" : "auto" });
+      } else {
+        strip.scrollLeft = left;
+      }
+    }
+
     function focusThumb(btn) {
       thumbs.forEach(function (b) { b.classList.remove("active"); });
       btn.classList.add("active");
-      btn.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
+      centerThumb(btn, true);
     }
 
     thumbs.forEach(function (btn) {
@@ -148,7 +162,7 @@
 
     var active = gallery.querySelector(".gallery-thumbs button.active");
     if (active) {
-      active.scrollIntoView({ inline: "center", block: "nearest", behavior: "auto" });
+      centerThumb(active, false);
     }
   });
 

@@ -539,3 +539,4 @@ body.v2 { font-size: 1.0625rem; line-height: 1.6; }
 .v2 .card-link { display: inline-flex; align-items: center; min-height: 44px; }
 .v2 .card-rent { margin: 6px 0 0; color: var(--ink-700); }
 .v2 .card-rent strong { font-family: var(--font-display); font-size: 1.15rem; color: var(--ink-900); }
+.v2 .gallery-thumbs { position: relative; }
