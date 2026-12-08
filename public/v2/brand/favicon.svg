@@ -5,7 +5,7 @@
   </style>
   <rect class="tile" width="64" height="64" rx="14"/>
   <g class="glyph" transform="translate(32 32.5) scale(0.88) translate(-32 -32.5)">
-    <path fill-rule="evenodd" d="M10 47V27l7 6V21a11 11 0 0 1 22 0v12l15-14v28H10Zm14 0V28a4 4 0 0 1 8 0v19h-8Z"/>
+    <path fill-rule="evenodd" d="M10 47V22.8l11 9.2V22.5a11 11 0 0 1 22 0V32l11-10.1V47H10Zm18.5 0V39a3.5 3.5 0 0 1 7 0v8h-7Z"/>
     <rect x="10" y="50.5" width="44" height="3.5"/>
   </g>
 </svg>
