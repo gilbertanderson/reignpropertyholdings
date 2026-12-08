@@ -27,17 +27,20 @@ export const LISTINGS = {
     envKey: "TURBOTENANT_APPLY_URL_1332_TRICOU_ST",
     page: "/property-1332-tricou-st.html",
     url: "https://rental.turbotenant.com/p/1332-1334-tricou-st-new-orleans-la-unit-1332/11915ba0-3391-4c6f-8baf-d95d9589f1ad",
-    // Not accepting applications yet, so Apply goes to the contact form
-    // instead of the listing. Flip to true when the unit opens up.
-    available: false,
+    // Open month to month (Dec 8 2026, per the owner): rent through
+    // TurboTenant, or book a furnished stay on VRBO or Airbnb.
+    available: true,
   },
   "1334-tricou-st": {
     name: "1334 Tricou St",
     envKey: "TURBOTENANT_APPLY_URL_1334_TRICOU_ST",
     page: "/property-1334-tricou-st.html",
     url: "https://rental.turbotenant.com/p/1332-1334-tricou-st-new-orleans-la-unit-1334/bdeb7acd-242d-4391-8134-e403717fc77f",
-    // Open for September.
-    available: true,
+    // Booked (Dec 8 2026, per the owner), so Apply goes to the contact form
+    // instead of the listing. Flip back to true when it opens again. Not
+    // `leased`: the owner said booked, so the site says booked.
+    available: false,
+    booked: true,
   },
   // Owned and managed by StrikeWorks (StrikeWorks Studio, dba StrikeWorks) —
   // not owned by Reign Property Holdings, which owns 1332 and 1334 Tricou St

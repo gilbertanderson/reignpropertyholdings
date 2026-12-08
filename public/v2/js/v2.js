@@ -72,3 +72,33 @@
     });
   }, { passive: true });
 })();
+
+// Home hero: the logo rests as the crown and turns into the blue R. On a
+// desktop pointer it turns while you point at "home", "New Orleans" or a home.
+// A click (or tap) on the logo turns it and keeps it turned until the next
+// click, on any device; that also stops the touch loop.
+(function () {
+  var logo = document.querySelector("[data-logo3d]");
+  if (!logo) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var pinned = false;
+  var hover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  if (hover) logo.classList.add("is-hover-mode");
+  var on = function () { logo.classList.add("is-r"); };
+  var off = function () { if (!pinned) logo.classList.remove("is-r"); };
+  if (hover) {
+    var targets = document.querySelectorAll(".headline .hl, .headline .hl-warm, .now-leasing, .card");
+    Array.prototype.forEach.call(targets, function (el) {
+      el.addEventListener("mouseenter", on);
+      el.addEventListener("mouseleave", off);
+      el.addEventListener("focusin", on);
+      el.addEventListener("focusout", off);
+    });
+  }
+  logo.style.cursor = "pointer";
+  logo.addEventListener("click", function () {
+    logo.classList.add("is-hover-mode");
+    pinned = !pinned;
+    logo.classList.toggle("is-r", pinned);
+  });
+})();

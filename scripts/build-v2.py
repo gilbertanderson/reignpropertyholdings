@@ -13,6 +13,7 @@ Usage: python3 -I scripts/build-v2.py public
 Re-run after editing a live page so /v2/ picks up the change. v2.css,
 v2.js and brand/ are hand-written and not touched by this script.
 """
+import math
 import re
 import shutil
 import sys
@@ -80,14 +81,19 @@ def header(active):
 <header class="site-header">
   <div class="container nav">
     <a href="/v2/" class="brand" aria-label="Reign Property Holdings, home">
-      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10 47V21l9.25 10.18V47Z"/><path fill="currentColor" fill-rule="evenodd" d="M20.75 47V28.48A20 20 0 0 1 32 16A20 20 0 0 1 44 32l10-11v26H20.75Zm6.75 0V36.5a4.5 4.5 0 0 1 9 0V47h-9Z"/><rect x="10" y="50.5" width="9.25" height="3.5" fill="currentColor"/><rect x="20.75" y="50.5" width="33.25" height="3.5" fill="currentColor"/></svg>
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10 47V21l8.5 9.35V47Z"/><path fill="currentColor" fill-rule="evenodd" d="M20 47V32A20 20 0 0 1 32 16A20 20 0 0 1 44 32L54 21V35.71L43.74 47H20ZM27.5 47V36.5a4.5 4.5 0 0 1 9 0V47h-9Z"/><path fill="currentColor" d="M54 37.94V47H45.76Z"/><rect x="10" y="48.5" width="8.5" height="3.5" fill="currentColor"/><rect x="20" y="48.5" width="24" height="3.5" fill="currentColor"/><rect x="45.5" y="48.5" width="8.5" height="3.5" fill="currentColor"/></svg>
       <span class="brand-name">Reign<span class="brand-sub">Property Holdings &middot; New Orleans</span></span>
     </a>
     <nav class="nav-links" aria-label="Main">
 {links}
     </nav>
     <div class="nav-cta">
-      <a href="/portal" class="nav-portal">Resident login</a>
+      <button type="button" class="theme-switch" data-theme-toggle data-theme-switch aria-label="Switch color theme">
+        <svg class="theme-switch-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="theme-switch-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <span class="visually-hidden" data-theme-toggle-label>Switch color theme</span>
+      </button>
+      <a href="/portal" class="nav-portal">Resident Login</a>
       <a href="/v2/apply.html" class="btn btn-primary">Apply</a>
       <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
@@ -95,7 +101,7 @@ def header(active):
   <div class="mobile-panel container">
     <a href="/v2/">Home</a>
 {mobile}
-    <a href="/portal">Resident login</a>
+    <a href="/portal">Resident Login</a>
   </div>
 </header>
 <main id="main">
@@ -114,7 +120,7 @@ def footer(scripts=()):
     <div class="footer-grid">
       <div class="footer-brand">
         <div class="brand">
-          <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10 47V21l9.25 10.18V47Z"/><path fill="currentColor" fill-rule="evenodd" d="M20.75 47V28.48A20 20 0 0 1 32 16A20 20 0 0 1 44 32l10-11v26H20.75Zm6.75 0V36.5a4.5 4.5 0 0 1 9 0V47h-9Z"/><rect x="10" y="50.5" width="9.25" height="3.5" fill="currentColor"/><rect x="20.75" y="50.5" width="33.25" height="3.5" fill="currentColor"/></svg>
+          <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10 47V21l8.5 9.35V47Z"/><path fill="currentColor" fill-rule="evenodd" d="M20 47V32A20 20 0 0 1 32 16A20 20 0 0 1 44 32L54 21V35.71L43.74 47H20ZM27.5 47V36.5a4.5 4.5 0 0 1 9 0V47h-9Z"/><path fill="currentColor" d="M54 37.94V47H45.76Z"/><rect x="10" y="48.5" width="8.5" height="3.5" fill="currentColor"/><rect x="20" y="48.5" width="24" height="3.5" fill="currentColor"/><rect x="45.5" y="48.5" width="8.5" height="3.5" fill="currentColor"/></svg>
           <span>Reign Property Holdings</span>
         </div>
         <p>A Louisiana-based, woman-owned real estate investment company acquiring and renovating quality rental housing across the Greater New Orleans area, professionally managed by StrikeWorks, a veteran-owned company.</p>
@@ -131,7 +137,7 @@ def footer(scripts=()):
       <div>
         <h2>Residents</h2>
         <ul>
-          <li><a href="/portal">Resident login</a></li>
+          <li><a href="/portal">Resident Login</a></li>
           <li><a href="/portal">Pay rent</a></li>
           <li><a href="/portal">Maintenance request</a></li>
         </ul>
@@ -147,10 +153,10 @@ def footer(scripts=()):
     </div>
     <div class="footer-bottom">
       <span>&copy; 2026 Reign Property Holdings LLC. Equal housing opportunity.</span>
-      <span class="footer-preview">Design preview (v2) &middot; <a href="/">Current site</a></span>
-      <button type="button" class="theme-toggle" data-theme-toggle>
-        <span class="theme-toggle-icon" aria-hidden="true">&#127760;</span>
-        <span data-theme-toggle-label>Theme</span>
+      <button type="button" class="theme-switch" data-theme-toggle data-theme-switch aria-label="Switch color theme">
+        <svg class="theme-switch-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="theme-switch-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <span class="visually-hidden" data-theme-toggle-label>Switch color theme</span>
       </button>
     </div>
   </div>
@@ -188,20 +194,22 @@ def rewrite(body):
 
 PROPS = [
     dict(
-        slug="1334-tricou-st", page="property-1334-tricou-st.html", name="1334 Tricou St",
-        city="New Orleans, LA 70117", type="Multi-Family", photos="10 photos",
-        specs="2 <span>bd</span> 1 <span>ba</span> 1,117 <span>sqft</span>",
-        tags=["Open Concept", "Covered Porch"], stays=True,
-        img="1334-tricou/exterior-front", widths=[400, 800, 1200, 1600], w=1600, h=1067,
-        status=("open", "Open for applications"),
-    ),
-    dict(
         slug="1332-tricou-st", page="property-1332-tricou-st.html", name="1332 Tricou St",
         city="New Orleans, LA 70117", type="Multi-Family", photos="11 photos",
         specs="2 <span>bd</span> 2 <span>ba</span> 1,088 <span>sqft</span>",
         tags=["Central Air", "Off-Street Parking"], stays=True,
         img="1332-tricou/exterior-front", widths=[400, 800, 1200], w=1600, h=1067,
-        status=("soon", "Not open for applications yet"),
+        status=("open", "Open month to month"),
+        # Asking rent from its own TurboTenant listing, checked Dec 8 2026.
+        rent="$1,950",
+    ),
+    dict(
+        slug="1334-tricou-st", page="property-1334-tricou-st.html", name="1334 Tricou St",
+        city="New Orleans, LA 70117", type="Multi-Family", photos="10 photos",
+        specs="2 <span>bd</span> 1 <span>ba</span> 1,117 <span>sqft</span>",
+        tags=["Open Concept", "Covered Porch"], stays=True,
+        img="1334-tricou/exterior-front", widths=[400, 800, 1200, 1600], w=1600, h=1067,
+        status=("booked", "Booked"),
     ),
     dict(
         slug="508-avenue-e", page="property-508-avenue-e.html", name="508 Avenue E",
@@ -209,7 +217,7 @@ PROPS = [
         specs="2 <span>bd</span> 2 <span>ba</span> 900 <span>sqft</span>",
         tags=["Renovated", "Off-Street Parking"], stays=False,
         img="508-avenue-e/exterior-front-original", widths=[400, 800, 1024], w=1024, h=682,
-        status=None,  # Leased label comes from /api/listing-status
+        status=("leased", "Leased"),
     ),
 ]
 
@@ -222,9 +230,14 @@ def card(p, lazy=True, level=3):
         book = f'<a href="/v2/{p["page"]}#stays" class="btn btn-outline btn-sm">Book</a>'
     else:
         body_attr = ""
-        status_line = f'<p class="card-listing-status" data-listing-status-label="{p["slug"]}" data-listing-status-compact hidden></p>'
+        status_line = '' if p['status'] else f'<p class="card-listing-status" data-listing-status-label="{p["slug"]}" data-listing-status-compact hidden></p>'
         book = '<button type="button" class="btn btn-outline btn-sm" disabled>Book</button>'
-    rent_cls = "btn-primary" if p["status"] and p["status"][0] == "open" else "btn-outline"
+    rent_line = f'<p class="card-rent"><strong>{p["rent"]}</strong> / month</p>' if p.get("rent") else ""
+    is_open = bool(p["status"]) and p["status"][0] == "open"
+    rent = (
+        f'<a href="/apply/{p["slug"]}" class="btn btn-primary btn-sm">Rent</a>' if is_open
+        else '<a href="/v2/contact.html" class="btn btn-outline btn-sm">Ask about it</a>'
+    )
     pill = (
         f'<span class="status-pill status-{p["status"][0]}">{p["status"][1]}</span>'
         if p["status"] else ""
@@ -246,6 +259,7 @@ def card(p, lazy=True, level=3):
           {pill}
           <h{level} class="card-address"><a href="/v2/{p['page']}">{p['name']}</a></h{level}>
           <div class="card-city">{p['city']}</div>
+          {rent_line}
           <div class="card-specs">{p['specs']}</div>
           {status_line}
           <div class="card-tags">
@@ -255,7 +269,7 @@ def card(p, lazy=True, level=3):
             <a href="/v2/{p['page']}" class="card-link">View home {ARROW}</a>
             <div class="card-footer-actions">
               {book}
-              <a href="/apply/{p['slug']}" class="btn {rent_cls} btn-sm">Rent</a>
+              {rent}
             </div>
           </div>
         </div>
@@ -299,8 +313,9 @@ LOGO_PATH = "M10 47V21l10 11A20 20 0 0 1 32 16A20 20 0 0 1 44 32l10-11v26H10Zm17
 # The same mark split in two for the hero: the left point stays ink, and the
 # middle point, right point and right three-quarters of the base, split in line with the R (the R once the
 # mark turns 90 degrees) go blue.
-LOGO_LEFT = "M10 47V21l10 11V47Z"
-LOGO_R = "M20 47V32A20 20 0 0 1 32 16A20 20 0 0 1 44 32l10-11v26H20Zm7.5 0V36.5a4.5 4.5 0 0 1 9 0V47h-9Z"
+LOGO_LEFT = "M10 47V21l8.5 9.35V47Z"
+LOGO_R = "M20 47V32A20 20 0 0 1 32 16A20 20 0 0 1 44 32L54 21V35.71L43.74 47H20ZM27.5 47V36.5a4.5 4.5 0 0 1 9 0V47h-9Z"
+LOGO_LEG = "M54 37.94V47H45.76Z"
 LOGO_GAP = 1.5
 LOGO_LAYERS = 14  # slices stacked in depth to extrude the flat mark
 
@@ -311,21 +326,21 @@ def logo3d():
     clockwise). Decorative: the page names the company in text already."""
     layers = "".join(
         f'<svg class="logo3d-layer" style="--i:{i}" viewBox="0 0 64 64" focusable="false">'
-        f'<g clip-path="url(#logo3d-cut-l)"><path class="logo3d-ink" d="{LOGO_LEFT}"/><rect class="logo3d-ink" x="10" y="50.5" width="10" height="3.5"/></g>'
-        f'<g clip-path="url(#logo3d-cut-r)"><path class="logo3d-r" fill-rule="evenodd" d="{LOGO_R}"/><rect class="logo3d-r" x="20" y="50.5" width="34" height="3.5"/></g></svg>'
+        f'<g clip-path="url(#logo3d-cut-l)"><path class="logo3d-ink" d="{LOGO_LEFT}"/><rect class="logo3d-ink" x="10" y="48.5" width="8.5" height="3.5"/></g>'
+        f'<path class="logo3d-r" fill-rule="evenodd" d="{LOGO_R}"/><path class="logo3d-ink" d="{LOGO_LEG}"/>'
+        f'<rect class="logo3d-r" x="20" y="48.5" width="24" height="3.5"/><rect class="logo3d-r" x="45.5" y="48.5" width="8.5" height="3.5"/></svg>'
         for i in range(LOGO_LAYERS)
     )
     # A break where the blue R meets the ink: LOGO_GAP viewBox units wide,
     # centred on x=20, cut through the crown and the base alike.
     cuts = (f'<svg width="0" height="0" style="position:absolute"><defs>'
-            f'<clipPath id="logo3d-cut-l"><rect x="0" y="0" width="{20 - LOGO_GAP / 2}" height="64"/></clipPath>'
-            f'<clipPath id="logo3d-cut-r"><rect x="{20 + LOGO_GAP / 2}" y="0" width="64" height="64"/></clipPath>'
+            f'<clipPath id="logo3d-cut-l"><rect x="0" y="0" width="18.5" height="64"/></clipPath>'
+            f'<clipPath id="logo3d-cut-r"><rect x="20" y="0" width="64" height="64"/></clipPath>'
             f'</defs></svg>')
     return f"""<div class="logo3d" aria-hidden="true" data-logo3d>{cuts}
       <div class="logo3d-tilt" data-logo3d-tilt>
         <div class="logo3d-turn">{layers}</div>
       </div>
-      <p class="logo3d-caption"><span class="logo3d-cap-crown">A crown over a home</span><span class="logo3d-cap-r">Turned: the R in Reign</span></p>
     </div>"""
 
 
@@ -363,9 +378,10 @@ def page_index():
         </picture>
       </a>
       <div class="now-leasing-body">
-        <span class="status-pill status-open">Open for applications</span>
+        <span class="status-pill status-open">{feat["status"][1]}</span>
         <h2 id="feature-h"><a href="/v2/{feat['page']}">{feat['name']}</a></h2>
         <p class="card-city">{feat['city']} &middot; Holy Cross</p>
+        {f'<p class="card-rent"><strong>{feat["rent"]}</strong> / month</p>' if feat.get("rent") else ""}
         <div class="card-specs">{feat['specs']}</div>
       </div>
       <div class="now-leasing-actions">
@@ -574,6 +590,34 @@ SEO_TAGS = re.compile(
     re.M | re.S)
 
 
+def page_404():
+    links = [f'<a href="/v2/{p["page"]}">{p["name"]}</a>' for p in PROPS]
+    homes = ", ".join(links[:-1]) + " or " + links[-1]
+    return head(
+        "Page Not Found | Reign Property Holdings",
+        "The page you were looking for isn't here. Browse our homes, see how applying works, or get in touch.",
+        "/404.html",
+    ) + header("") + f"""
+<section class="v2-page-head">
+  <div class="container">
+    <p class="mono-kicker">Error 404</p>
+    <h1>Page not found</h1>
+    <p class="lead">The page you&rsquo;re looking for doesn&rsquo;t exist or has moved.</p>
+    <div class="hero-actions" style="margin-top: 28px">
+      <a href="/v2/properties.html" class="btn btn-primary btn-lg">Browse homes</a>
+      <a href="/v2/apply.html" class="btn btn-outline btn-lg">How applying works</a>
+      <a href="/v2/contact.html" class="btn btn-outline btn-lg">Contact us</a>
+    </div>
+  </div>
+</section>
+<section class="v2-section v2-section-tight">
+  <div class="container">
+    <p class="not-found-homes">Looking for a specific home? Try {homes}. Current residents can sign in at the <a href="/portal">resident portal</a>.</p>
+  </div>
+</section>
+""" + footer()
+
+
 def to_root(name, html):
     """Turn a /v2/ page into the live page at the site root."""
     html = re.sub(r'<!-- /v2/ is a design preview.*?-->\n<meta name="robots" content="noindex">\n', "", html, flags=re.S)
@@ -620,3 +664,9 @@ write("contact.html", page_lifted(
     "/contact.html", "contact.html"))
 for prop in ("property-1332-tricou-st.html", "property-1334-tricou-st.html", "property-508-avenue-e.html"):
     write(prop, property_page(prop))
+if ROOT:
+    # The 404 page has no /v1/ source and stays out of search.
+    html = page_404().replace('href="/v2/"', 'href="/"')
+    html = re.sub(r'/v2/([a-z0-9-]+\.html)', r'/\1', html)
+    (PUB / "404.html").write_text(html)
+    print("wrote", PUB / "404.html")

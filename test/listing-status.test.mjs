@@ -64,13 +64,13 @@ const properties = readFileSync(join(publicDir, 'properties.html'), 'utf8');
 const detail = readFileSync(join(publicDir, 'property-508-avenue-e.html'), 'utf8');
 
 for (const [name, html] of [['index.html', index], ['properties.html', properties]]) {
-  t(`${name}: 508 card carries a status label`, /data-listing-status-label="508-avenue-e"/.test(html));
-  t(`${name}: 508 card's status label is compact`, /data-listing-status-compact/.test(html));
-  // The Rent button always links through TurboTenant, live regardless of
-  // leased/available state — /apply/<slug> falls back to the contact form
-  // gracefully, so there is nothing left to hide it behind.
+  // Cards carry a static status pill now (build-v2.py PROPS), so a leased
+  // or booked card says so without waiting on the API, and offers
+  // "Ask about it" (the contact page) instead of a Rent button that would
+  // only bounce to the contact form.
+  t(`${name}: 508 card shows a Leased pill`, /<span class="status-pill status-leased">Leased<\/span>\s*<h[23] class="card-address"><a href="\/property-508-avenue-e\.html">/.test(html));
   t(`${name}: 508 card's Rent link is not slug-tagged for hiding`, !/data-listing-apply/.test(html));
-  t(`${name}: 508 card has an always-present Rent link`, /href="\/apply\/508-avenue-e" class="btn btn-outline btn-sm">Rent</.test(html));
+  t(`${name}: 508 card asks instead of offering Rent`, !/href="\/apply\/508-avenue-e"/.test(html) && /class="btn btn-outline btn-sm">Ask about it</.test(html));
   // 508 has no furnished-stay listing (functions/_shared/stays.js) — its
   // Book control is a permanently disabled button, not a live link.
   t(`${name}: 508 card's Book is a disabled button, not a link`, /<button type="button" class="btn btn-outline btn-sm" disabled>Book<\/button>/.test(html));
