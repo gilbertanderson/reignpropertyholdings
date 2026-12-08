@@ -34,6 +34,30 @@
   // flash. Everything else in this file can safely wait for DOMContentLoaded.
   // Pages built with the switch turned off say so with data-theme-auto: follow
   // the system setting and drop any override a visitor saved earlier.
+  // The rebuilt toggle ([data-theme-flip]): one click listener on the
+  // document, bound now, before <body> exists, so it can't miss its button.
+  // Its icon and knob are drawn by CSS from data-theme / the system setting.
+  function shownTheme() {
+    var value = stored();
+    if (value) return value;
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  function syncFlips() {
+    var dark = shownTheme() === "dark";
+    var flips = document.querySelectorAll("[data-theme-flip]");
+    for (var i = 0; i < flips.length; i++) flips[i].setAttribute("aria-pressed", dark ? "true" : "false");
+  }
+  document.addEventListener("click", function (event) {
+    var target = event.target;
+    var flip = target && target.closest ? target.closest("[data-theme-flip]") : null;
+    if (!flip) return;
+    var next = shownTheme() === "dark" ? "light" : "dark";
+    try { window.localStorage.setItem(STORAGE_KEY, next); } catch (err) {}
+    apply(next);
+    syncFlips();
+  });
+  document.addEventListener("DOMContentLoaded", syncFlips);
+
   if (root.hasAttribute("data-theme-auto")) {
     apply(null);
     return;

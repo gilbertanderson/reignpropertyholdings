@@ -24,7 +24,10 @@ OUT = PUB / "v2"
 # --root builds the live site: pages go to public/ (assets stay under /v2/),
 # and the content is lifted from public/v1/, the archived pre-refresh pages.
 ROOT = "--root" in sys.argv
-SRC = PUB / "v1" if ROOT else PUB
+# --preview builds the live content into public/v3/ (noindex) with the
+# rebuilt theme toggle, so it can be tried before it goes to the root.
+PREVIEW = "--preview" in sys.argv
+SRC = PUB / "v1" if (ROOT or PREVIEW) else PUB
 (OUT / "css").mkdir(parents=True, exist_ok=True)
 (OUT / "js").mkdir(parents=True, exist_ok=True)
 
@@ -42,11 +45,17 @@ NAV = [
 # while it is made reliable. With it off, pages carry data-theme-auto, so
 # theme.js ignores any stored override and the site follows the system
 # setting. Set THEME_SWITCH = True to bring it back in the header and footer.
-THEME_SWITCH = False
-THEME_SWITCH_HTML = ('''      <button type="button" class="theme-switch" data-theme-toggle data-theme-switch aria-label="Switch color theme">
-        <svg class="theme-switch-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-        <svg class="theme-switch-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-        <span class="visually-hidden" data-theme-toggle-label>Switch color theme</span>
+THEME_SWITCH = PREVIEW
+# The rebuilt toggle: a sun/moon slider. Its look comes from CSS keyed on the
+# page's theme (not on state the script has to keep in sync), and theme.js
+# handles clicks through one document-level listener bound in <head>, so it
+# works however late the rest of the page's scripts run.
+THEME_SWITCH_HTML = ('''      <button type="button" class="theme-flip" data-theme-flip aria-label="Dark mode" aria-pressed="false">
+        <span class="theme-flip-track" aria-hidden="true">
+          <svg class="theme-flip-sun" viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="theme-flip-moon" viewBox="0 0 24 24" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <span class="theme-flip-knob"></span>
+        </span>
       </button>
 ''' if THEME_SWITCH else "")
 HTML_TAG = '<html lang="en">' if THEME_SWITCH else '<html lang="en" data-theme-auto>'
@@ -645,10 +654,19 @@ def to_root(name, html):
     return html
 
 
+def to_preview(html):
+    html = html.replace('href="/v2/"', 'href="/v3/"').replace('href="/v1/"', 'href="/v3/"')
+    html = re.sub(r'/v[12]/([a-z0-9-]+\.html)', r'/v3/\1', html)
+    return html.replace("<!-- /v2/ is a design preview", "<!-- /v3/ is a design preview", 1)
+
+
 def write(name, html):
-    out = PUB if ROOT else OUT
+    out = PUB if ROOT else (PUB / "v3" if PREVIEW else OUT)
+    out.mkdir(parents=True, exist_ok=True)
     if ROOT:
         html = to_root(name, html)
+    elif PREVIEW:
+        html = to_preview(html)
     (out / name).write_text(html)
     print("wrote", out / name)
 
