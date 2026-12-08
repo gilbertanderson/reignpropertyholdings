@@ -202,13 +202,20 @@ body.v2 { font-size: 1.0625rem; line-height: 1.6; }
 .resident-band p { color: var(--ink-700); margin: 0; }
 .resident-actions { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink-900); }
 .resident-actions li { border-bottom: 1px solid var(--line); }
-.resident-actions a { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 18px 4px; min-height: var(--touch); }
+.resident-actions a {
+  display: grid; grid-template-columns: minmax(0, 13rem) minmax(0, 1fr) auto;
+  align-items: baseline; column-gap: 20px; padding: 18px 4px; min-height: var(--touch);
+}
 .resident-actions strong { font-family: var(--font-display); font-weight: 600; font-size: 1.2rem; }
-.resident-actions span { color: var(--ink-500); font-size: 0.95rem; text-align: right; }
+.resident-actions span { color: var(--ink-500); font-size: 0.95rem; text-align: left; }
+@media (max-width: 560px) {
+  .resident-actions a { grid-template-columns: minmax(0, 1fr) auto; row-gap: 2px; }
+  .resident-actions span { grid-column: 1; grid-row: 2; }
+  .resident-actions a::after { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+}
 .resident-actions a:hover strong { color: var(--blue-600); }
 .resident-actions a::after { content: "\2192"; color: var(--ink-300); margin-left: 4px; }
 @media (max-width: 800px) { .resident-band { grid-template-columns: 1fr; gap: 28px; } }
-@media (max-width: 480px) { .resident-actions span { display: none; } }
 
 /* ---------- Why ---------- */
 
