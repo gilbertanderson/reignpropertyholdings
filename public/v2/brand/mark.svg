@@ -4,6 +4,6 @@
        Turned 90 degrees clockwise it reads as an R: the base line is the
        stem, the pointed middle the bowl, the door its counter, and the right
        point the leg. Drawn from Gilbert's edit of sketch A. -->
-  <path fill="currentColor" fill-rule="evenodd" d="M10 47V21l8 11v-6A18 18 0 0 1 32 10A18 18 0 0 1 46 26v6l8-11v26H10Zm17.5 0V36.5a4.5 4.5 0 0 1 9 0V47h-9Z"/>
+  <path fill="currentColor" fill-rule="evenodd" d="M10 47V21l11 11A24 24 0 0 1 32 13A24 24 0 0 1 43 32l11-11v26H10Zm17.5 0V36.5a4.5 4.5 0 0 1 9 0V47h-9Z"/>
   <rect x="10" y="50.5" width="44" height="3.5" fill="currentColor"/>
 </svg>
