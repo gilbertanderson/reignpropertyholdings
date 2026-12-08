@@ -81,7 +81,7 @@ def header(active):
 <header class="site-header">
   <div class="container nav">
     <a href="/v2/" class="brand" aria-label="Reign Property Holdings, home">
-      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10 47V21l9.25 10.18V47Z"/><path fill="currentColor" fill-rule="evenodd" d="M20.75 47V28.48A20 20 0 0 1 32 16A20 20 0 0 1 44 32L54 21V35.71L43.74 47H20.75ZM27.5 47V36.5a4.5 4.5 0 0 1 9 0V47h-9Z"/><path fill="currentColor" d="M54 37.94V47H45.76Z"/><rect x="10" y="50.5" width="9.25" height="3.5" fill="currentColor"/><rect x="20.75" y="50.5" width="23.25" height="3.5" fill="currentColor"/><rect x="45.5" y="50.5" width="8.5" height="3.5" fill="currentColor"/></svg>
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10 47V21l9.25 10.18V47Z"/><path fill="currentColor" fill-rule="evenodd" d="M20.75 47V28.48A20 20 0 0 1 32 16A20 20 0 0 1 44 32L54 21V35.71L43.74 47H20.75ZM27.5 47V36.5a4.5 4.5 0 0 1 9 0V47h-9Z"/><path fill="currentColor" d="M54 37.94V47H45.76Z"/><rect x="10" y="48.5" width="9.25" height="3.5" fill="currentColor"/><rect x="20.75" y="48.5" width="23.25" height="3.5" fill="currentColor"/><rect x="45.5" y="48.5" width="8.5" height="3.5" fill="currentColor"/></svg>
       <span class="brand-name">Reign<span class="brand-sub">Property Holdings &middot; New Orleans</span></span>
     </a>
     <nav class="nav-links" aria-label="Main">
@@ -120,7 +120,7 @@ def footer(scripts=()):
     <div class="footer-grid">
       <div class="footer-brand">
         <div class="brand">
-          <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10 47V21l9.25 10.18V47Z"/><path fill="currentColor" fill-rule="evenodd" d="M20.75 47V28.48A20 20 0 0 1 32 16A20 20 0 0 1 44 32L54 21V35.71L43.74 47H20.75ZM27.5 47V36.5a4.5 4.5 0 0 1 9 0V47h-9Z"/><path fill="currentColor" d="M54 37.94V47H45.76Z"/><rect x="10" y="50.5" width="9.25" height="3.5" fill="currentColor"/><rect x="20.75" y="50.5" width="23.25" height="3.5" fill="currentColor"/><rect x="45.5" y="50.5" width="8.5" height="3.5" fill="currentColor"/></svg>
+          <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10 47V21l9.25 10.18V47Z"/><path fill="currentColor" fill-rule="evenodd" d="M20.75 47V28.48A20 20 0 0 1 32 16A20 20 0 0 1 44 32L54 21V35.71L43.74 47H20.75ZM27.5 47V36.5a4.5 4.5 0 0 1 9 0V47h-9Z"/><path fill="currentColor" d="M54 37.94V47H45.76Z"/><rect x="10" y="48.5" width="9.25" height="3.5" fill="currentColor"/><rect x="20.75" y="48.5" width="23.25" height="3.5" fill="currentColor"/><rect x="45.5" y="48.5" width="8.5" height="3.5" fill="currentColor"/></svg>
           <span>Reign Property Holdings</span>
         </div>
         <p>A Louisiana-based, woman-owned real estate investment company acquiring and renovating quality rental housing across the Greater New Orleans area, professionally managed by StrikeWorks, a veteran-owned company.</p>
@@ -317,9 +317,9 @@ def logo3d():
     clockwise). Decorative: the page names the company in text already."""
     layers = "".join(
         f'<svg class="logo3d-layer" style="--i:{i}" viewBox="0 0 64 64" focusable="false">'
-        f'<g clip-path="url(#logo3d-cut-l)"><path class="logo3d-ink" d="{LOGO_LEFT}"/><rect class="logo3d-ink" x="10" y="50.5" width="10" height="3.5"/></g>'
+        f'<g clip-path="url(#logo3d-cut-l)"><path class="logo3d-ink" d="{LOGO_LEFT}"/><rect class="logo3d-ink" x="10" y="48.5" width="10" height="3.5"/></g>'
         f'<path class="logo3d-r" fill-rule="evenodd" d="{LOGO_R}"/><path class="logo3d-r" d="{LOGO_LEG}"/>'
-        f'<rect class="logo3d-r" x="20.75" y="50.5" width="23.25" height="3.5"/><rect class="logo3d-r" x="45.5" y="50.5" width="8.5" height="3.5"/></svg>'
+        f'<rect class="logo3d-r" x="20.75" y="48.5" width="23.25" height="3.5"/><rect class="logo3d-r" x="45.5" y="48.5" width="8.5" height="3.5"/></svg>'
         for i in range(LOGO_LAYERS)
     )
     # A break where the blue R meets the ink: LOGO_GAP viewBox units wide,
