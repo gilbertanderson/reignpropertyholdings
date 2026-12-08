@@ -88,12 +88,12 @@ def header(active):
 {links}
     </nav>
     <div class="nav-cta">
-      <a href="/portal" class="nav-portal">Resident login</a>
       <button type="button" class="theme-switch" data-theme-toggle data-theme-switch aria-label="Switch color theme">
         <svg class="theme-switch-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
         <svg class="theme-switch-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
         <span class="visually-hidden" data-theme-toggle-label>Switch color theme</span>
       </button>
+      <a href="/portal" class="nav-portal">Resident Login</a>
       <a href="/v2/apply.html" class="btn btn-primary">Apply</a>
       <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
@@ -101,7 +101,7 @@ def header(active):
   <div class="mobile-panel container">
     <a href="/v2/">Home</a>
 {mobile}
-    <a href="/portal">Resident login</a>
+    <a href="/portal">Resident Login</a>
   </div>
 </header>
 <main id="main">
@@ -137,7 +137,7 @@ def footer(scripts=()):
       <div>
         <h4>Residents</h4>
         <ul>
-          <li><a href="/portal">Resident login</a></li>
+          <li><a href="/portal">Resident Login</a></li>
           <li><a href="/portal">Pay rent</a></li>
           <li><a href="/portal">Maintenance request</a></li>
         </ul>
@@ -200,6 +200,8 @@ PROPS = [
         tags=["Central Air", "Off-Street Parking"], stays=True,
         img="1332-tricou/exterior-front", widths=[400, 800, 1200], w=1600, h=1067,
         status=("open", "Open month to month"),
+        # Asking rent from its own TurboTenant listing, checked Dec 8 2026.
+        rent="$1,950",
     ),
     dict(
         slug="1334-tricou-st", page="property-1334-tricou-st.html", name="1334 Tricou St",
@@ -215,7 +217,7 @@ PROPS = [
         specs="2 <span>bd</span> 2 <span>ba</span> 900 <span>sqft</span>",
         tags=["Renovated", "Off-Street Parking"], stays=False,
         img="508-avenue-e/exterior-front-original", widths=[400, 800, 1024], w=1024, h=682,
-        status=None,  # Leased label comes from /api/listing-status
+        status=("leased", "Leased"),
     ),
 ]
 
@@ -228,9 +230,14 @@ def card(p, lazy=True):
         book = f'<a href="/v2/{p["page"]}#stays" class="btn btn-outline btn-sm">Book</a>'
     else:
         body_attr = ""
-        status_line = f'<p class="card-listing-status" data-listing-status-label="{p["slug"]}" data-listing-status-compact hidden></p>'
+        status_line = '' if p['status'] else f'<p class="card-listing-status" data-listing-status-label="{p["slug"]}" data-listing-status-compact hidden></p>'
         book = '<button type="button" class="btn btn-outline btn-sm" disabled>Book</button>'
-    rent_cls = "btn-primary" if p["status"] and p["status"][0] == "open" else "btn-outline"
+    rent_line = f'<p class="card-rent"><strong>{p["rent"]}</strong> / month</p>' if p.get("rent") else ""
+    is_open = bool(p["status"]) and p["status"][0] == "open"
+    rent = (
+        f'<a href="/apply/{p["slug"]}" class="btn btn-primary btn-sm">Rent</a>' if is_open
+        else '<a href="/v2/contact.html" class="btn btn-outline btn-sm">Ask about it</a>'
+    )
     pill = (
         f'<span class="status-pill status-{p["status"][0]}">{p["status"][1]}</span>'
         if p["status"] else ""
@@ -252,6 +259,7 @@ def card(p, lazy=True):
           {pill}
           <h3 class="card-address"><a href="/v2/{p['page']}">{p['name']}</a></h3>
           <div class="card-city">{p['city']}</div>
+          {rent_line}
           <div class="card-specs">{p['specs']}</div>
           {status_line}
           <div class="card-tags">
@@ -261,7 +269,7 @@ def card(p, lazy=True):
             <a href="/v2/{p['page']}" class="card-link">View home {ARROW}</a>
             <div class="card-footer-actions">
               {book}
-              <a href="/apply/{p['slug']}" class="btn {rent_cls} btn-sm">Rent</a>
+              {rent}
             </div>
           </div>
         </div>
@@ -372,6 +380,7 @@ def page_index():
         <span class="status-pill status-open">{feat["status"][1]}</span>
         <h2 id="feature-h"><a href="/v2/{feat['page']}">{feat['name']}</a></h2>
         <p class="card-city">{feat['city']} &middot; Holy Cross</p>
+        {f'<p class="card-rent"><strong>{feat["rent"]}</strong> / month</p>' if feat.get("rent") else ""}
         <div class="card-specs">{feat['specs']}</div>
       </div>
       <div class="now-leasing-actions">
