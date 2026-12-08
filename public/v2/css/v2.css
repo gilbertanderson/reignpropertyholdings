@@ -68,7 +68,7 @@ body.v2 { font-size: 1.0625rem; line-height: 1.6; }
 .nav-portal:hover { color: var(--blue-600); }
 @media (max-width: 980px) { .nav-portal { display: none; } }
 @media (max-width: 860px) {
-  .v2 .nav-cta .btn-primary { min-height: 40px; padding: 0 16px; }
+  .v2 .nav-cta .btn-primary { min-height: var(--touch); padding: 0 16px; }
 }
 @media (max-width: 480px) {
   /* Apply stays in the bar on phones: it is the page's main job. */
@@ -334,8 +334,11 @@ body.v2 { font-size: 1.0625rem; line-height: 1.6; }
 .v2 .site-footer { background: var(--panel); }
 .footer-top { padding: 0 0 36px; margin-bottom: 36px; border-bottom: 1px solid var(--panel-line); }
 .footer-pitch { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: clamp(1.5rem, 3vw, 2.2rem); letter-spacing: -0.025em; line-height: 1.15; color: #ECECEA; }
-.footer-pitch a { color: #FFC266; white-space: nowrap; }
-.footer-pitch a:hover { text-decoration: underline; }
+/* Underlined at rest: the warm link sits in light text, so color alone can't mark it (WCAG 1.4.1). */
+.footer-pitch a { color: #FFC266; white-space: nowrap; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.footer-pitch a:hover { text-decoration-thickness: 3px; }
+/* Footer column headings are h2 so the outline never skips a level; they keep the small caps look. */
+.site-footer .footer-grid h2 { color: #fff; font-size: 0.85rem; line-height: 1.3; letter-spacing: 0.05em; text-transform: uppercase; margin: 0 0 14px; }
 .v2 .site-footer .brand { color: #ECECEA; margin-bottom: 14px; }
 .v2 .site-footer .brand-mark { background: #ECECEA; color: #111214; }
 .footer-preview a { text-decoration: underline; }

@@ -68,7 +68,7 @@ for (const [name, html] of [['index.html', index], ['properties.html', propertie
   // or booked card says so without waiting on the API, and offers
   // "Ask about it" (the contact page) instead of a Rent button that would
   // only bounce to the contact form.
-  t(`${name}: 508 card shows a Leased pill`, /<span class="status-pill status-leased">Leased<\/span>\s*<h3 class="card-address"><a href="\/property-508-avenue-e\.html">/.test(html));
+  t(`${name}: 508 card shows a Leased pill`, /<span class="status-pill status-leased">Leased<\/span>\s*<h[23] class="card-address"><a href="\/property-508-avenue-e\.html">/.test(html));
   t(`${name}: 508 card's Rent link is not slug-tagged for hiding`, !/data-listing-apply/.test(html));
   t(`${name}: 508 card asks instead of offering Rent`, !/href="\/apply\/508-avenue-e"/.test(html) && /class="btn btn-outline btn-sm">Ask about it</.test(html));
   // 508 has no furnished-stay listing (functions/_shared/stays.js) — its
