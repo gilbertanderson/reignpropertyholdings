@@ -3,13 +3,16 @@
     .tile { fill: #111214; } .glyph { fill: #FAFAF7; }
     @media (prefers-color-scheme: dark) { .tile { fill: #ECECEA; } .glyph { fill: #111214; } }
   </style>
+  <!-- The mark drawn for small sizes: the same shapes as mark.svg, with the
+       breaks and the gap above the base widened from 1.5 to 2.5 units so they
+       stay at least a pixel wide in a 32px tab icon. -->
   <rect class="tile" width="64" height="64" rx="14"/>
-  <g class="glyph" transform="translate(32 32) scale(0.88) translate(-32 -34)">
-    <path d="M10 47V21l8.5 9.35V47Z"/>
-    <path fill-rule="evenodd" d="M20 47V32A20 20 0 0 1 32 16A20 20 0 0 1 44 32L54 21V35.71L43.74 47H20.75ZM27.5 47V36.5a4.5 4.5 0 0 1 9 0V47h-9Z"/>
-    <path d="M54 37.94V47H45.76Z"/>
-    <rect x="10" y="48.5" width="8.5" height="3.5"/>
-    <rect x="20" y="48.5" width="24" height="3.5"/>
-    <rect x="45.5" y="48.5" width="8.5" height="3.5"/>
+  <g class="glyph" transform="translate(32 32) scale(0.88) translate(-32 -34.5)">
+    <path d="M10 47V21l7.5 8.25V47Z"/>
+    <path fill-rule="evenodd" d="M20 47V32A20 20 0 0 1 32 16A20 20 0 0 1 44 32L54 21V34.97L43.06 47H20ZM27.5 47V36.5a4.5 4.5 0 0 1 9 0V47h-9Z"/>
+    <path d="M54 38.83V47H46.44Z"/>
+    <rect x="10" y="49.5" width="7.5" height="3.5"/>
+    <rect x="20" y="49.5" width="23.5" height="3.5"/>
+    <rect x="46" y="49.5" width="8" height="3.5"/>
   </g>
 </svg>
