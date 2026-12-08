@@ -374,20 +374,26 @@ body.v2 { font-size: 1.0625rem; line-height: 1.6; }
 /* Only the R pieces go blue — same split as the hero 3D mark (left tip,
    left base bar, and the small leg piece stay ink). */
 .v2 .site-header .brand:hover .brand-r,
-.v2 .site-header .brand:focus-visible .brand-r { fill: var(--blue-600); }
+.v2 .site-header .brand:focus-visible .brand-r,
+html.is-logo-blue .v2 .site-header .brand-r { fill: var(--blue-600); }
 .v2 .site-header .brand:hover .brand-primary,
-.v2 .site-header .brand:focus-visible .brand-primary { color: var(--blue-600); }
+.v2 .site-header .brand:focus-visible .brand-primary,
+html.is-logo-blue .v2 .site-header .brand-primary { color: var(--blue-600); }
 /* CTA / New Orleans hover: whole mark and Reign use --warm (v2.js adds .is-logo-warm). */
 html.is-logo-warm .v2 .site-header .brand-mark { color: var(--warm); }
 html.is-logo-warm .v2 .site-header .brand-mark .brand-ink,
 html.is-logo-warm .v2 .site-header .brand-mark .brand-r { fill: currentColor; }
 html.is-logo-warm .v2 .site-header .brand-primary { color: var(--warm); }
+/* Blue R + Reign wins over warm when home / a property card is also active. */
 html.is-logo-warm .v2 .site-header .brand:hover .brand-mark,
-html.is-logo-warm .v2 .site-header .brand:focus-visible .brand-mark { color: var(--ink-900); }
+html.is-logo-warm .v2 .site-header .brand:focus-visible .brand-mark,
+html.is-logo-warm.is-logo-blue .v2 .site-header .brand-mark { color: var(--ink-900); }
 html.is-logo-warm .v2 .site-header .brand:hover .brand-r,
-html.is-logo-warm .v2 .site-header .brand:focus-visible .brand-r { fill: var(--blue-600); }
+html.is-logo-warm .v2 .site-header .brand:focus-visible .brand-r,
+html.is-logo-warm.is-logo-blue .v2 .site-header .brand-r { fill: var(--blue-600); }
 html.is-logo-warm .v2 .site-header .brand:hover .brand-primary,
-html.is-logo-warm .v2 .site-header .brand:focus-visible .brand-primary { color: var(--blue-600); }
+html.is-logo-warm .v2 .site-header .brand:focus-visible .brand-primary,
+html.is-logo-warm.is-logo-blue .v2 .site-header .brand-primary { color: var(--blue-600); }
 @media (prefers-reduced-motion: reduce) {
   .v2 .brand-mark .brand-ink,
   .v2 .brand-mark .brand-r { transition: none; }
@@ -558,7 +564,9 @@ html.is-logo-warm .logo3d-layer .logo3d-r { animation: none; }
   .logo3d.is-hover-mode .logo3d-r { transition: none; }
 }
 .headline .hl, .headline .hl-warm { cursor: default; }
+.headline .hl:focus,
 .headline .hl-warm:focus { outline: none; }
+.headline .hl:focus-visible,
 .headline .hl-warm:focus-visible { outline: 2px solid var(--blue-600); outline-offset: 4px; border-radius: 2px; }
 
 /* Theme switch: 44px circular sun/moon button, matching gilbertanderson.com. */
