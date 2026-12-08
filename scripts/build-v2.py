@@ -13,6 +13,7 @@ Usage: python3 -I scripts/build-v2.py public
 Re-run after editing a live page so /v2/ picks up the change. v2.css,
 v2.js and brand/ are hand-written and not touched by this script.
 """
+import math
 import re
 import shutil
 import sys
@@ -304,6 +305,20 @@ LOGO_GAP = 1.5
 LOGO_LAYERS = 14  # slices stacked in depth to extrude the flat mark
 
 
+def leg_cut():
+    """Two polygons either side of a diagonal break that opens the bottom of
+    the R: from the crown's base a third of the way in from the right, up to
+    the dip before the right point (44, 32). Clips the crown only, not the
+    base line."""
+    x0, y0, x1, y1 = 54 - 34 / 3, 47, 44, 32
+    slope = (x1 - x0) / (y1 - y0)
+    at = lambda y: x0 + (y - y0) * slope
+    h = LOGO_GAP / 2 / math.cos(math.atan(slope))
+    l = f"{20 + LOGO_GAP / 2},0 {at(0) - h:.2f},0 {at(64) - h:.2f},64 {20 + LOGO_GAP / 2},64"
+    r = f"{at(0) + h:.2f},0 64,0 64,64 {at(64) + h:.2f},64"
+    return f'<polygon points="{l}"/><polygon points="{r}"/>'
+
+
 def logo3d():
     """The logo as a CSS 3D object: the mark sliced into stacked layers so it
     has depth, turning between the crown (upright) and the R (90 degrees
@@ -311,7 +326,8 @@ def logo3d():
     layers = "".join(
         f'<svg class="logo3d-layer" style="--i:{i}" viewBox="0 0 64 64" focusable="false">'
         f'<g clip-path="url(#logo3d-cut-l)"><path class="logo3d-ink" d="{LOGO_LEFT}"/><rect class="logo3d-ink" x="10" y="50.5" width="10" height="3.5"/></g>'
-        f'<g clip-path="url(#logo3d-cut-r)"><path class="logo3d-r" fill-rule="evenodd" d="{LOGO_R}"/><rect class="logo3d-r" x="20" y="50.5" width="34" height="3.5"/></g></svg>'
+        f'<g clip-path="url(#logo3d-cut-leg)"><path class="logo3d-r" fill-rule="evenodd" d="{LOGO_R}"/></g>'
+        f'<g clip-path="url(#logo3d-cut-r)"><rect class="logo3d-r" x="20" y="50.5" width="34" height="3.5"/></g></svg>'
         for i in range(LOGO_LAYERS)
     )
     # A break where the blue R meets the ink: LOGO_GAP viewBox units wide,
@@ -319,6 +335,7 @@ def logo3d():
     cuts = (f'<svg width="0" height="0" style="position:absolute"><defs>'
             f'<clipPath id="logo3d-cut-l"><rect x="0" y="0" width="{20 - LOGO_GAP / 2}" height="64"/></clipPath>'
             f'<clipPath id="logo3d-cut-r"><rect x="{20 + LOGO_GAP / 2}" y="0" width="64" height="64"/></clipPath>'
+            f'<clipPath id="logo3d-cut-leg">{leg_cut()}</clipPath>'
             f'</defs></svg>')
     return f"""<div class="logo3d" aria-hidden="true" data-logo3d>{cuts}
       <div class="logo3d-tilt" data-logo3d-tilt>
