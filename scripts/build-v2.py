@@ -288,6 +288,7 @@ LOGO_PATH = "M10 47V21l10 11A20 20 0 0 1 32 16A20 20 0 0 1 44 32l10-11v26H10Zm17
 # mark turns 90 degrees) go blue.
 LOGO_LEFT = "M10 47V21l10 11V47Z"
 LOGO_R = "M20 47V32A20 20 0 0 1 32 16A20 20 0 0 1 44 32l10-11v26H20Zm7.5 0V36.5a4.5 4.5 0 0 1 9 0V47h-9Z"
+LOGO_GAP = 1.5
 LOGO_LAYERS = 14  # slices stacked in depth to extrude the flat mark
 
 
@@ -297,11 +298,17 @@ def logo3d():
     clockwise). Decorative: the page names the company in text already."""
     layers = "".join(
         f'<svg class="logo3d-layer" style="--i:{i}" viewBox="0 0 64 64" focusable="false">'
-        f'<path class="logo3d-ink" d="{LOGO_LEFT}"/><rect class="logo3d-ink" x="10" y="50.5" width="10" height="3.5"/>'
-        f'<path class="logo3d-r" fill-rule="evenodd" d="{LOGO_R}"/><rect class="logo3d-r" x="20" y="50.5" width="34" height="3.5"/></svg>'
+        f'<g clip-path="url(#logo3d-cut-l)"><path class="logo3d-ink" d="{LOGO_LEFT}"/><rect class="logo3d-ink" x="10" y="50.5" width="10" height="3.5"/></g>'
+        f'<g clip-path="url(#logo3d-cut-r)"><path class="logo3d-r" fill-rule="evenodd" d="{LOGO_R}"/><rect class="logo3d-r" x="20" y="50.5" width="34" height="3.5"/></g></svg>'
         for i in range(LOGO_LAYERS)
     )
-    return f"""<div class="logo3d" aria-hidden="true" data-logo3d>
+    # A break where the blue R meets the ink: LOGO_GAP viewBox units wide,
+    # centred on x=20, cut through the crown and the base alike.
+    cuts = (f'<svg width="0" height="0" style="position:absolute"><defs>'
+            f'<clipPath id="logo3d-cut-l"><rect x="0" y="0" width="{20 - LOGO_GAP / 2}" height="64"/></clipPath>'
+            f'<clipPath id="logo3d-cut-r"><rect x="{20 + LOGO_GAP / 2}" y="0" width="64" height="64"/></clipPath>'
+            f'</defs></svg>')
+    return f"""<div class="logo3d" aria-hidden="true" data-logo3d>{cuts}
       <div class="logo3d-tilt" data-logo3d-tilt>
         <div class="logo3d-turn">{layers}</div>
       </div>
