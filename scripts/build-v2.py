@@ -81,7 +81,7 @@ def header(active):
 <header class="site-header">
   <div class="container nav">
     <a href="/v2/" class="brand" aria-label="Reign Property Holdings, home">
-      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10 47V21l9.25 10.18V47Z"/><path fill="currentColor" fill-rule="evenodd" d="M20.75 47V28.48A20 20 0 0 1 32 16A20 20 0 0 1 44 32V44.12L54 33.12V47H20.75ZM27.5 47V36.5a4.5 4.5 0 0 1 9 0V47h-9Z"/><path fill="currentColor" d="M45.5 30.35L54 21V30.89L45.5 40.24Z"/><rect x="10" y="50.5" width="9.25" height="3.5" fill="currentColor"/><rect x="20.75" y="50.5" width="23.25" height="3.5" fill="currentColor"/><rect x="45.5" y="50.5" width="8.5" height="3.5" fill="currentColor"/></svg>
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10 47V21l9.25 10.18V47Z"/><path fill="currentColor" fill-rule="evenodd" d="M20.75 47V28.48A20 20 0 0 1 32 16A20 20 0 0 1 44 32L54 21V35.71L43.74 47H20.75ZM27.5 47V36.5a4.5 4.5 0 0 1 9 0V47h-9Z"/><path fill="currentColor" d="M54 37.94V47H45.76Z"/><rect x="10" y="50.5" width="9.25" height="3.5" fill="currentColor"/><rect x="20.75" y="50.5" width="23.25" height="3.5" fill="currentColor"/><rect x="45.5" y="50.5" width="8.5" height="3.5" fill="currentColor"/></svg>
       <span class="brand-name">Reign<span class="brand-sub">Property Holdings &middot; New Orleans</span></span>
     </a>
     <nav class="nav-links" aria-label="Main">
@@ -120,7 +120,7 @@ def footer(scripts=()):
     <div class="footer-grid">
       <div class="footer-brand">
         <div class="brand">
-          <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10 47V21l9.25 10.18V47Z"/><path fill="currentColor" fill-rule="evenodd" d="M20.75 47V28.48A20 20 0 0 1 32 16A20 20 0 0 1 44 32V44.12L54 33.12V47H20.75ZM27.5 47V36.5a4.5 4.5 0 0 1 9 0V47h-9Z"/><path fill="currentColor" d="M45.5 30.35L54 21V30.89L45.5 40.24Z"/><rect x="10" y="50.5" width="9.25" height="3.5" fill="currentColor"/><rect x="20.75" y="50.5" width="23.25" height="3.5" fill="currentColor"/><rect x="45.5" y="50.5" width="8.5" height="3.5" fill="currentColor"/></svg>
+          <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10 47V21l9.25 10.18V47Z"/><path fill="currentColor" fill-rule="evenodd" d="M20.75 47V28.48A20 20 0 0 1 32 16A20 20 0 0 1 44 32L54 21V35.71L43.74 47H20.75ZM27.5 47V36.5a4.5 4.5 0 0 1 9 0V47h-9Z"/><path fill="currentColor" d="M54 37.94V47H45.76Z"/><rect x="10" y="50.5" width="9.25" height="3.5" fill="currentColor"/><rect x="20.75" y="50.5" width="23.25" height="3.5" fill="currentColor"/><rect x="45.5" y="50.5" width="8.5" height="3.5" fill="currentColor"/></svg>
           <span>Reign Property Holdings</span>
         </div>
         <p>A Louisiana-based, woman-owned real estate investment company acquiring and renovating quality rental housing across the Greater New Orleans area, professionally managed by StrikeWorks, a veteran-owned company.</p>
@@ -305,8 +305,8 @@ LOGO_PATH = "M10 47V21l10 11A20 20 0 0 1 32 16A20 20 0 0 1 44 32l10-11v26H10Zm17
 # middle point, right point and right three-quarters of the base, split in line with the R (the R once the
 # mark turns 90 degrees) go blue.
 LOGO_LEFT = "M10 47V21l10 11V47Z"
-LOGO_R = "M20.75 47V28.48A20 20 0 0 1 32 16A20 20 0 0 1 44 32V44.12L54 33.12V47H20.75ZM27.5 47V36.5a4.5 4.5 0 0 1 9 0V47h-9Z"
-LOGO_LEG = "M45.5 30.35L54 21V30.89L45.5 40.24Z"
+LOGO_R = "M20.75 47V28.48A20 20 0 0 1 32 16A20 20 0 0 1 44 32L54 21V35.71L43.74 47H20.75ZM27.5 47V36.5a4.5 4.5 0 0 1 9 0V47h-9Z"
+LOGO_LEG = "M54 37.94V47H45.76Z"
 LOGO_GAP = 1.5
 LOGO_LAYERS = 14  # slices stacked in depth to extrude the flat mark
 
