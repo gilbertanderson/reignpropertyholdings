@@ -1,4 +1,8 @@
-"""Build public/v2/ for the Reign Property Holdings design refresh.
+"""Build the Reign Property Holdings site in the 2026-12 design.
+
+Run `python3 -I scripts/build-v2.py public --root` to build the live pages at
+public/ from the archived content in public/v1/. (Without --root it builds the
+old /v2/ preview, which now only redirects.)
 
 Home, Homes (properties), and Apply are written fresh. About, Contact and the
 three property pages keep their exact content (facts come from the live pages,
@@ -16,6 +20,10 @@ from pathlib import Path
 
 PUB = Path(sys.argv[1])
 OUT = PUB / "v2"
+# --root builds the live site: pages go to public/ (assets stay under /v2/),
+# and the content is lifted from public/v1/, the archived pre-refresh pages.
+ROOT = "--root" in sys.argv
+SRC = PUB / "v1" if ROOT else PUB
 (OUT / "css").mkdir(parents=True, exist_ok=True)
 (OUT / "js").mkdir(parents=True, exist_ok=True)
 
@@ -159,12 +167,16 @@ def footer(scripts=()):
 # its links at /v2/ and its assets at the site root.
 
 def lift(name):
-    html = (PUB / name).read_text()
+    html = (SRC / name).read_text()
     body = html.split("</header>", 1)[1].split('<footer class="site-footer">', 1)[0]
     return rewrite(body)
 
 
 def rewrite(body):
+    # The archived /v1/ pages link to each other under /v1/; treat those links
+    # as page links like any other.
+    body = body.replace('href="/v1/"', 'href="index.html"')
+    body = re.sub(r'href="/v1/([a-z0-9-]+\.html)', r'href="\1', body)
     body = re.sub(r'href="index\.html"', 'href="/v2/"', body)
     body = re.sub(r'href="([a-z0-9-]+\.html)([#?][^"]*)?"', lambda m: f'href="/v2/{m.group(1)}{m.group(2) or ""}"', body)
     body = re.sub(r'(?<=["\s,])images/', '/images/', body)
@@ -465,7 +477,7 @@ def page_properties():
 def page_apply():
     # Step bodies come from the live apply page so the copy and listing state
     # stay identical; only the frame and step rail are new.
-    live = (PUB / "apply.html").read_text()
+    live = (SRC / "apply.html").read_text()
     steps_html = "".join(re.findall(r'(<section class="detail-section journey-step".*?</section>)', live, re.S))
     steps_html = rewrite(steps_html)
     steps_html = steps_html.replace('class="detail-section journey-step"', 'class="journey-step"')
@@ -535,7 +547,7 @@ def page_lifted(name, title, desc, live_path, active, scripts=()):
 
 
 def property_page(name):
-    html = (PUB / name).read_text()
+    html = (SRC / name).read_text()
     title = re.search(r"<title>(.*?)</title>", html).group(1)
     desc = re.search(r'<meta name="description" content="([^"]*)"', html).group(1)
     ld = re.search(r'(<script type="application/ld\+json">.*?</script>)', html, re.S)
@@ -554,9 +566,43 @@ def property_page(name):
     return page.replace("</main>", bar + "</main>", 1)
 
 
+SEO_TAGS = re.compile(
+    r'^<meta (?:property="og:|name="twitter:)[^>]*>$'
+    r'|<script type="application/ld\+json">.*?</script>'
+    r'|^<script defer src="https://static\.cloudflareinsights\.com[^\n]*</script>$',
+    re.M | re.S)
+
+
+def to_root(name, html):
+    """Turn a /v2/ page into the live page at the site root."""
+    html = re.sub(r'<!-- /v2/ is a design preview.*?-->\n<meta name="robots" content="noindex">\n', "", html, flags=re.S)
+    html = html.replace('href="/v2/"', 'href="/"')
+    html = re.sub(r'/v2/([a-z0-9-]+\.html)', r'/\1', html)
+    # Lifted content links to the archive's /v1/ pages; point it at the live ones.
+    html = html.replace('href="/v1/"', 'href="/"')
+    html = re.sub(r'/v1/([a-z0-9-]+\.html)', r'/\1', html)
+    # Keep the live page's title and description, so search listings and the
+    # social cards below stay in step.
+    src = (SRC / name).read_text()
+    for pat in (r"<title>.*?</title>", r'<meta name="description" content="[^"]*">'):
+        m = re.search(pat, src)
+        if m:
+            html = re.sub(pat, lambda _: m.group(0), html, count=1)
+    # Carry the live page's social cards, structured data and analytics beacon.
+    src_head = (SRC / name).read_text().split("</head>", 1)[0]
+    have = html.split("</head>", 1)[0]
+    keep = [m.group(0) for m in SEO_TAGS.finditer(src_head) if m.group(0) not in have]
+    if keep:
+        html = html.replace('<script src="/js/theme.js"></script>\n</head>', "\n".join(keep) + '\n<script src="/js/theme.js"></script>\n</head>', 1)
+    return html
+
+
 def write(name, html):
-    (OUT / name).write_text(html)
-    print("wrote", OUT / name)
+    out = PUB if ROOT else OUT
+    if ROOT:
+        html = to_root(name, html)
+    (out / name).write_text(html)
+    print("wrote", out / name)
 
 
 shutil.copyfile(PUB / "css" / "style.css", OUT / "css" / "base.css")

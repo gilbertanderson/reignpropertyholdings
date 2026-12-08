@@ -27,7 +27,7 @@ for (const [slug, listing] of Object.entries(LISTINGS)) {
   t(`${slug}: has a picker option`, !!option);
   if (!option) continue;
   if (listing.available === false) {
-    t(`${slug}: closed listing links its page, not /apply`, option[1] === listing.page.replace(/^\//, ''));
+    t(`${slug}: closed listing links its page, not /apply`, option[1].replace(/^\//, '') === listing.page.replace(/^\//, ''));
   } else {
     t(`${slug}: open listing links /apply/${slug}`, option[1] === `/apply/${slug}`);
   }
