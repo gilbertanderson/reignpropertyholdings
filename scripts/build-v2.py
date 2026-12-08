@@ -72,7 +72,7 @@ def header(active):
 <header class="site-header">
   <div class="container nav">
     <a href="/v2/" class="brand" aria-label="Reign Property Holdings, home">
-      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M10 47V11l9 15V11h11a10.5 10.5 0 0 1 7.4 17.9L54 11v36H10Zm18.5 0V39a3.5 3.5 0 0 1 7 0v8h-7Z"/><rect x="10" y="50.5" width="44" height="3.5" fill="currentColor"/></svg>
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M10 47V21l10 11A20 20 0 0 1 32 16A20 20 0 0 1 44 32l10-11v26H10Zm17.5 0V36.5a4.5 4.5 0 0 1 9 0V47h-9Z"/><rect x="10" y="50.5" width="44" height="3.5" fill="currentColor"/></svg>
       <span class="brand-name">Reign<span class="brand-sub">Property Holdings &middot; New Orleans</span></span>
     </a>
     <nav class="nav-links" aria-label="Main">
@@ -106,7 +106,7 @@ def footer(scripts=()):
     <div class="footer-grid">
       <div class="footer-brand">
         <div class="brand">
-          <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M10 47V11l9 15V11h11a10.5 10.5 0 0 1 7.4 17.9L54 11v36H10Zm18.5 0V39a3.5 3.5 0 0 1 7 0v8h-7Z"/><rect x="10" y="50.5" width="44" height="3.5" fill="currentColor"/></svg>
+          <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M10 47V21l10 11A20 20 0 0 1 32 16A20 20 0 0 1 44 32l10-11v26H10Zm17.5 0V36.5a4.5 4.5 0 0 1 9 0V47h-9Z"/><rect x="10" y="50.5" width="44" height="3.5" fill="currentColor"/></svg>
           <span>Reign Property Holdings</span>
         </div>
         <p>A Louisiana-based, woman-owned real estate investment company acquiring and renovating quality rental housing across the Greater New Orleans area, professionally managed by StrikeWorks, a veteran-owned company.</p>
@@ -282,6 +282,27 @@ def path_strip():
       </ol>"""
 
 
+LOGO_PATH = "M10 47V21l10 11A20 20 0 0 1 32 16A20 20 0 0 1 44 32l10-11v26H10Zm17.5 0V36.5a4.5 4.5 0 0 1 9 0V47h-9Z"
+LOGO_LAYERS = 14  # slices stacked in depth to extrude the flat mark
+
+
+def logo3d():
+    """The logo as a CSS 3D object: the mark sliced into stacked layers so it
+    has depth, turning between the crown (upright) and the R (90 degrees
+    clockwise). Decorative: the page names the company in text already."""
+    layers = "".join(
+        f'<svg class="logo3d-layer" style="--i:{i}" viewBox="0 0 64 64" focusable="false">'
+        f'<path fill-rule="evenodd" d="{LOGO_PATH}"/><rect x="10" y="50.5" width="44" height="3.5"/></svg>'
+        for i in range(LOGO_LAYERS)
+    )
+    return f"""<div class="logo3d" aria-hidden="true" data-logo3d>
+      <div class="logo3d-tilt" data-logo3d-tilt>
+        <div class="logo3d-turn">{layers}</div>
+      </div>
+      <p class="logo3d-caption"><span class="logo3d-cap-crown">A crown over a home</span><span class="logo3d-cap-r">Turned: the R in Reign</span></p>
+    </div>"""
+
+
 # ---------------------------------------------------------------------------
 # Pages
 
@@ -304,23 +325,26 @@ def page_index():
         <a href="/v2/apply.html" class="btn btn-outline btn-lg">How applying works</a>
       </div>
     </div>
+    {logo3d()}
+  </div>
 
-    <aside class="feature-card" aria-labelledby="feature-h">
-      <a href="/v2/{feat['page']}" class="feature-photo" tabindex="-1" aria-hidden="true">
+  <div class="container">
+    <aside class="now-leasing" aria-labelledby="feature-h">
+      <a href="/v2/{feat['page']}" class="now-leasing-photo" tabindex="-1" aria-hidden="true">
         <picture>
-          <source type="image/webp" srcset="{srcset}" sizes="(max-width: 900px) 100vw, 460px">
+          <source type="image/webp" srcset="{srcset}" sizes="(max-width: 700px) 100vw, 280px">
           <img src="/images/properties/{feat['img']}.jpg" alt="" width="{feat['w']}" height="{feat['h']}" fetchpriority="high">
         </picture>
       </a>
-      <div class="feature-body">
+      <div class="now-leasing-body">
         <span class="status-pill status-open">Open for applications</span>
         <h2 id="feature-h"><a href="/v2/{feat['page']}">{feat['name']}</a></h2>
         <p class="card-city">{feat['city']} &middot; Holy Cross</p>
         <div class="card-specs">{feat['specs']}</div>
-        <div class="feature-actions">
-          <a href="/apply/{feat['slug']}" class="btn btn-primary btn-block">Apply on TurboTenant</a>
-          <a href="/v2/{feat['page']}" class="btn btn-outline btn-block">See the home</a>
-        </div>
+      </div>
+      <div class="now-leasing-actions">
+        <a href="/apply/{feat['slug']}" class="btn btn-primary btn-lg">Apply on TurboTenant</a>
+        <a href="/v2/{feat['page']}" class="btn btn-outline btn-lg">See the home</a>
       </div>
     </aside>
   </div>
@@ -491,6 +515,7 @@ def page_lifted(name, title, desc, live_path, active, scripts=()):
     # Old page headers become the new page head style.
     body = body.replace('<section class="page-header">', '<section class="v2-page-head">')
     body = re.sub(r'<div class="breadcrumb">(.*?)</div>', r'<p class="mono-kicker">\1</p>', body)
+    body = body.replace('/v2/properties.html">Properties</a>', '/v2/properties.html">Homes</a>')
     # Replace the old CTA band styling hook with the new callout.
     body = body.replace('class="btn btn-white btn-lg"', 'class="btn btn-primary btn-lg"')
     return head(title, desc, live_path) + header(active) + body + footer(scripts)
@@ -501,8 +526,16 @@ def property_page(name):
     title = re.search(r"<title>(.*?)</title>", html).group(1)
     desc = re.search(r'<meta name="description" content="([^"]*)"', html).group(1)
     ld = re.search(r'(<script type="application/ld\+json">.*?</script>)', html, re.S)
+    slug = name[len("property-"):-len(".html")]
+    short = re.search(r'<h1>(.*?)</h1>', html).group(1)
+    bar = f'''
+<div class="mobile-apply-bar">
+  <span><strong>{short}</strong><span>Apply through TurboTenant</span></span>
+  <a href="/apply/{slug}" class="btn btn-primary">Rent</a>
+</div>
+'''
     page = page_lifted(name, title, desc, f"/{name}", "properties.html", ("/js/calendar.js",))
-    return page
+    return page.replace("</main>", bar + "</main>", 1)
 
 
 def write(name, html):

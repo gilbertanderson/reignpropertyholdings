@@ -5,7 +5,7 @@
    applied as a layout, not just a palette. Hairlines instead of shadows,
    Space Grotesk display type with accent and warm highlight words, mono
    kickers, 4px controls and 12px cards, and a solid-ink primary button that
-   turns accent blue when pressed or focused. */
+   stays ink on hover, press and focus. */
 
 :root {
   --v2-gutter: clamp(56px, 8vw, 112px);
@@ -48,8 +48,8 @@ body.v2 { font-size: 1.0625rem; line-height: 1.6; }
 .v2 .btn-lg { min-height: var(--cta); padding: 0 26px; }
 .v2 .btn-primary,
 .v2 .btn-primary:hover { background: var(--ink-900); color: var(--bg); border-color: var(--ink-900); opacity: 1; }
-.v2 .btn-primary:active,
-.v2 .btn-primary:focus-visible { background: var(--blue-600); border-color: var(--blue-600); color: var(--accent-ink, #fff); }
+/* The design system keeps the main call to action ink on hover, press and
+   focus; it never turns blue. Focus shows as the accent outline instead. */
 .v2 .btn-outline { background: transparent; border-color: var(--ink-300); color: var(--ink-900); }
 .v2 .btn-outline:hover { background: var(--bg-alt); border-color: var(--ink-900); }
 
@@ -97,7 +97,7 @@ body.v2 { font-size: 1.0625rem; line-height: 1.6; }
 .v2-hero { padding: clamp(48px, 7vw, 96px) 0 var(--v2-gutter); }
 .v2-hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(320px, 0.75fr);
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
   gap: clamp(32px, 5vw, 72px);
   align-items: center;
 }
@@ -332,8 +332,9 @@ body.v2 { font-size: 1.0625rem; line-height: 1.6; }
 .footer-preview a { text-decoration: underline; }
 
 /* ---------- Logo ----------
-   The mark is a crown whose top is the R of Reign (stem, bowl, leg) over
-   an arched door and one base line. It inherits the text color, so it
+   The mark is a crown that, turned 90 degrees clockwise, reads as the R of
+   Reign: base line as stem, pointed middle as bowl, door as counter, right
+   point as leg. It inherits the text color, so it
    follows the theme with no second file. Source: /v2/brand/mark.svg. */
 .v2 .brand-mark {
   width: 40px; height: 40px; flex-shrink: 0;
@@ -347,3 +348,101 @@ body.v2 { font-size: 1.0625rem; line-height: 1.6; }
    padding, which breaks a sentence apart here. */
 .step-rail-help a { display: inline; padding: 0; min-height: 0; margin: 0; }
 .v2 .apply-option strong { color: var(--ink-900); }
+
+/* ---------- Polish ---------- */
+
+/* No emoji icons: the design system draws with type and hairlines. */
+.v2 .value-icon,
+.v2 .sidebar-contact-item .icon { display: none; }
+.v2 .sidebar-contact-item { padding-left: 0; }
+.v2 .mission-grid { align-items: start; }
+
+/* Phones: keep Rent in reach on a property page, below the fold content. */
+.mobile-apply-bar { display: none; }
+@media (max-width: 860px) {
+  .mobile-apply-bar {
+    position: sticky; bottom: 0; z-index: 90;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    background: var(--surface); border-top: 1px solid var(--line);
+  }
+  .mobile-apply-bar > span { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
+  .mobile-apply-bar strong { font-family: var(--font-display); font-weight: 600; }
+  .mobile-apply-bar > span > span { font-size: 0.85rem; color: var(--ink-500); }
+  .mobile-apply-bar .btn { min-width: 120px; }
+}
+
+/* ---------- 3D logo (home hero) ----------
+   The mark sliced into stacked layers so it has real depth, turning 90
+   degrees between the crown and the R. Pure CSS 3D: no WebGL, no library.
+   v2.js leans it toward the pointer, like the blocks on gilbertanderson.com. */
+.logo3d {
+  --logo3d-size: clamp(220px, 30vw, 400px);
+  --logo3d-face: var(--ink-900);
+  --logo3d-side: #3A3B37;
+  --logo3d-edge: #6B6C66;
+  position: relative;
+  display: flex; flex-direction: column; align-items: center; gap: 18px;
+  perspective: 1100px;
+}
+:root[data-theme="dark"] .logo3d { --logo3d-side: #9A9A94; --logo3d-edge: #5E5F5A; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .logo3d { --logo3d-side: #9A9A94; --logo3d-edge: #5E5F5A; }
+}
+.logo3d-tilt {
+  width: var(--logo3d-size); height: var(--logo3d-size);
+  transform-style: preserve-3d;
+  transform: rotateX(calc(14deg + var(--lean-x, 0deg))) rotateY(calc(-26deg + var(--lean-y, 0deg)));
+  transition: transform 600ms cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+.logo3d-turn {
+  position: relative; width: 100%; height: 100%;
+  transform-style: preserve-3d;
+  animation: logo3d-turn 9s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+.logo3d-layer {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  fill: var(--logo3d-side);
+  transform: translateZ(calc(var(--i) * var(--logo3d-size) * -0.009));
+}
+.logo3d-layer:first-child { fill: var(--logo3d-face); }
+.logo3d-layer:last-child { fill: var(--logo3d-edge); }
+@keyframes logo3d-turn {
+  0%, 30% { transform: rotateZ(0deg); }
+  45%, 82% { transform: rotateZ(90deg); }
+  97%, 100% { transform: rotateZ(0deg); }
+}
+.logo3d-caption {
+  margin: 0; position: relative; height: 1.4em; width: 100%; text-align: center;
+  font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--ink-500);
+}
+.logo3d-caption span { position: absolute; inset: 0; animation: logo3d-cap 9s infinite; }
+.logo3d-cap-r { opacity: 0; animation-name: logo3d-cap-r !important; }
+@keyframes logo3d-cap { 0%, 30% { opacity: 1; } 38%, 90% { opacity: 0; } 98%, 100% { opacity: 1; } }
+@keyframes logo3d-cap-r { 0%, 40% { opacity: 0; } 48%, 80% { opacity: 1; } 88%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .logo3d-turn, .logo3d-caption span { animation: none; }
+  .logo3d-cap-r { display: none; }
+}
+@media (max-width: 900px) {
+  .logo3d { --logo3d-size: min(42vw, 170px); order: -1; margin: 0 auto; }
+  .logo3d-caption { display: none; }
+}
+
+/* Now leasing: the open listing, right under the hero. */
+.now-leasing {
+  margin-top: clamp(32px, 5vw, 56px);
+  display: grid; grid-template-columns: 240px minmax(0, 1fr) auto; gap: 28px; align-items: center;
+  padding: 16px; border: 1px solid var(--line); border-top: 3px solid var(--ink-900);
+  border-radius: var(--radius); background: var(--surface);
+}
+.now-leasing-photo { display: block; aspect-ratio: 3 / 2; border-radius: var(--radius-sm); overflow: hidden; background: var(--bg-alt); }
+.now-leasing-photo img { width: 100%; height: 100%; object-fit: cover; }
+.now-leasing-body h2 { font-size: 1.6rem; letter-spacing: -0.02em; margin: 8px 0 2px; }
+.now-leasing-body h2 a:hover { color: var(--blue-600); }
+.now-leasing-actions { display: flex; flex-direction: column; gap: 10px; padding-right: 8px; }
+@media (max-width: 860px) {
+  .now-leasing { grid-template-columns: 1fr; gap: 16px; }
+  .now-leasing-actions { padding: 0; }
+}
