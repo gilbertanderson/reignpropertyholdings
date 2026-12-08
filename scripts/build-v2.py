@@ -318,7 +318,7 @@ def logo3d():
     layers = "".join(
         f'<svg class="logo3d-layer" style="--i:{i}" viewBox="0 0 64 64" focusable="false">'
         f'<g clip-path="url(#logo3d-cut-l)"><path class="logo3d-ink" d="{LOGO_LEFT}"/><rect class="logo3d-ink" x="10" y="48.5" width="8.5" height="3.5"/></g>'
-        f'<path class="logo3d-r" fill-rule="evenodd" d="{LOGO_R}"/><path class="logo3d-r" d="{LOGO_LEG}"/>'
+        f'<path class="logo3d-r" fill-rule="evenodd" d="{LOGO_R}"/><path class="logo3d-ink" d="{LOGO_LEG}"/>'
         f'<rect class="logo3d-r" x="20" y="48.5" width="24" height="3.5"/><rect class="logo3d-r" x="45.5" y="48.5" width="8.5" height="3.5"/></svg>'
         for i in range(LOGO_LAYERS)
     )
