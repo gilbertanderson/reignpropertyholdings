@@ -53,3 +53,22 @@
     });
   }
 })();
+
+// Home hero 3D logo: lean toward the pointer, like the blocks on
+// gilbertanderson.com. The turn itself is a CSS animation.
+(function () {
+  var tilt = document.querySelector("[data-logo3d-tilt]");
+  if (!tilt || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!window.matchMedia("(pointer: fine)").matches) return;
+  var frame = 0;
+  window.addEventListener("pointermove", function (e) {
+    if (frame) return;
+    frame = requestAnimationFrame(function () {
+      frame = 0;
+      var x = e.clientX / window.innerWidth - 0.5;
+      var y = e.clientY / window.innerHeight - 0.5;
+      tilt.style.setProperty("--lean-y", (x * 24).toFixed(2) + "deg");
+      tilt.style.setProperty("--lean-x", (-y * 14).toFixed(2) + "deg");
+    });
+  }, { passive: true });
+})();

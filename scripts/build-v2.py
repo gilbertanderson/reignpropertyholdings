@@ -282,6 +282,27 @@ def path_strip():
       </ol>"""
 
 
+LOGO_PATH = "M10 47V21l10 11A20 20 0 0 1 32 16A20 20 0 0 1 44 32l10-11v26H10Zm17.5 0V36.5a4.5 4.5 0 0 1 9 0V47h-9Z"
+LOGO_LAYERS = 14  # slices stacked in depth to extrude the flat mark
+
+
+def logo3d():
+    """The logo as a CSS 3D object: the mark sliced into stacked layers so it
+    has depth, turning between the crown (upright) and the R (90 degrees
+    clockwise). Decorative: the page names the company in text already."""
+    layers = "".join(
+        f'<svg class="logo3d-layer" style="--i:{i}" viewBox="0 0 64 64" focusable="false">'
+        f'<path fill-rule="evenodd" d="{LOGO_PATH}"/><rect x="10" y="50.5" width="44" height="3.5"/></svg>'
+        for i in range(LOGO_LAYERS)
+    )
+    return f"""<div class="logo3d" aria-hidden="true" data-logo3d>
+      <div class="logo3d-tilt" data-logo3d-tilt>
+        <div class="logo3d-turn">{layers}</div>
+      </div>
+      <p class="logo3d-caption"><span class="logo3d-cap-crown">A crown over a home</span><span class="logo3d-cap-r">Turned: the R in Reign</span></p>
+    </div>"""
+
+
 # ---------------------------------------------------------------------------
 # Pages
 
@@ -304,23 +325,26 @@ def page_index():
         <a href="/v2/apply.html" class="btn btn-outline btn-lg">How applying works</a>
       </div>
     </div>
+    {logo3d()}
+  </div>
 
-    <aside class="feature-card" aria-labelledby="feature-h">
-      <a href="/v2/{feat['page']}" class="feature-photo" tabindex="-1" aria-hidden="true">
+  <div class="container">
+    <aside class="now-leasing" aria-labelledby="feature-h">
+      <a href="/v2/{feat['page']}" class="now-leasing-photo" tabindex="-1" aria-hidden="true">
         <picture>
-          <source type="image/webp" srcset="{srcset}" sizes="(max-width: 900px) 100vw, 460px">
+          <source type="image/webp" srcset="{srcset}" sizes="(max-width: 700px) 100vw, 280px">
           <img src="/images/properties/{feat['img']}.jpg" alt="" width="{feat['w']}" height="{feat['h']}" fetchpriority="high">
         </picture>
       </a>
-      <div class="feature-body">
+      <div class="now-leasing-body">
         <span class="status-pill status-open">Open for applications</span>
         <h2 id="feature-h"><a href="/v2/{feat['page']}">{feat['name']}</a></h2>
         <p class="card-city">{feat['city']} &middot; Holy Cross</p>
         <div class="card-specs">{feat['specs']}</div>
-        <div class="feature-actions">
-          <a href="/apply/{feat['slug']}" class="btn btn-primary btn-block">Apply on TurboTenant</a>
-          <a href="/v2/{feat['page']}" class="btn btn-outline btn-block">See the home</a>
-        </div>
+      </div>
+      <div class="now-leasing-actions">
+        <a href="/apply/{feat['slug']}" class="btn btn-primary btn-lg">Apply on TurboTenant</a>
+        <a href="/v2/{feat['page']}" class="btn btn-outline btn-lg">See the home</a>
       </div>
     </aside>
   </div>
