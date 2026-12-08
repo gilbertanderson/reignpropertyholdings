@@ -324,7 +324,6 @@ def logo3d():
       <div class="logo3d-tilt" data-logo3d-tilt>
         <div class="logo3d-turn">{layers}</div>
       </div>
-      <p class="logo3d-caption"><span class="logo3d-cap-crown">A crown over a home</span><span class="logo3d-cap-r">Turned: the R in Reign</span></p>
     </div>"""
 
 
