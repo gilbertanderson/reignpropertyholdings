@@ -5,7 +5,7 @@
    applied as a layout, not just a palette. Hairlines instead of shadows,
    Space Grotesk display type with accent and warm highlight words, mono
    kickers, 4px controls and 12px cards, and a solid-ink primary button that
-   turns accent blue when pressed or focused. */
+   stays ink on hover, press and focus. */
 
 :root {
   --v2-gutter: clamp(56px, 8vw, 112px);
@@ -48,8 +48,8 @@ body.v2 { font-size: 1.0625rem; line-height: 1.6; }
 .v2 .btn-lg { min-height: var(--cta); padding: 0 26px; }
 .v2 .btn-primary,
 .v2 .btn-primary:hover { background: var(--ink-900); color: var(--bg); border-color: var(--ink-900); opacity: 1; }
-.v2 .btn-primary:active,
-.v2 .btn-primary:focus-visible { background: var(--blue-600); border-color: var(--blue-600); color: var(--accent-ink, #fff); }
+/* The design system keeps the main call to action ink on hover, press and
+   focus; it never turns blue. Focus shows as the accent outline instead. */
 .v2 .btn-outline { background: transparent; border-color: var(--ink-300); color: var(--ink-900); }
 .v2 .btn-outline:hover { background: var(--bg-alt); border-color: var(--ink-900); }
 
@@ -347,3 +347,26 @@ body.v2 { font-size: 1.0625rem; line-height: 1.6; }
    padding, which breaks a sentence apart here. */
 .step-rail-help a { display: inline; padding: 0; min-height: 0; margin: 0; }
 .v2 .apply-option strong { color: var(--ink-900); }
+
+/* ---------- Polish ---------- */
+
+/* No emoji icons: the design system draws with type and hairlines. */
+.v2 .value-icon,
+.v2 .sidebar-contact-item .icon { display: none; }
+.v2 .sidebar-contact-item { padding-left: 0; }
+.v2 .mission-grid { align-items: start; }
+
+/* Phones: keep Rent in reach on a property page, below the fold content. */
+.mobile-apply-bar { display: none; }
+@media (max-width: 860px) {
+  .mobile-apply-bar {
+    position: sticky; bottom: 0; z-index: 90;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    background: var(--surface); border-top: 1px solid var(--line);
+  }
+  .mobile-apply-bar > span { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
+  .mobile-apply-bar strong { font-family: var(--font-display); font-weight: 600; }
+  .mobile-apply-bar > span > span { font-size: 0.85rem; color: var(--ink-500); }
+  .mobile-apply-bar .btn { min-width: 120px; }
+}

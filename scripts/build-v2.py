@@ -491,6 +491,7 @@ def page_lifted(name, title, desc, live_path, active, scripts=()):
     # Old page headers become the new page head style.
     body = body.replace('<section class="page-header">', '<section class="v2-page-head">')
     body = re.sub(r'<div class="breadcrumb">(.*?)</div>', r'<p class="mono-kicker">\1</p>', body)
+    body = body.replace('/v2/properties.html">Properties</a>', '/v2/properties.html">Homes</a>')
     # Replace the old CTA band styling hook with the new callout.
     body = body.replace('class="btn btn-white btn-lg"', 'class="btn btn-primary btn-lg"')
     return head(title, desc, live_path) + header(active) + body + footer(scripts)
@@ -501,8 +502,16 @@ def property_page(name):
     title = re.search(r"<title>(.*?)</title>", html).group(1)
     desc = re.search(r'<meta name="description" content="([^"]*)"', html).group(1)
     ld = re.search(r'(<script type="application/ld\+json">.*?</script>)', html, re.S)
+    slug = name[len("property-"):-len(".html")]
+    short = re.search(r'<h1>(.*?)</h1>', html).group(1)
+    bar = f'''
+<div class="mobile-apply-bar">
+  <span><strong>{short}</strong><span>Apply through TurboTenant</span></span>
+  <a href="/apply/{slug}" class="btn btn-primary">Rent</a>
+</div>
+'''
     page = page_lifted(name, title, desc, f"/{name}", "properties.html", ("/js/calendar.js",))
-    return page
+    return page.replace("</main>", bar + "</main>", 1)
 
 
 def write(name, html):
