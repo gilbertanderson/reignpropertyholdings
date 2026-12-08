@@ -528,7 +528,10 @@ def property_page(name):
     ld = re.search(r'(<script type="application/ld\+json">.*?</script>)', html, re.S)
     slug = name[len("property-"):-len(".html")]
     short = re.search(r'<h1>(.*?)</h1>', html).group(1)
-    bar = f'''
+    # The sticky Rent bar is only for a home that is taking applications;
+    # a leased or not-yet-open home keeps the lifted page's own CTA.
+    open_now = any(p["slug"] == slug and p["status"] and p["status"][0] == "open" for p in PROPS)
+    bar = "" if not open_now else f'''
 <div class="mobile-apply-bar">
   <span><strong>{short}</strong><span>Apply through TurboTenant</span></span>
   <a href="/apply/{slug}" class="btn btn-primary">Rent</a>
