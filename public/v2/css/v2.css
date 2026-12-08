@@ -333,7 +333,7 @@ body.v2 { font-size: 1.0625rem; line-height: 1.6; }
 
 /* ---------- Logo ----------
    The mark is a crown that, turned 90 degrees clockwise, reads as the R of
-   Reign: base line as stem, round point as bowl, door as counter, right
+   Reign: base line as stem, pointed middle as bowl, door as counter, right
    point as leg. It inherits the text color, so it
    follows the theme with no second file. Source: /v2/brand/mark.svg. */
 .v2 .brand-mark {
