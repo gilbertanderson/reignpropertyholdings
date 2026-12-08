@@ -321,7 +321,7 @@ body.v2 { font-size: 1.0625rem; line-height: 1.6; }
 @media (max-width: 640px) { .account-map ol { grid-template-columns: 1fr 1fr; row-gap: 18px; } }
 
 @media (max-width: 900px) {
-  .apply-layout { grid-template-columns: 1fr; }
+  .apply-layout { grid-template-columns: minmax(0, 1fr); }
   .step-rail { position: static; }
   .step-rail ol { display: flex; overflow-x: auto; border-left: 0; border-bottom: 1px solid var(--line); margin-bottom: 0; }
   .step-rail a { border-left: 0; border-bottom: 2px solid transparent; margin: 0 0 -1px; white-space: nowrap; }
@@ -521,3 +521,5 @@ body.v2 { font-size: 1.0625rem; line-height: 1.6; }
 @media (max-width: 860px) {
   .nav-cta { gap: 8px; }
 }
+
+.not-found-homes a { color: var(--blue-600); text-decoration: underline; text-underline-offset: 3px; }

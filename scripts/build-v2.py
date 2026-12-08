@@ -580,6 +580,34 @@ SEO_TAGS = re.compile(
     re.M | re.S)
 
 
+def page_404():
+    links = [f'<a href="/v2/{p["page"]}">{p["name"]}</a>' for p in PROPS]
+    homes = ", ".join(links[:-1]) + " or " + links[-1]
+    return head(
+        "Page Not Found | Reign Property Holdings",
+        "The page you were looking for isn't here. Browse our homes, see how applying works, or get in touch.",
+        "/404.html",
+    ) + header("") + f"""
+<section class="v2-page-head">
+  <div class="container">
+    <p class="mono-kicker">Error 404</p>
+    <h1>Page not found</h1>
+    <p class="lead">The page you&rsquo;re looking for doesn&rsquo;t exist or has moved.</p>
+    <div class="hero-actions" style="margin-top: 28px">
+      <a href="/v2/properties.html" class="btn btn-primary btn-lg">Browse homes</a>
+      <a href="/v2/apply.html" class="btn btn-outline btn-lg">How applying works</a>
+      <a href="/v2/contact.html" class="btn btn-outline btn-lg">Contact us</a>
+    </div>
+  </div>
+</section>
+<section class="v2-section v2-section-tight">
+  <div class="container">
+    <p class="not-found-homes">Looking for a specific home? Try {homes}. Current residents can sign in at the <a href="/portal">resident portal</a>.</p>
+  </div>
+</section>
+""" + footer()
+
+
 def to_root(name, html):
     """Turn a /v2/ page into the live page at the site root."""
     html = re.sub(r'<!-- /v2/ is a design preview.*?-->\n<meta name="robots" content="noindex">\n', "", html, flags=re.S)
@@ -626,3 +654,9 @@ write("contact.html", page_lifted(
     "/contact.html", "contact.html"))
 for prop in ("property-1332-tricou-st.html", "property-1334-tricou-st.html", "property-508-avenue-e.html"):
     write(prop, property_page(prop))
+if ROOT:
+    # The 404 page has no /v1/ source and stays out of search.
+    html = page_404().replace('href="/v2/"', 'href="/"')
+    html = re.sub(r'/v2/([a-z0-9-]+\.html)', r'/\1', html)
+    (PUB / "404.html").write_text(html)
+    print("wrote", PUB / "404.html")
