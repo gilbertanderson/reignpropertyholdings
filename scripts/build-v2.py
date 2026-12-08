@@ -306,15 +306,18 @@ LOGO_LAYERS = 14  # slices stacked in depth to extrude the flat mark
 
 
 def leg_cut():
-    """Opens the bottom of the R: a diagonal from the crown's right edge, a
-    third of the way up, down to the bottom corner of the door. The wedge
-    under it is cut away, so once the mark turns, the leg steps out from the
-    bowl with an opening between it and the stem. Crown only, not the base."""
-    x0, y0, x1, y1 = 54, 47 - 26 / 3, 36.5, 47
-    slope = (y1 - y0) / (x1 - x0)
-    y_edge = y0 + (64 - x0) * slope
-    pts = f"{20 + LOGO_GAP / 2},0 64,0 64,{y_edge:.2f} {x1},{y1} {x1},64 {20 + LOGO_GAP / 2},64"
-    return f'<polygon points="{pts}"/>'
+    """Opens the bottom of the R with a thin diagonal break (as in Gilbert's
+    reference R's): from the bottom corner of the door to the crown's right
+    edge, a third of the way up. Once the mark turns, it splits the leg from
+    the stem below the bowl. Crown only, not the base line."""
+    x0, y0, x1, y1 = 36.5, 47, 54, 47 - 26 / 3
+    m = (y1 - y0) / (x1 - x0)
+    y = lambda x: y0 + (x - x0) * m
+    h = LOGO_GAP / 2 * math.sqrt(1 + m * m)
+    xl = 20 + LOGO_GAP / 2
+    up = f"{xl},0 64,0 64,{y(64) - h:.2f} {xl},{y(xl) - h:.2f}"
+    down = f"64,{y(64) + h:.2f} 64,64 {xl},64 {xl},{y(xl) + h:.2f}"
+    return f'<polygon points="{up}"/><polygon points="{down}"/>'
 
 
 def logo3d():
