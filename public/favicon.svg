@@ -1,10 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <defs>
-    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0d6efd"/>
-      <stop offset="100%" stop-color="#063f9e"/>
-    </linearGradient>
-  </defs>
-  <rect width="512" height="512" rx="120" fill="url(#g)"/>
-  <text x="256" y="326" font-family="Arial, Helvetica, sans-serif" font-size="280" font-weight="800" fill="#ffffff" text-anchor="middle">R</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>
+    .tile { fill: #111214; } .glyph { fill: #FAFAF7; }
+    @media (prefers-color-scheme: dark) { .tile { fill: #ECECEA; } .glyph { fill: #111214; } }
+  </style>
+  <rect class="tile" width="64" height="64" rx="14"/>
+  <g class="glyph" transform="translate(32 32.5) scale(0.88) translate(-32 -32.5)">
+    <path d="M10 47V21l9.25 10.18V47Z"/>
+    <path fill-rule="evenodd" d="M20.75 47V28.48A20 20 0 0 1 32 16A20 20 0 0 1 44 32l10-11v26H20.75Zm6.75 0V36.5a4.5 4.5 0 0 1 9 0V47h-9Z"/>
+    <rect x="10" y="50.5" width="9.25" height="3.5"/>
+    <rect x="20.75" y="50.5" width="33.25" height="3.5"/>
+  </g>
 </svg>

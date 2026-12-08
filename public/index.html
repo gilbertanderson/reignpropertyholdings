@@ -5,16 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Quality Rental Homes in New Orleans | Reign Property Holdings</title>
 <meta name="description" content="Explore renovated rental homes by Reign Property Holdings in New Orleans and Marrero, with local management from veteran-owned StrikeWorks.">
+<link rel="canonical" href="https://reignpropertyholdings.com/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
-<link rel="canonical" href="https://reignpropertyholdings.com/">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#0d6efd">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/v2/css/base.css">
+<link rel="stylesheet" href="/v2/css/v2.css">
+<link rel="icon" type="image/svg+xml" href="/v2/brand/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/v2/brand/icon-32.png">
+<link rel="apple-touch-icon" href="/v2/brand/icon-180.png">
+<link rel="manifest" href="/v2/brand/site.webmanifest">
+<meta name="theme-color" content="#111214">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Reign Property Holdings">
 <meta property="og:title" content="Quality Rental Homes in New Orleans | Reign Property Holdings">
@@ -38,164 +39,217 @@
 }
 </script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "REPLACE_WITH_CLOUDFLARE_ANALYTICS_TOKEN"}'></script>
-<script src="js/theme.js"></script>
+<script src="/js/theme.js"></script>
 </head>
-<body>
+<body class="v2">
+<a class="skip-link" href="#main">Skip to content</a>
 
 <header class="site-header">
   <div class="container nav">
-    <a href="index.html" class="brand">
-      <span class="brand-mark">R</span>
-      <span class="brand-name"><span class="brand-first">Reign </span>Property Holdings<span class="brand-sub">New Orleans, LA</span></span>
+    <a href="/" class="brand" aria-label="Reign Property Holdings, home">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10 47V21l9.25 10.18V47Z"/><path fill="currentColor" fill-rule="evenodd" d="M20.75 47V28.48A20 20 0 0 1 32 16A20 20 0 0 1 44 32l10-11v26H20.75Zm6.75 0V36.5a4.5 4.5 0 0 1 9 0V47h-9Z"/><rect x="10" y="50.5" width="9.25" height="3.5" fill="currentColor"/><rect x="20.75" y="50.5" width="33.25" height="3.5" fill="currentColor"/></svg>
+      <span class="brand-name">Reign<span class="brand-sub">Property Holdings &middot; New Orleans</span></span>
     </a>
-    <nav class="nav-links">
-      <a href="index.html" class="active">Home</a>
-      <a href="properties.html">Properties</a>
-      <a href="about.html">About</a>
-      <a href="apply.html">Apply</a>
-      <a href="contact.html">Contact</a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="/properties.html">Homes</a>
+      <a href="/apply.html">How to apply</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
     </nav>
     <div class="nav-cta">
-      <a href="contact.html" class="btn btn-primary">Contact Us</a>
+      <a href="/portal" class="nav-portal">Resident login</a>
+      <a href="/apply.html" class="btn btn-primary">Apply</a>
       <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
   </div>
   <div class="mobile-panel container">
-    <a href="index.html">Home</a>
-    <a href="properties.html">Properties</a>
-    <a href="about.html">About</a>
-    <a href="apply.html">Apply</a>
-    <a href="contact.html">Contact</a>
-    <a href="/portal">Resident Portal</a>
+    <a href="/">Home</a>
+    <a href="/properties.html">Homes</a>
+    <a href="/apply.html">How to apply</a>
+    <a href="/about.html">About</a>
+    <a href="/contact.html">Contact</a>
+    <a href="/portal">Resident login</a>
   </div>
 </header>
+<main id="main">
 
-<section class="hero">
-  <div class="container hero-inner">
-    <span class="eyebrow">Renovated Homes &middot; Local Management &middot; Greater New Orleans</span>
-    <h1>Find a well-kept home in the Greater New Orleans area.</h1>
-    <p class="lead">Browse Reign Property Holdings rentals, from renovated homes in Holy Cross to a family-friendly option in Marrero. Prospective residents get clear information and a direct local point of contact.</p>
-    <div class="hero-actions">
-      <a href="properties.html" class="btn btn-primary btn-lg">Browse Available Homes</a>
-      <a href="contact.html" class="btn btn-white btn-lg">Ask About a Property</a>
-    </div>
-    <div class="hero-stats">
-      <div class="hero-stat">
-        <strong>3</strong>
-        <span>Homes in our portfolio</span>
-      </div>
-      <div class="hero-stat">
-        <strong>100%</strong>
-        <span>Louisiana owned &amp; operated</span>
-      </div>
-      <div class="hero-stat">
-        <strong>Family</strong>
-        <span>Local management, every home</span>
+<section class="v2-hero">
+  <div class="container v2-hero-grid">
+    <div class="v2-hero-copy">
+      <p class="mono-kicker">Woman-owned &middot; Veteran-managed &middot; New Orleans</p>
+      <h1 class="headline" data-headline>Find your <em class="hl">home</em> in <em class="hl-warm">New Orleans</em>.</h1>
+      <p class="lead">Renovated homes in Holy Cross and Marrero, managed locally by StrikeWorks. Applications, your lease and rent all run through one free TurboTenant account.</p>
+      <div class="hero-actions">
+        <a href="/properties.html" class="btn btn-primary btn-lg">Browse homes</a>
+        <a href="/apply.html" class="btn btn-outline btn-lg">How applying works</a>
       </div>
     </div>
+    <div class="logo3d" aria-hidden="true" data-logo3d><svg width="0" height="0" style="position:absolute"><defs><clipPath id="logo3d-cut-l"><rect x="0" y="0" width="19.25" height="64"/></clipPath><clipPath id="logo3d-cut-r"><rect x="20.75" y="0" width="64" height="64"/></clipPath></defs></svg>
+      <div class="logo3d-tilt" data-logo3d-tilt>
+        <div class="logo3d-turn"><svg class="logo3d-layer" style="--i:0" viewBox="0 0 64 64" focusable="false"><g clip-path="url(#logo3d-cut-l)"><path class="logo3d-ink" d="M10 47V21l10 11V47Z"/><rect class="logo3d-ink" x="10" y="50.5" width="10" height="3.5"/></g><g clip-path="url(#logo3d-cut-r)"><path class="logo3d-r" fill-rule="evenodd" d="M20 47V32A20 20 0 0 1 32 16A20 20 0 0 1 44 32l10-11v26H20Zm7.5 0V36.5a4.5 4.5 0 0 1 9 0V47h-9Z"/><rect class="logo3d-r" x="20" y="50.5" width="34" height="3.5"/></g></svg><svg class="logo3d-layer" style="--i:1" viewBox="0 0 64 64" focusable="false"><g clip-path="url(#logo3d-cut-l)"><path class="logo3d-ink" d="M10 47V21l10 11V47Z"/><rect class="logo3d-ink" x="10" y="50.5" width="10" height="3.5"/></g><g clip-path="url(#logo3d-cut-r)"><path class="logo3d-r" fill-rule="evenodd" d="M20 47V32A20 20 0 0 1 32 16A20 20 0 0 1 44 32l10-11v26H20Zm7.5 0V36.5a4.5 4.5 0 0 1 9 0V47h-9Z"/><rect class="logo3d-r" x="20" y="50.5" width="34" height="3.5"/></g></svg><svg class="logo3d-layer" style="--i:2" viewBox="0 0 64 64" focusable="false"><g clip-path="url(#logo3d-cut-l)"><path class="logo3d-ink" d="M10 47V21l10 11V47Z"/><rect class="logo3d-ink" x="10" y="50.5" width="10" height="3.5"/></g><g clip-path="url(#logo3d-cut-r)"><path class="logo3d-r" fill-rule="evenodd" d="M20 47V32A20 20 0 0 1 32 16A20 20 0 0 1 44 32l10-11v26H20Zm7.5 0V36.5a4.5 4.5 0 0 1 9 0V47h-9Z"/><rect class="logo3d-r" x="20" y="50.5" width="34" height="3.5"/></g></svg><svg class="logo3d-layer" style="--i:3" viewBox="0 0 64 64" focusable="false"><g clip-path="url(#logo3d-cut-l)"><path class="logo3d-ink" d="M10 47V21l10 11V47Z"/><rect class="logo3d-ink" x="10" y="50.5" width="10" height="3.5"/></g><g clip-path="url(#logo3d-cut-r)"><path class="logo3d-r" fill-rule="evenodd" d="M20 47V32A20 20 0 0 1 32 16A20 20 0 0 1 44 32l10-11v26H20Zm7.5 0V36.5a4.5 4.5 0 0 1 9 0V47h-9Z"/><rect class="logo3d-r" x="20" y="50.5" width="34" height="3.5"/></g></svg><svg class="logo3d-layer" style="--i:4" viewBox="0 0 64 64" focusable="false"><g clip-path="url(#logo3d-cut-l)"><path class="logo3d-ink" d="M10 47V21l10 11V47Z"/><rect class="logo3d-ink" x="10" y="50.5" width="10" height="3.5"/></g><g clip-path="url(#logo3d-cut-r)"><path class="logo3d-r" fill-rule="evenodd" d="M20 47V32A20 20 0 0 1 32 16A20 20 0 0 1 44 32l10-11v26H20Zm7.5 0V36.5a4.5 4.5 0 0 1 9 0V47h-9Z"/><rect class="logo3d-r" x="20" y="50.5" width="34" height="3.5"/></g></svg><svg class="logo3d-layer" style="--i:5" viewBox="0 0 64 64" focusable="false"><g clip-path="url(#logo3d-cut-l)"><path class="logo3d-ink" d="M10 47V21l10 11V47Z"/><rect class="logo3d-ink" x="10" y="50.5" width="10" height="3.5"/></g><g clip-path="url(#logo3d-cut-r)"><path class="logo3d-r" fill-rule="evenodd" d="M20 47V32A20 20 0 0 1 32 16A20 20 0 0 1 44 32l10-11v26H20Zm7.5 0V36.5a4.5 4.5 0 0 1 9 0V47h-9Z"/><rect class="logo3d-r" x="20" y="50.5" width="34" height="3.5"/></g></svg><svg class="logo3d-layer" style="--i:6" viewBox="0 0 64 64" focusable="false"><g clip-path="url(#logo3d-cut-l)"><path class="logo3d-ink" d="M10 47V21l10 11V47Z"/><rect class="logo3d-ink" x="10" y="50.5" width="10" height="3.5"/></g><g clip-path="url(#logo3d-cut-r)"><path class="logo3d-r" fill-rule="evenodd" d="M20 47V32A20 20 0 0 1 32 16A20 20 0 0 1 44 32l10-11v26H20Zm7.5 0V36.5a4.5 4.5 0 0 1 9 0V47h-9Z"/><rect class="logo3d-r" x="20" y="50.5" width="34" height="3.5"/></g></svg><svg class="logo3d-layer" style="--i:7" viewBox="0 0 64 64" focusable="false"><g clip-path="url(#logo3d-cut-l)"><path class="logo3d-ink" d="M10 47V21l10 11V47Z"/><rect class="logo3d-ink" x="10" y="50.5" width="10" height="3.5"/></g><g clip-path="url(#logo3d-cut-r)"><path class="logo3d-r" fill-rule="evenodd" d="M20 47V32A20 20 0 0 1 32 16A20 20 0 0 1 44 32l10-11v26H20Zm7.5 0V36.5a4.5 4.5 0 0 1 9 0V47h-9Z"/><rect class="logo3d-r" x="20" y="50.5" width="34" height="3.5"/></g></svg><svg class="logo3d-layer" style="--i:8" viewBox="0 0 64 64" focusable="false"><g clip-path="url(#logo3d-cut-l)"><path class="logo3d-ink" d="M10 47V21l10 11V47Z"/><rect class="logo3d-ink" x="10" y="50.5" width="10" height="3.5"/></g><g clip-path="url(#logo3d-cut-r)"><path class="logo3d-r" fill-rule="evenodd" d="M20 47V32A20 20 0 0 1 32 16A20 20 0 0 1 44 32l10-11v26H20Zm7.5 0V36.5a4.5 4.5 0 0 1 9 0V47h-9Z"/><rect class="logo3d-r" x="20" y="50.5" width="34" height="3.5"/></g></svg><svg class="logo3d-layer" style="--i:9" viewBox="0 0 64 64" focusable="false"><g clip-path="url(#logo3d-cut-l)"><path class="logo3d-ink" d="M10 47V21l10 11V47Z"/><rect class="logo3d-ink" x="10" y="50.5" width="10" height="3.5"/></g><g clip-path="url(#logo3d-cut-r)"><path class="logo3d-r" fill-rule="evenodd" d="M20 47V32A20 20 0 0 1 32 16A20 20 0 0 1 44 32l10-11v26H20Zm7.5 0V36.5a4.5 4.5 0 0 1 9 0V47h-9Z"/><rect class="logo3d-r" x="20" y="50.5" width="34" height="3.5"/></g></svg><svg class="logo3d-layer" style="--i:10" viewBox="0 0 64 64" focusable="false"><g clip-path="url(#logo3d-cut-l)"><path class="logo3d-ink" d="M10 47V21l10 11V47Z"/><rect class="logo3d-ink" x="10" y="50.5" width="10" height="3.5"/></g><g clip-path="url(#logo3d-cut-r)"><path class="logo3d-r" fill-rule="evenodd" d="M20 47V32A20 20 0 0 1 32 16A20 20 0 0 1 44 32l10-11v26H20Zm7.5 0V36.5a4.5 4.5 0 0 1 9 0V47h-9Z"/><rect class="logo3d-r" x="20" y="50.5" width="34" height="3.5"/></g></svg><svg class="logo3d-layer" style="--i:11" viewBox="0 0 64 64" focusable="false"><g clip-path="url(#logo3d-cut-l)"><path class="logo3d-ink" d="M10 47V21l10 11V47Z"/><rect class="logo3d-ink" x="10" y="50.5" width="10" height="3.5"/></g><g clip-path="url(#logo3d-cut-r)"><path class="logo3d-r" fill-rule="evenodd" d="M20 47V32A20 20 0 0 1 32 16A20 20 0 0 1 44 32l10-11v26H20Zm7.5 0V36.5a4.5 4.5 0 0 1 9 0V47h-9Z"/><rect class="logo3d-r" x="20" y="50.5" width="34" height="3.5"/></g></svg><svg class="logo3d-layer" style="--i:12" viewBox="0 0 64 64" focusable="false"><g clip-path="url(#logo3d-cut-l)"><path class="logo3d-ink" d="M10 47V21l10 11V47Z"/><rect class="logo3d-ink" x="10" y="50.5" width="10" height="3.5"/></g><g clip-path="url(#logo3d-cut-r)"><path class="logo3d-r" fill-rule="evenodd" d="M20 47V32A20 20 0 0 1 32 16A20 20 0 0 1 44 32l10-11v26H20Zm7.5 0V36.5a4.5 4.5 0 0 1 9 0V47h-9Z"/><rect class="logo3d-r" x="20" y="50.5" width="34" height="3.5"/></g></svg><svg class="logo3d-layer" style="--i:13" viewBox="0 0 64 64" focusable="false"><g clip-path="url(#logo3d-cut-l)"><path class="logo3d-ink" d="M10 47V21l10 11V47Z"/><rect class="logo3d-ink" x="10" y="50.5" width="10" height="3.5"/></g><g clip-path="url(#logo3d-cut-r)"><path class="logo3d-r" fill-rule="evenodd" d="M20 47V32A20 20 0 0 1 32 16A20 20 0 0 1 44 32l10-11v26H20Zm7.5 0V36.5a4.5 4.5 0 0 1 9 0V47h-9Z"/><rect class="logo3d-r" x="20" y="50.5" width="34" height="3.5"/></g></svg></div>
+      </div>
+      <p class="logo3d-caption"><span class="logo3d-cap-crown">A crown over a home</span><span class="logo3d-cap-r">Turned: the R in Reign</span></p>
+    </div>
+  </div>
+
+  <div class="container">
+    <aside class="now-leasing" aria-labelledby="feature-h">
+      <a href="/property-1334-tricou-st.html" class="now-leasing-photo" tabindex="-1" aria-hidden="true">
+        <picture>
+          <source type="image/webp" srcset="/images/properties/1334-tricou/exterior-front-400.webp 400w, /images/properties/1334-tricou/exterior-front-800.webp 800w, /images/properties/1334-tricou/exterior-front-1200.webp 1200w, /images/properties/1334-tricou/exterior-front-1600.webp 1600w" sizes="(max-width: 700px) 100vw, 280px">
+          <img src="/images/properties/1334-tricou/exterior-front.jpg" alt="" width="1600" height="1067" fetchpriority="high">
+        </picture>
+      </a>
+      <div class="now-leasing-body">
+        <span class="status-pill status-open">Open for applications</span>
+        <h2 id="feature-h"><a href="/property-1334-tricou-st.html">1334 Tricou St</a></h2>
+        <p class="card-city">New Orleans, LA 70117 &middot; Holy Cross</p>
+        <div class="card-specs">2 <span>bd</span> 1 <span>ba</span> 1,117 <span>sqft</span></div>
+      </div>
+      <div class="now-leasing-actions">
+        <a href="/apply/1334-tricou-st" class="btn btn-primary btn-lg">Apply on TurboTenant</a>
+        <a href="/property-1334-tricou-st.html" class="btn btn-outline btn-lg">See the home</a>
+      </div>
+    </aside>
   </div>
 </section>
 
-<section>
+<section class="v2-section" aria-labelledby="path-h">
   <div class="container">
-    <div class="section-head">
-      <div>
-        <span class="kicker">Why Reign Property Holdings</span>
-        <h2>Modern living. Responsive management.</h2>
-      </div>
+    <div class="v2-section-head">
+      <p class="mono-kicker">Renting with us</p>
+      <h2 id="path-h">From first look to move-in, in five steps.</h2>
+      <p>Everything after you pick a home happens in one TurboTenant renter account: your application, screening, lease, rent and maintenance requests.</p>
     </div>
-    <div class="value-grid">
-      <div class="value-card">
-        <div class="value-icon">&#127968;</div>
-        <h3>Thoughtful renovations</h3>
-        <p>Every property is renovated with quality, durable finishes &mdash; stainless appliances, custom cabinetry, and updated flooring &mdash; before it's ever leased.</p>
-      </div>
-      <div class="value-card">
-        <div class="value-icon"><img src="images/partners/strikeworks-logo.png" alt="StrikeWorks" width="28" height="28" style="width:28px; height:28px; object-fit:contain; border-radius:6px;"></div>
-        <h3>Local &amp; responsive</h3>
-        <p>Our homes are managed locally by StrikeWorks, a veteran-owned company, so residents get a quick, direct response from someone who knows the New Orleans market.</p>
-      </div>
-      <div class="value-card">
-        <div class="value-icon">&#129309;</div>
-        <h3>Woman-owned, family-operated</h3>
-        <p>As a woman-owned, family-run owner working with a local manager, every property we own gets a personal, hands-on approach &mdash; not a call center.</p>
-      </div>
-    </div>
+    <ol class="path-strip">
+        <li>
+          <a href="/apply.html#step-home">
+            <span class="path-num">01</span>
+            <strong>Pick a home</strong>
+            <span>Each home has its own application, so start from the one you want.</span>
+          </a>
+        </li>
+        <li>
+          <a href="/apply.html#step-ready">
+            <span class="path-num">02</span>
+            <strong>Get ready</strong>
+            <span>Have your ID, proof of income and rental history on hand.</span>
+          </a>
+        </li>
+        <li>
+          <a href="/apply.html#step-account">
+            <span class="path-num">03</span>
+            <strong>Create your account</strong>
+            <span>Set up a free TurboTenant renter account and apply.</span>
+          </a>
+        </li>
+        <li>
+          <a href="/apply.html#step-review">
+            <span class="path-num">04</span>
+            <strong>Screening</strong>
+            <span>TurboTenant runs the checks; we review and reach out.</span>
+          </a>
+        </li>
+        <li>
+          <a href="/apply.html#step-move-in">
+            <span class="path-num">05</span>
+            <strong>Lease &amp; move in</strong>
+            <span>Sign, move in, and pay rent from the same account.</span>
+          </a>
+        </li>
+      </ol>
   </div>
 </section>
 
-<section class="section-alt">
+<section class="v2-section v2-section-alt" aria-labelledby="homes-h">
   <div class="container">
-    <div class="section-head">
+    <div class="v2-section-head v2-section-head-row">
       <div>
-        <span class="kicker">Our Portfolio</span>
-        <h2>Featured properties</h2>
-        <p>Homes owned by Reign Property Holdings in New Orleans, plus a home owned by StrikeWorks in Marrero. All managed by StrikeWorks.</p>
+        <p class="mono-kicker">Our homes</p>
+        <h2 id="homes-h">Homes we own and manage</h2>
+        <p>Two homes owned by Reign Property Holdings in New Orleans, plus a home owned by StrikeWorks in Marrero. All are managed by StrikeWorks.</p>
       </div>
-      <a href="properties.html" class="card-link">View all properties &rarr;</a>
+      <a href="/properties.html" class="text-link">All homes &rarr;</a>
     </div>
-
     <div class="property-grid">
       <article class="card">
-        <a href="property-1332-tricou-st.html" class="card-photo">
+        <a href="/property-1334-tricou-st.html" class="card-photo" tabindex="-1" aria-hidden="true">
+          <span class="card-badge">Multi-Family</span>
+          <span class="card-photo-count">10 photos</span>
+          <picture>
+            <source type="image/webp" srcset="/images/properties/1334-tricou/exterior-front-400.webp 400w, /images/properties/1334-tricou/exterior-front-800.webp 800w, /images/properties/1334-tricou/exterior-front-1200.webp 1200w, /images/properties/1334-tricou/exterior-front-1600.webp 1600w" sizes="(max-width: 700px) 100vw, 380px">
+            <img src="/images/properties/1334-tricou/exterior-front.jpg" alt="Front exterior of 1334 Tricou St, New Orleans, LA" width="1600" height="1067" loading="lazy">
+          </picture>
+        </a>
+        <div class="card-body" data-stays="1334-tricou-st">
+          <span class="status-pill status-open">Open for applications</span>
+          <h3 class="card-address"><a href="/property-1334-tricou-st.html">1334 Tricou St</a></h3>
+          <div class="card-city">New Orleans, LA 70117</div>
+          <div class="card-specs">2 <span>bd</span> 1 <span>ba</span> 1,117 <span>sqft</span></div>
+          <p class="card-availability" data-stays-availability data-stays-compact hidden></p>
+          <div class="card-tags">
+            <span class="tag">Open Concept</span>
+            <span class="tag">Covered Porch</span>
+          </div>
+          <div class="card-footer">
+            <a href="/property-1334-tricou-st.html" class="card-link">View home &rarr;</a>
+            <div class="card-footer-actions">
+              <a href="/property-1334-tricou-st.html#stays" class="btn btn-outline btn-sm">Book</a>
+              <a href="/apply/1334-tricou-st" class="btn btn-primary btn-sm">Rent</a>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <a href="/property-1332-tricou-st.html" class="card-photo" tabindex="-1" aria-hidden="true">
           <span class="card-badge">Multi-Family</span>
           <span class="card-photo-count">11 photos</span>
           <picture>
-            <source type="image/webp" srcset="images/properties/1332-tricou/exterior-front-400.webp 400w, images/properties/1332-tricou/exterior-front-800.webp 800w, images/properties/1332-tricou/exterior-front-1200.webp 1200w" sizes="(max-width: 700px) 100vw, 576px">
-            <img src="images/properties/1332-tricou/exterior-front.jpg" alt="Front exterior of 1332 Tricou St, New Orleans, LA" width="1600" height="1067" loading="lazy">
+            <source type="image/webp" srcset="/images/properties/1332-tricou/exterior-front-400.webp 400w, /images/properties/1332-tricou/exterior-front-800.webp 800w, /images/properties/1332-tricou/exterior-front-1200.webp 1200w" sizes="(max-width: 700px) 100vw, 380px">
+            <img src="/images/properties/1332-tricou/exterior-front.jpg" alt="Front exterior of 1332 Tricou St, New Orleans, LA" width="1600" height="1067" loading="lazy">
           </picture>
         </a>
         <div class="card-body" data-stays="1332-tricou-st">
+          <span class="status-pill status-soon">Not open for applications yet</span>
+          <h3 class="card-address"><a href="/property-1332-tricou-st.html">1332 Tricou St</a></h3>
+          <div class="card-city">New Orleans, LA 70117</div>
           <div class="card-specs">2 <span>bd</span> 2 <span>ba</span> 1,088 <span>sqft</span></div>
-          <div class="card-address">1332 Tricou St, New Orleans, LA 70117</div>
           <p class="card-availability" data-stays-availability data-stays-compact hidden></p>
           <div class="card-tags">
             <span class="tag">Central Air</span>
             <span class="tag">Off-Street Parking</span>
           </div>
           <div class="card-footer">
-            <div class="card-footer-top">
-              <a href="property-1332-tricou-st.html" class="card-link">View details &rarr;</a>
-            </div>
+            <a href="/property-1332-tricou-st.html" class="card-link">View home &rarr;</a>
             <div class="card-footer-actions">
-              <a href="property-1332-tricou-st.html#stays" class="btn btn-outline btn-sm">Book</a>
+              <a href="/property-1332-tricou-st.html#stays" class="btn btn-outline btn-sm">Book</a>
               <a href="/apply/1332-tricou-st" class="btn btn-outline btn-sm">Rent</a>
             </div>
           </div>
         </div>
       </article>
-
       <article class="card">
-        <a href="property-508-avenue-e.html" class="card-photo">
+        <a href="/property-508-avenue-e.html" class="card-photo" tabindex="-1" aria-hidden="true">
           <span class="card-badge">Single Family</span>
           <span class="card-photo-count">19 photos</span>
           <picture>
-            <source type="image/webp" srcset="images/properties/508-avenue-e/exterior-front-original-400.webp 400w, images/properties/508-avenue-e/exterior-front-original-800.webp 800w, images/properties/508-avenue-e/exterior-front-original-1024.webp 1024w" sizes="(max-width: 700px) 100vw, 576px">
-            <img src="images/properties/508-avenue-e/exterior-front-original.jpg" alt="Front exterior of 508 Avenue E, Marrero, LA" width="1024" height="682" loading="lazy">
+            <source type="image/webp" srcset="/images/properties/508-avenue-e/exterior-front-original-400.webp 400w, /images/properties/508-avenue-e/exterior-front-original-800.webp 800w, /images/properties/508-avenue-e/exterior-front-original-1024.webp 1024w" sizes="(max-width: 700px) 100vw, 380px">
+            <img src="/images/properties/508-avenue-e/exterior-front-original.jpg" alt="Front exterior of 508 Avenue E, Marrero, LA" width="1024" height="682" loading="lazy">
           </picture>
         </a>
         <div class="card-body">
+          
+          <h3 class="card-address"><a href="/property-508-avenue-e.html">508 Avenue E</a></h3>
+          <div class="card-city">Marrero, LA 70072</div>
           <div class="card-specs">2 <span>bd</span> 2 <span>ba</span> 900 <span>sqft</span></div>
-          <div class="card-address">508 Avenue E, Marrero, LA 70072</div>
-          <!-- Leased status comes from /api/listing-status, which echoes the
-               `leased` flag on 508 in functions/_shared/turbotenant.js — see
-               that file for why this can't come from TurboTenant directly.
-               Hidden until confirmed leased. Positioned before .card-tags,
-               matching where .card-availability sits on the Tricou cards
-               (address, then status, then tags). -->
           <p class="card-listing-status" data-listing-status-label="508-avenue-e" data-listing-status-compact hidden></p>
           <div class="card-tags">
             <span class="tag">Renovated</span>
             <span class="tag">Off-Street Parking</span>
           </div>
           <div class="card-footer">
-            <div class="card-footer-top">
-              <a href="property-508-avenue-e.html" class="card-link">View details &rarr;</a>
-            </div>
+            <a href="/property-508-avenue-e.html" class="card-link">View home &rarr;</a>
             <div class="card-footer-actions">
-              <!-- 508 has no furnished-stay listing at all (see
-                   functions/_shared/stays.js) — permanently disabled, not
-                   conditionally hidden. -->
               <button type="button" class="btn btn-outline btn-sm" disabled>Book</button>
               <a href="/apply/508-avenue-e" class="btn btn-outline btn-sm">Rent</a>
             </div>
@@ -206,47 +260,73 @@
   </div>
 </section>
 
-<section>
+<section class="v2-section" aria-labelledby="residents-h">
+  <div class="container resident-band">
+    <div>
+      <p class="mono-kicker">Already a resident?</p>
+      <h2 id="residents-h">Your home, one login away.</h2>
+      <p>Sign in with the same TurboTenant account you applied with.</p>
+    </div>
+    <ul class="resident-actions">
+      <li><a href="/portal"><strong>Pay rent</strong><span>Pay online or turn on autopay</span></a></li>
+      <li><a href="/portal"><strong>Request maintenance</strong><span>Submit and track a repair</span></a></li>
+      <li><a href="/portal"><strong>Your lease</strong><span>Lease and payment history</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="v2-section v2-section-alt" aria-labelledby="why-h">
   <div class="container">
-    <div class="cta-band">
-      <h2>Interested in leasing with us?</h2>
-      <p>Apply online in minutes through TurboTenant, or reach out and we'll follow up with current availability, pricing, and next steps for any property in our portfolio.</p>
-      <div class="hero-actions">
-        <a href="apply.html" class="btn btn-white btn-lg">Apply Online</a>
-        <a href="contact.html" class="btn btn-white btn-lg">Contact Us</a>
-        <a href="tel:5043502120" class="btn btn-white btn-lg">Call (504) 350-2120</a>
+    <div class="v2-section-head">
+      <p class="mono-kicker">Why rent with Reign</p>
+      <h2 id="why-h">Local owners, a local manager, and homes done right.</h2>
+    </div>
+    <div class="why-grid">
+      <div>
+        <h3>Thoughtful renovations</h3>
+        <p>Every home is renovated with durable finishes, stainless appliances, custom cabinetry and updated flooring before it's leased.</p>
+      </div>
+      <div>
+        <h3>Local and responsive</h3>
+        <p>StrikeWorks, a veteran-owned company, manages every home, so you get a quick, direct answer from someone who knows New Orleans.</p>
+      </div>
+      <div>
+        <h3>Woman-owned, family-operated</h3>
+        <p>A family-run owner working with a local manager means a personal, hands-on approach, not a call center.</p>
       </div>
     </div>
   </div>
 </section>
+</main>
 
 <footer class="site-footer">
   <div class="container">
+    <div class="footer-top">
+      <p class="footer-pitch">Looking for a home in New Orleans? <a href="/apply.html">Start your application &rarr;</a></p>
+    </div>
     <div class="footer-grid">
       <div class="footer-brand">
-        <div class="brand" style="color:#fff; margin-bottom:14px;">
-          <span class="brand-mark">R</span>
+        <div class="brand">
+          <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10 47V21l9.25 10.18V47Z"/><path fill="currentColor" fill-rule="evenodd" d="M20.75 47V28.48A20 20 0 0 1 32 16A20 20 0 0 1 44 32l10-11v26H20.75Zm6.75 0V36.5a4.5 4.5 0 0 1 9 0V47h-9Z"/><rect x="10" y="50.5" width="9.25" height="3.5" fill="currentColor"/><rect x="20.75" y="50.5" width="33.25" height="3.5" fill="currentColor"/></svg>
           <span>Reign Property Holdings</span>
         </div>
         <p>A Louisiana-based, woman-owned real estate investment company acquiring and renovating quality rental housing across the Greater New Orleans area, professionally managed by StrikeWorks, a veteran-owned company.</p>
       </div>
       <div>
-        <h4>Explore</h4>
+        <h4>Renters</h4>
         <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="properties.html">Properties</a></li>
-          <li><a href="about.html">About Us</a></li>
-          <li><a href="apply.html">Apply Now</a></li>
-          <li><a href="contact.html">Contact</a></li>
+          <li><a href="/properties.html">Browse homes</a></li>
+          <li><a href="/apply.html">How to apply</a></li>
+          <li><a href="/apply.html#step-account">Your TurboTenant account</a></li>
+          <li><a href="/contact.html">Ask a question</a></li>
         </ul>
       </div>
       <div>
         <h4>Residents</h4>
         <ul>
-          <li><a href="apply.html">Rental Application</a></li>
-          <li><a href="/portal">Resident Portal</a></li>
-          <li><a href="/portal">Pay Rent</a></li>
-          <li><a href="/portal">Maintenance Request</a></li>
+          <li><a href="/portal">Resident login</a></li>
+          <li><a href="/portal">Pay rent</a></li>
+          <li><a href="/portal">Maintenance request</a></li>
         </ul>
       </div>
       <div>
@@ -259,8 +339,8 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <span>&copy; 2026 Reign Property Holdings LLC. All rights reserved.</span>
-      <span>A Louisiana Limited Liability Company</span>
+      <span>&copy; 2026 Reign Property Holdings LLC. Equal housing opportunity.</span>
+      <span class="footer-preview">Design preview (v2) &middot; <a href="/">Current site</a></span>
       <button type="button" class="theme-toggle" data-theme-toggle>
         <span class="theme-toggle-icon" aria-hidden="true">&#127760;</span>
         <span data-theme-toggle-label>Theme</span>
@@ -269,6 +349,7 @@
   </div>
 </footer>
 
-<script src="js/main.js"></script>
+<script src="/js/main.js"></script>
+<script src="/v2/js/v2.js"></script>
 </body>
 </html>

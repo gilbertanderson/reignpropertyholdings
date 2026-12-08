@@ -1,0 +1,13 @@
+# The 2026-12 redesign previewed at /v2/ and is now the live site at the root.
+# Old /v2/ page links land on the live page. (/v2/css, /v2/js and /v2/brand
+# still serve the site's assets, so only page URLs are listed here.)
+/v2                                /                                301
+/v2/                               /                                301
+/v2/index.html                     /                                301
+/v2/properties.html                /properties.html                 301
+/v2/apply.html                     /apply.html                      301
+/v2/about.html                     /about.html                      301
+/v2/contact.html                   /contact.html                    301
+/v2/property-1332-tricou-st.html   /property-1332-tricou-st.html    301
+/v2/property-1334-tricou-st.html   /property-1334-tricou-st.html    301
+/v2/property-508-avenue-e.html     /property-508-avenue-e.html      301

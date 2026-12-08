@@ -403,3 +403,18 @@ before anything replaces the current pages. Nothing outside `public/v2/` and
 - `/v2/` pages are `noindex` with canonicals to the live pages.
 - Open: promoting v2 to the root (and swapping the root favicon/manifest) waits
   for the owner's go-ahead.
+
+## 2026-12-08: the redesign is live at the root
+
+Gilbert approved moving v2 to the main site ("merge and deploy to main").
+
+- Live pages in `public/*.html` are now generated: `python3 -I scripts/build-v2.py public --root`.
+  The generator lifts content from `public/v1/`, the archived pre-refresh pages, so
+  **edit property facts in `public/v1/`, then rebuild**. Titles, descriptions, Open Graph,
+  Twitter cards, JSON-LD and the analytics beacon are carried over from the v1 page.
+- `/v1/` keeps the old design (noindex) for reference. Deleting it needs Gilbert's go-ahead.
+- `/v2/` page URLs 301 to the root via `public/_redirects`; `/v2/css`, `/v2/js` and `/v2/brand`
+  still serve the live site's assets.
+- `404.html` is still in the old design.
+- `functions/_middleware.js` was fixed the same night (PR #60): it returned an already-read
+  response for HTML without the analytics placeholder, which made every /v2/ page Error 1101.

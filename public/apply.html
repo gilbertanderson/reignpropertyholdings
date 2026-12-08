@@ -5,16 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Apply Online | Reign Property Holdings</title>
 <meta name="description" content="Apply online for a Reign Property Holdings rental in New Orleans, LA. Applications, screening, and rent payments are handled securely through TurboTenant.">
+<link rel="canonical" href="https://reignpropertyholdings.com/apply.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
-<link rel="canonical" href="https://reignpropertyholdings.com/apply.html">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#0d6efd">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/v2/css/base.css">
+<link rel="stylesheet" href="/v2/css/v2.css">
+<link rel="icon" type="image/svg+xml" href="/v2/brand/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/v2/brand/icon-32.png">
+<link rel="apple-touch-icon" href="/v2/brand/icon-180.png">
+<link rel="manifest" href="/v2/brand/site.webmanifest">
+<meta name="theme-color" content="#111214">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Reign Property Holdings">
 <meta property="og:title" content="Apply Online | Reign Property Holdings">
@@ -38,61 +39,66 @@
 }
 </script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "REPLACE_WITH_CLOUDFLARE_ANALYTICS_TOKEN"}'></script>
-<script src="js/theme.js"></script>
+<script src="/js/theme.js"></script>
 </head>
-<body>
+<body class="v2">
+<a class="skip-link" href="#main">Skip to content</a>
 
 <header class="site-header">
   <div class="container nav">
-    <a href="index.html" class="brand">
-      <span class="brand-mark">R</span>
-      <span class="brand-name"><span class="brand-first">Reign </span>Property Holdings<span class="brand-sub">New Orleans, LA</span></span>
+    <a href="/" class="brand" aria-label="Reign Property Holdings, home">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10 47V21l9.25 10.18V47Z"/><path fill="currentColor" fill-rule="evenodd" d="M20.75 47V28.48A20 20 0 0 1 32 16A20 20 0 0 1 44 32l10-11v26H20.75Zm6.75 0V36.5a4.5 4.5 0 0 1 9 0V47h-9Z"/><rect x="10" y="50.5" width="9.25" height="3.5" fill="currentColor"/><rect x="20.75" y="50.5" width="33.25" height="3.5" fill="currentColor"/></svg>
+      <span class="brand-name">Reign<span class="brand-sub">Property Holdings &middot; New Orleans</span></span>
     </a>
-    <nav class="nav-links">
-      <a href="index.html">Home</a>
-      <a href="properties.html">Properties</a>
-      <a href="about.html">About</a>
-      <a href="apply.html" class="active">Apply</a>
-      <a href="contact.html">Contact</a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="/properties.html">Homes</a>
+      <a href="/apply.html" aria-current="page">How to apply</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
     </nav>
     <div class="nav-cta">
-      <a href="contact.html" class="btn btn-primary">Contact Us</a>
+      <a href="/portal" class="nav-portal">Resident login</a>
+      <a href="/apply.html" class="btn btn-primary">Apply</a>
       <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
   </div>
   <div class="mobile-panel container">
-    <a href="index.html">Home</a>
-    <a href="properties.html">Properties</a>
-    <a href="about.html">About</a>
-    <a href="apply.html">Apply</a>
-    <a href="contact.html">Contact</a>
-    <a href="/portal">Resident Portal</a>
+    <a href="/">Home</a>
+    <a href="/properties.html">Homes</a>
+    <a href="/apply.html">How to apply</a>
+    <a href="/about.html">About</a>
+    <a href="/contact.html">Contact</a>
+    <a href="/portal">Resident login</a>
   </div>
 </header>
+<main id="main">
 
-<section class="page-header">
+<section class="v2-page-head">
   <div class="container">
-    <div class="breadcrumb"><a href="index.html">Home</a> / Apply</div>
+    <p class="mono-kicker"><a href="/">Home</a> / How to apply</p>
     <h1>Apply for a home</h1>
-    <p>From picking a home to moving in, here's the whole path. Applications, screening, your lease and rent payments all run through <strong>TurboTenant</strong>, under one free renter account you set up when you apply. All the homes below are managed by StrikeWorks; 508 Avenue E is also owned by them.</p>
+    <p class="lead">Here's the whole path, from picking a home to moving in. Applications, screening, your lease and rent payments all run through <strong>TurboTenant</strong>, under one free renter account you set up when you apply.</p>
   </div>
 </section>
 
-<section class="section-tight">
-  <div class="container">
-    <div class="detail-layout" style="margin-top:0;">
-      <div>
-        <nav class="journey-nav" aria-label="Application steps">
-          <ol>
-            <li><a href="#step-home"><span class="step-num">1</span>Pick a home</a></li>
-            <li><a href="#step-ready"><span class="step-num">2</span>Get ready</a></li>
-            <li><a href="#step-account"><span class="step-num">3</span>Account &amp; application</a></li>
-            <li><a href="#step-review"><span class="step-num">4</span>Screening</a></li>
-            <li><a href="#step-move-in"><span class="step-num">5</span>Lease &amp; move in</a></li>
-          </ol>
-        </nav>
-
-        <section class="detail-section journey-step" id="step-home" aria-labelledby="step-home-h">
+<section class="v2-section v2-section-tight">
+  <div class="container apply-layout">
+    <nav class="step-rail" aria-label="Application steps">
+      <ol>
+          <li><a href="#step-home" data-step-link><span class="step-num">1</span><span>Pick a home</span></a></li>
+          <li><a href="#step-ready" data-step-link><span class="step-num">2</span><span>Get ready</span></a></li>
+          <li><a href="#step-account" data-step-link><span class="step-num">3</span><span>Create your account</span></a></li>
+          <li><a href="#step-review" data-step-link><span class="step-num">4</span><span>Screening</span></a></li>
+          <li><a href="#step-move-in" data-step-link><span class="step-num">5</span><span>Lease &amp; move in</span></a></li>
+      </ol>
+      <div class="step-rail-help">
+        <p><strong>Questions before applying?</strong> Ask about availability, pricing or screening before you pay an application fee.</p>
+        <p><a href="tel:5043502120">(504) 350-2120</a><br><a href="/contact.html">Send a message</a></p>
+        <p class="powered-by">Already applied? <a href="/portal">Sign in to TurboTenant</a> to check your status.</p>
+      </div>
+    </nav>
+    <div class="apply-steps">
+      <section class="journey-step" id="step-home" aria-labelledby="step-home-h">
           <p class="journey-kicker">Step 1</p>
           <h2 id="step-home-h">Pick your home</h2>
           <p>Each home has its own application on TurboTenant, so start from the home you want. The application is tied to that listing.</p>
@@ -107,21 +113,21 @@
               </span>
               <span class="apply-option-cta">Apply on TurboTenant &rarr;</span>
             </a>
-            <a class="apply-option is-closed" href="property-1332-tricou-st.html" data-apply-slug="1332-tricou-st">
+            <a class="apply-option is-closed" href="/property-1332-tricou-st.html" data-apply-slug="1332-tricou-st">
               <span>
                 <strong>1332 Tricou St</strong>
                 2 bd &middot; 2 ba &middot; 1,088 sqft &middot; New Orleans, LA 70117
               </span>
               <span class="apply-option-cta">Not open yet &mdash; view home &rarr;</span>
             </a>
-            <a class="apply-option is-closed" href="property-508-avenue-e.html" data-apply-slug="508-avenue-e">
+            <a class="apply-option is-closed" href="/property-508-avenue-e.html" data-apply-slug="508-avenue-e">
               <span>
                 <strong>508 Avenue E</strong>
                 2 bd &middot; 2 ba &middot; 900 sqft &middot; Marrero, LA 70072 &middot; owned &amp; managed by StrikeWorks
               </span>
               <span class="apply-option-cta">Leased &mdash; view home &rarr;</span>
             </a>
-            <a class="apply-option" href="contact.html">
+            <a class="apply-option" href="/contact.html">
               <span>
                 <strong>No specific home yet</strong>
                 Not sure which home, or asking about a future opening
@@ -137,9 +143,7 @@
             <h3>Every home listed on TurboTenant right now</h3>
             <p class="powered-by">Live from TurboTenant. If the list doesn't load in your browser, use the homes above.</p>
           </div>
-        </section>
-
-        <section class="detail-section journey-step" id="step-ready" aria-labelledby="step-ready-h">
+        </section><section class="journey-step" id="step-ready" aria-labelledby="step-ready-h">
           <p class="journey-kicker">Step 2</p>
           <h2 id="step-ready-h">Get your documents ready</h2>
           <p>Having these on hand before you start means you can finish the application in one sitting. Tick them off as you go; your checklist stays on this device only.</p>
@@ -151,9 +155,7 @@
             <li><label><input type="checkbox" value="adults"> The name and email of every adult who will live in the home</label></li>
           </ul>
           <p class="ready-status" data-ready-status aria-live="polite"></p>
-        </section>
-
-        <section class="detail-section journey-step" id="step-account" aria-labelledby="step-account-h">
+        </section><section class="journey-step" id="step-account" aria-labelledby="step-account-h">
           <p class="journey-kicker">Step 3</p>
           <h2 id="step-account-h">Create your TurboTenant account and apply</h2>
           <p>When you press Apply, you leave this site for TurboTenant's secure application. The first time, TurboTenant asks you to create a free renter account.</p>
@@ -162,19 +164,25 @@
             <li><span class="dot"></span><span><strong>Every adult applies separately.</strong> Each person 18 or older who will live in the home needs their own application under their own account.</span></li>
             <li><span class="dot"></span><span><strong>Your details go to TurboTenant, not this site.</strong> Nothing you enter in the application is stored here.</span></li>
           </ul>
+          
+        <figure class="account-map" aria-labelledby="account-map-h">
+          <figcaption id="account-map-h">One TurboTenant account, start to finish</figcaption>
+          <ol>
+            <li><strong>Apply</strong><span>Application and screening</span></li>
+            <li><strong>Sign</strong><span>Your lease</span></li>
+            <li><strong>Pay</strong><span>Rent and autopay</span></li>
+            <li><strong>Request</strong><span>Maintenance</span></li>
+          </ol>
+        </figure>
           <div class="journey-actions">
             <a href="/apply/1334-tricou-st" class="btn btn-primary btn-lg">Apply for 1334 Tricou St</a>
-            <a href="contact.html" class="btn btn-outline btn-lg">Ask a question first</a>
+            <a href="/contact.html" class="btn btn-outline btn-lg">Ask a question first</a>
           </div>
-        </section>
-
-        <section class="detail-section journey-step" id="step-review" aria-labelledby="step-review-h">
+        </section><section class="journey-step" id="step-review" aria-labelledby="step-review-h">
           <p class="journey-kicker">Step 4</p>
           <h2 id="step-review-h">Screening and our review</h2>
           <p>TurboTenant runs the credit, background and eviction-history checks and shares the report with us. Applicants pay the screening fee directly to TurboTenant. We review completed applications in the order they arrive and reach out with next steps, usually within a couple of business days. You can sign in to TurboTenant any time to see where your application stands.</p>
-        </section>
-
-        <section class="detail-section journey-step" id="step-move-in" aria-labelledby="step-move-in-h">
+        </section><section class="journey-step" id="step-move-in" aria-labelledby="step-move-in-h">
           <p class="journey-kicker">Step 5</p>
           <h2 id="step-move-in-h">Sign your lease and set up your resident account</h2>
           <p>Once you're approved, we'll walk you through the lease and move-in. After you move in, the same TurboTenant account becomes your resident portal:</p>
@@ -185,55 +193,40 @@
           </ul>
           <a href="/portal" class="btn btn-outline">Open the Resident Portal</a>
         </section>
-
-        <p class="note">Reign Property Holdings is an equal housing opportunity provider. We evaluate every application by the same criteria, without regard to race, color, religion, sex, familial status, national origin, or disability.</p>
-      </div>
-
-      <aside class="sidebar-card">
-        <h3>Questions before applying?</h3>
-        <p>Ask us about availability, pricing, or screening criteria before you pay an application fee.</p>
-        <div class="sidebar-contact-item">
-          <div class="icon">&#128222;</div>
-          <div><strong><a href="tel:5043502120">(504) 350-2120</a></strong><span>Call or text</span></div>
-        </div>
-        <div class="sidebar-contact-item">
-          <div class="icon">&#9993;</div>
-          <div><strong><a href="mailto:admin@reignpropertyholdings.com">admin@reignpropertyholdings.com</a></strong><span>Email us</span></div>
-        </div>
-        <a href="contact.html" class="btn btn-primary btn-block">Contact Us</a>
-        <p class="powered-by">Already applied? <a href="/portal">Sign in to TurboTenant</a> to check your status.</p>
-      </aside>
+      <p class="note">Reign Property Holdings is an equal housing opportunity provider. We evaluate every application by the same criteria, without regard to race, color, religion, sex, familial status, national origin, or disability.</p>
     </div>
   </div>
 </section>
+</main>
 
 <footer class="site-footer">
   <div class="container">
+    <div class="footer-top">
+      <p class="footer-pitch">Looking for a home in New Orleans? <a href="/apply.html">Start your application &rarr;</a></p>
+    </div>
     <div class="footer-grid">
       <div class="footer-brand">
-        <div class="brand" style="color:#fff; margin-bottom:14px;">
-          <span class="brand-mark">R</span>
+        <div class="brand">
+          <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10 47V21l9.25 10.18V47Z"/><path fill="currentColor" fill-rule="evenodd" d="M20.75 47V28.48A20 20 0 0 1 32 16A20 20 0 0 1 44 32l10-11v26H20.75Zm6.75 0V36.5a4.5 4.5 0 0 1 9 0V47h-9Z"/><rect x="10" y="50.5" width="9.25" height="3.5" fill="currentColor"/><rect x="20.75" y="50.5" width="33.25" height="3.5" fill="currentColor"/></svg>
           <span>Reign Property Holdings</span>
         </div>
         <p>A Louisiana-based, woman-owned real estate investment company acquiring and renovating quality rental housing across the Greater New Orleans area, professionally managed by StrikeWorks, a veteran-owned company.</p>
       </div>
       <div>
-        <h4>Explore</h4>
+        <h4>Renters</h4>
         <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="properties.html">Properties</a></li>
-          <li><a href="about.html">About Us</a></li>
-          <li><a href="apply.html">Apply Now</a></li>
-          <li><a href="contact.html">Contact</a></li>
+          <li><a href="/properties.html">Browse homes</a></li>
+          <li><a href="/apply.html">How to apply</a></li>
+          <li><a href="/apply.html#step-account">Your TurboTenant account</a></li>
+          <li><a href="/contact.html">Ask a question</a></li>
         </ul>
       </div>
       <div>
         <h4>Residents</h4>
         <ul>
-          <li><a href="apply.html">Rental Application</a></li>
-          <li><a href="/portal">Resident Portal</a></li>
-          <li><a href="/portal">Pay Rent</a></li>
-          <li><a href="/portal">Maintenance Request</a></li>
+          <li><a href="/portal">Resident login</a></li>
+          <li><a href="/portal">Pay rent</a></li>
+          <li><a href="/portal">Maintenance request</a></li>
         </ul>
       </div>
       <div>
@@ -246,8 +239,8 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <span>&copy; 2026 Reign Property Holdings LLC. All rights reserved.</span>
-      <span>A Louisiana Limited Liability Company</span>
+      <span>&copy; 2026 Reign Property Holdings LLC. Equal housing opportunity.</span>
+      <span class="footer-preview">Design preview (v2) &middot; <a href="/">Current site</a></span>
       <button type="button" class="theme-toggle" data-theme-toggle>
         <span class="theme-toggle-icon" aria-hidden="true">&#127760;</span>
         <span data-theme-toggle-label>Theme</span>
@@ -256,7 +249,8 @@
   </div>
 </footer>
 
-<script src="js/main.js"></script>
-<script src="js/apply.js"></script>
+<script src="/js/main.js"></script>
+<script src="/js/apply.js"></script>
+<script src="/v2/js/v2.js"></script>
 </body>
 </html>
