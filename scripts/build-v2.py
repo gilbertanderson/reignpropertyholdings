@@ -283,6 +283,11 @@ def path_strip():
 
 
 LOGO_PATH = "M10 47V21l10 11A20 20 0 0 1 32 16A20 20 0 0 1 44 32l10-11v26H10Zm17.5 0V36.5a4.5 4.5 0 0 1 9 0V47h-9Z"
+# The same mark split in two for the hero: the left point stays ink, and the
+# middle point, right point and right two-thirds of the base (the R once the
+# mark turns 90 degrees) go blue.
+LOGO_LEFT = "M10 47V21l10 11V47Z"
+LOGO_R = "M20 47V32A20 20 0 0 1 32 16A20 20 0 0 1 44 32l10-11v26H20Zm7.5 0V36.5a4.5 4.5 0 0 1 9 0V47h-9Z"
 LOGO_LAYERS = 14  # slices stacked in depth to extrude the flat mark
 
 
@@ -292,7 +297,8 @@ def logo3d():
     clockwise). Decorative: the page names the company in text already."""
     layers = "".join(
         f'<svg class="logo3d-layer" style="--i:{i}" viewBox="0 0 64 64" focusable="false">'
-        f'<path fill-rule="evenodd" d="{LOGO_PATH}"/><rect x="10" y="50.5" width="44" height="3.5"/></svg>'
+        f'<path class="logo3d-ink" d="{LOGO_LEFT}"/><rect class="logo3d-ink" x="10" y="50.5" width="14.67" height="3.5"/>'
+        f'<path class="logo3d-r" fill-rule="evenodd" d="{LOGO_R}"/><rect class="logo3d-r" x="24.67" y="50.5" width="29.33" height="3.5"/></svg>'
         for i in range(LOGO_LAYERS)
     )
     return f"""<div class="logo3d" aria-hidden="true" data-logo3d>

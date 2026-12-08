@@ -461,13 +461,13 @@ body.v2 { font-size: 1.0625rem; line-height: 1.6; }
 .logo3d-layer { --c0: var(--logo3d-side); --c1: var(--logo3d-side-blue); }
 .logo3d-layer:first-child { --c0: var(--logo3d-face); --c1: var(--logo3d-face-blue); }
 .logo3d-layer:last-child { --c0: var(--logo3d-edge); --c1: var(--logo3d-edge-blue); }
-.logo3d-layer rect { fill: var(--c0); }
-.logo3d-layer path { fill: var(--c0); animation: logo3d-r-blue 9s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+.logo3d-layer .logo3d-ink { fill: var(--c0); }
+.logo3d-layer .logo3d-r { fill: var(--c0); animation: logo3d-r-blue 9s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
 @keyframes logo3d-r-blue {
   0%, 42% { fill: var(--c0); }
   47%, 80% { fill: var(--c1); }
   86%, 100% { fill: var(--c0); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .logo3d-layer path { animation: none; }
+  .logo3d-layer .logo3d-r { animation: none; }
 }
