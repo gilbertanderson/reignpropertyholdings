@@ -34,7 +34,18 @@
   // flash. Everything else in this file can safely wait for DOMContentLoaded.
   apply(stored());
 
-  document.addEventListener("DOMContentLoaded", function () {
+  // Run once the DOM is parsed. If this script ever runs late (deferred, or
+  // re-ordered by an optimizer), DOMContentLoaded has already fired and a
+  // plain listener would never bind the toggles, so check readyState too.
+  function whenReady(fn) {
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", fn);
+    } else {
+      fn();
+    }
+  }
+
+  whenReady(function () {
     var toggles = document.querySelectorAll("[data-theme-toggle]");
     if (!toggles.length) return;
     var media = window.matchMedia
