@@ -540,3 +540,49 @@ body.v2 { font-size: 1.0625rem; line-height: 1.6; }
 .v2 .card-rent { margin: 6px 0 0; color: var(--ink-700); }
 .v2 .card-rent strong { font-family: var(--font-display); font-size: 1.15rem; color: var(--ink-900); }
 .v2 .gallery-thumbs { position: relative; }
+
+/* Rebuilt theme toggle (/v3/ preview): a sun/moon slider. The knob position
+   comes from the page theme itself, so it can never show the wrong state. */
+.theme-flip {
+  display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto;
+  width: 64px; height: 44px; padding: 0; border: 0; background: transparent;
+  color: var(--ink-900); cursor: pointer; border-radius: 999px;
+}
+.theme-flip:focus-visible { outline: 2px solid var(--blue-600); outline-offset: 2px; }
+.theme-flip-track {
+  position: relative; display: flex; align-items: center; justify-content: space-between;
+  width: 60px; height: 32px; padding: 0 8px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--surface);
+  transition: border-color 150ms ease;
+}
+.theme-flip:hover .theme-flip-track { border-color: var(--ink-900); }
+.theme-flip svg {
+  position: relative; z-index: 1; width: 16px; height: 16px; fill: none; stroke: currentColor;
+  stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
+.theme-flip-knob {
+  position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%;
+  background: var(--ink-900); transition: transform 200ms ease;
+}
+.theme-flip-sun { color: var(--bg); }
+.theme-flip-moon { color: var(--ink-500); }
+:root[data-theme="dark"] .theme-flip-knob { transform: translateX(28px); }
+:root[data-theme="dark"] .theme-flip-sun { color: var(--ink-500); }
+:root[data-theme="dark"] .theme-flip-moon { color: var(--bg); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-flip-knob { transform: translateX(28px); }
+  :root:not([data-theme="light"]) .theme-flip-sun { color: var(--ink-500); }
+  :root:not([data-theme="light"]) .theme-flip-moon { color: var(--bg); }
+}
+@media (prefers-reduced-motion: reduce) { .theme-flip-knob { transition: none; } }
+.v2 .site-footer .theme-flip { color: #ECECEA; }
+.v2 .site-footer .theme-flip-track { border-color: var(--panel-line); background: transparent; }
+.v2 .site-footer .theme-flip-knob { background: #ECECEA; }
+.v2 .site-footer .theme-flip-sun { color: #111214; }
+.v2 .site-footer .theme-flip-moon { color: #8A8B86; }
+:root[data-theme="dark"] .v2 .site-footer .theme-flip-sun { color: #8A8B86; }
+:root[data-theme="dark"] .v2 .site-footer .theme-flip-moon { color: #111214; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .v2 .site-footer .theme-flip-sun { color: #8A8B86; }
+  :root:not([data-theme="light"]) .v2 .site-footer .theme-flip-moon { color: #111214; }
+}
