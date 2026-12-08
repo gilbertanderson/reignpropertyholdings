@@ -72,3 +72,22 @@
     });
   }, { passive: true });
 })();
+
+// Home hero: on a desktop pointer, the logo rests as the crown and turns
+// into the blue R while you point at "home", "New Orleans" or a home.
+(function () {
+  var logo = document.querySelector("[data-logo3d]");
+  if (!logo) return;
+  if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  logo.classList.add("is-hover-mode");
+  var targets = document.querySelectorAll(".headline .hl, .headline .hl-warm, .now-leasing, .card");
+  var on = function () { logo.classList.add("is-r"); };
+  var off = function () { logo.classList.remove("is-r"); };
+  Array.prototype.forEach.call(targets, function (el) {
+    el.addEventListener("mouseenter", on);
+    el.addEventListener("mouseleave", off);
+    el.addEventListener("focusin", on);
+    el.addEventListener("focusout", off);
+  });
+})();

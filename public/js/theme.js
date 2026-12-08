@@ -2,7 +2,7 @@
 // explicit light/dark override. Persisted in localStorage; the CSS handles
 // system via `@media (prefers-color-scheme)` on its own, so this file's job
 // is only to (a) apply an explicit override before first paint, avoiding a
-// flash of the wrong theme, and (b) drive the footer toggle.
+// flash of the wrong theme, and (b) drive the theme toggles.
 //
 // Split from main.js because that script is `defer`red — it runs after the
 // page has already painted, which is too late to prevent the flash. This
@@ -35,47 +35,21 @@
   apply(stored());
 
   document.addEventListener("DOMContentLoaded", function () {
-    var toggle = document.querySelector("[data-theme-toggle]");
-    if (!toggle) return;
-
-    var label = toggle.querySelector("[data-theme-toggle-label]");
-    var icon = toggle.querySelector(".theme-toggle-icon");
+    var toggles = document.querySelectorAll("[data-theme-toggle]");
+    if (!toggles.length) return;
     var media = window.matchMedia
       ? window.matchMedia("(prefers-color-scheme: dark)")
       : null;
 
-    // What the toggle SHOWS reflects the current state (system/light/dark);
-    // what it DOES on click is advance to the next one in that cycle.
-    var ORDER = ["system", "light", "dark"];
-    var COPY = {
-      system: { icon: "🖥️", text: "Theme: System" },
-      light: { icon: "☀️", text: "Theme: Light" },
-      dark: { icon: "🌙", text: "Theme: Dark" },
-    };
-
     function current() {
+      return stored() || "system";
+    }
+    function effective() {
       var value = stored();
-      return value || "system";
+      if (value) return value;
+      return media && media.matches ? "dark" : "light";
     }
-
-    function render() {
-      var state = current();
-      var copy = COPY[state];
-      toggle.setAttribute("data-theme-state", state);
-      toggle.setAttribute(
-        "aria-label",
-        copy.text + ". Click to change the site's color theme."
-      );
-      if (icon) icon.textContent = copy.icon;
-      if (label) {
-        label.textContent = copy.text;
-      } else {
-        toggle.textContent = copy.icon + " " + copy.text;
-      }
-    }
-
-    toggle.addEventListener("click", function () {
-      var next = ORDER[(ORDER.indexOf(current()) + 1) % ORDER.length];
+    function save(next) {
       try {
         if (next === "system") {
           window.localStorage.removeItem(STORAGE_KEY);
@@ -87,7 +61,56 @@
         // below, it just won't persist across page views.
       }
       apply(next === "system" ? null : next);
-      render();
+    }
+
+    // Two kinds of toggle:
+    // - [data-theme-switch]: a sun/moon icon button, as on gilbertanderson.com.
+    //   It flips between light and dark from whatever is showing now.
+    // - otherwise: the older footer toggle that cycles system -> light -> dark.
+    var ORDER = ["system", "light", "dark"];
+    var COPY = {
+      system: { icon: "🖥️", text: "Theme: System" },
+      light: { icon: "☀️", text: "Theme: Light" },
+      dark: { icon: "🌙", text: "Theme: Dark" },
+    };
+
+    function render() {
+      Array.prototype.forEach.call(toggles, function (toggle) {
+        var label = toggle.querySelector("[data-theme-toggle-label]");
+        if (toggle.hasAttribute("data-theme-switch")) {
+          var shown = effective();
+          var text = shown === "dark" ? "Switch to light mode" : "Switch to dark mode";
+          toggle.setAttribute("data-theme-state", shown);
+          toggle.setAttribute("aria-label", text);
+          if (label) label.textContent = text;
+          return;
+        }
+        var state = current();
+        var copy = COPY[state];
+        var icon = toggle.querySelector(".theme-toggle-icon");
+        toggle.setAttribute("data-theme-state", state);
+        toggle.setAttribute(
+          "aria-label",
+          copy.text + ". Click to change the site's color theme."
+        );
+        if (icon) icon.textContent = copy.icon;
+        if (label) {
+          label.textContent = copy.text;
+        } else {
+          toggle.textContent = copy.icon + " " + copy.text;
+        }
+      });
+    }
+
+    Array.prototype.forEach.call(toggles, function (toggle) {
+      toggle.addEventListener("click", function () {
+        if (toggle.hasAttribute("data-theme-switch")) {
+          save(effective() === "dark" ? "light" : "dark");
+        } else {
+          save(ORDER[(ORDER.indexOf(current()) + 1) % ORDER.length]);
+        }
+        render();
+      });
     });
 
     // Another tab changing the theme, or (for "system") the OS theme itself

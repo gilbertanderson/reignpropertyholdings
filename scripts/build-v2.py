@@ -13,6 +13,7 @@ Usage: python3 -I scripts/build-v2.py public
 Re-run after editing a live page so /v2/ picks up the change. v2.css,
 v2.js and brand/ are hand-written and not touched by this script.
 """
+import math
 import re
 import shutil
 import sys
@@ -80,7 +81,7 @@ def header(active):
 <header class="site-header">
   <div class="container nav">
     <a href="/v2/" class="brand" aria-label="Reign Property Holdings, home">
-      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10 47V21l9.25 10.18V47Z"/><path fill="currentColor" fill-rule="evenodd" d="M20.75 47V28.48A20 20 0 0 1 32 16A20 20 0 0 1 44 32l10-11v26H20.75Zm6.75 0V36.5a4.5 4.5 0 0 1 9 0V47h-9Z"/><rect x="10" y="50.5" width="9.25" height="3.5" fill="currentColor"/><rect x="20.75" y="50.5" width="33.25" height="3.5" fill="currentColor"/></svg>
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10 47V21l9.25 10.18V47Z"/><path fill="currentColor" fill-rule="evenodd" d="M20.75 47V28.48A20 20 0 0 1 32 16A20 20 0 0 1 44 32L54 21V35.71L43.74 47H20.75ZM27.5 47V36.5a4.5 4.5 0 0 1 9 0V47h-9Z"/><path fill="currentColor" d="M54 37.94V47H45.76Z"/><rect x="10" y="48.5" width="9.25" height="3.5" fill="currentColor"/><rect x="20.75" y="48.5" width="23.25" height="3.5" fill="currentColor"/><rect x="45.5" y="48.5" width="8.5" height="3.5" fill="currentColor"/></svg>
       <span class="brand-name">Reign<span class="brand-sub">Property Holdings &middot; New Orleans</span></span>
     </a>
     <nav class="nav-links" aria-label="Main">
@@ -88,6 +89,11 @@ def header(active):
     </nav>
     <div class="nav-cta">
       <a href="/portal" class="nav-portal">Resident login</a>
+      <button type="button" class="theme-switch" data-theme-toggle data-theme-switch aria-label="Switch color theme">
+        <svg class="theme-switch-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="theme-switch-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <span class="visually-hidden" data-theme-toggle-label>Switch color theme</span>
+      </button>
       <a href="/v2/apply.html" class="btn btn-primary">Apply</a>
       <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
@@ -114,7 +120,7 @@ def footer(scripts=()):
     <div class="footer-grid">
       <div class="footer-brand">
         <div class="brand">
-          <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10 47V21l9.25 10.18V47Z"/><path fill="currentColor" fill-rule="evenodd" d="M20.75 47V28.48A20 20 0 0 1 32 16A20 20 0 0 1 44 32l10-11v26H20.75Zm6.75 0V36.5a4.5 4.5 0 0 1 9 0V47h-9Z"/><rect x="10" y="50.5" width="9.25" height="3.5" fill="currentColor"/><rect x="20.75" y="50.5" width="33.25" height="3.5" fill="currentColor"/></svg>
+          <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10 47V21l9.25 10.18V47Z"/><path fill="currentColor" fill-rule="evenodd" d="M20.75 47V28.48A20 20 0 0 1 32 16A20 20 0 0 1 44 32L54 21V35.71L43.74 47H20.75ZM27.5 47V36.5a4.5 4.5 0 0 1 9 0V47h-9Z"/><path fill="currentColor" d="M54 37.94V47H45.76Z"/><rect x="10" y="48.5" width="9.25" height="3.5" fill="currentColor"/><rect x="20.75" y="48.5" width="23.25" height="3.5" fill="currentColor"/><rect x="45.5" y="48.5" width="8.5" height="3.5" fill="currentColor"/></svg>
           <span>Reign Property Holdings</span>
         </div>
         <p>A Louisiana-based, woman-owned real estate investment company acquiring and renovating quality rental housing across the Greater New Orleans area, professionally managed by StrikeWorks, a veteran-owned company.</p>
@@ -147,10 +153,10 @@ def footer(scripts=()):
     </div>
     <div class="footer-bottom">
       <span>&copy; 2026 Reign Property Holdings LLC. Equal housing opportunity.</span>
-      <span class="footer-preview">Design preview (v2) &middot; <a href="/">Current site</a></span>
-      <button type="button" class="theme-toggle" data-theme-toggle>
-        <span class="theme-toggle-icon" aria-hidden="true">&#127760;</span>
-        <span data-theme-toggle-label>Theme</span>
+      <button type="button" class="theme-switch" data-theme-toggle data-theme-switch aria-label="Switch color theme">
+        <svg class="theme-switch-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="theme-switch-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <span class="visually-hidden" data-theme-toggle-label>Switch color theme</span>
       </button>
     </div>
   </div>
@@ -299,7 +305,8 @@ LOGO_PATH = "M10 47V21l10 11A20 20 0 0 1 32 16A20 20 0 0 1 44 32l10-11v26H10Zm17
 # middle point, right point and right three-quarters of the base, split in line with the R (the R once the
 # mark turns 90 degrees) go blue.
 LOGO_LEFT = "M10 47V21l10 11V47Z"
-LOGO_R = "M20 47V32A20 20 0 0 1 32 16A20 20 0 0 1 44 32l10-11v26H20Zm7.5 0V36.5a4.5 4.5 0 0 1 9 0V47h-9Z"
+LOGO_R = "M20.75 47V28.48A20 20 0 0 1 32 16A20 20 0 0 1 44 32L54 21V35.71L43.74 47H20.75ZM27.5 47V36.5a4.5 4.5 0 0 1 9 0V47h-9Z"
+LOGO_LEG = "M54 37.94V47H45.76Z"
 LOGO_GAP = 1.5
 LOGO_LAYERS = 14  # slices stacked in depth to extrude the flat mark
 
@@ -310,8 +317,9 @@ def logo3d():
     clockwise). Decorative: the page names the company in text already."""
     layers = "".join(
         f'<svg class="logo3d-layer" style="--i:{i}" viewBox="0 0 64 64" focusable="false">'
-        f'<g clip-path="url(#logo3d-cut-l)"><path class="logo3d-ink" d="{LOGO_LEFT}"/><rect class="logo3d-ink" x="10" y="50.5" width="10" height="3.5"/></g>'
-        f'<g clip-path="url(#logo3d-cut-r)"><path class="logo3d-r" fill-rule="evenodd" d="{LOGO_R}"/><rect class="logo3d-r" x="20" y="50.5" width="34" height="3.5"/></g></svg>'
+        f'<g clip-path="url(#logo3d-cut-l)"><path class="logo3d-ink" d="{LOGO_LEFT}"/><rect class="logo3d-ink" x="10" y="48.5" width="10" height="3.5"/></g>'
+        f'<path class="logo3d-r" fill-rule="evenodd" d="{LOGO_R}"/><path class="logo3d-r" d="{LOGO_LEG}"/>'
+        f'<rect class="logo3d-r" x="20.75" y="48.5" width="23.25" height="3.5"/><rect class="logo3d-r" x="45.5" y="48.5" width="8.5" height="3.5"/></svg>'
         for i in range(LOGO_LAYERS)
     )
     # A break where the blue R meets the ink: LOGO_GAP viewBox units wide,
@@ -324,7 +332,6 @@ def logo3d():
       <div class="logo3d-tilt" data-logo3d-tilt>
         <div class="logo3d-turn">{layers}</div>
       </div>
-      <p class="logo3d-caption"><span class="logo3d-cap-crown">A crown over a home</span><span class="logo3d-cap-r">Turned: the R in Reign</span></p>
     </div>"""
 
 
