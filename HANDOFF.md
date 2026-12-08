@@ -403,6 +403,9 @@ before anything replaces the current pages. Nothing outside `public/v2/` and
 
 - New logo: a crown that reads as an R when turned 90 degrees clockwise (base line = stem, round point = bowl, right point = leg), with a small break at x=20 that sets the left point apart from the R. In the home hero it turns in 3D and the R goes blue at 90 degrees (`public/v2/brand/mark.svg`),
   with a favicon that flips for dark mode and PNG icons at 32/180/192/512.
+  Hover/focus on headline "home", the featured home, or a property card also blues
+  the header mark's R and "Reign" (`html.is-logo-blue`); New Orleans and apply/book
+  CTAs still warm the logos (`html.is-logo-warm`).
 - Layout on the gilbertanderson.com design system: display headline with accent
   and warm words, mono kickers, hairlines instead of shadows, ink primary buttons.
 - Flow is renter-first: header Apply button and Resident login on every page, a
