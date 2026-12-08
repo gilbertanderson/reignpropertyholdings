@@ -305,19 +305,27 @@ LOGO_GAP = 1.5
 LOGO_LAYERS = 14  # slices stacked in depth to extrude the flat mark
 
 
+# The second break, which opens the bottom of the R: parallel to the inner
+# edge of the right point (slope -1.1), from the crown's right edge at the
+# valley height (54, 32) down to its base at x = LEG_X, then straight down
+# through the base line at the same x. Drawn from Gilbert's markup.
+LEG_SLOPE = -1.1
+LEG_X = 54 - 15 / 1.1  # where the break meets the crown's base (y = 47)
+
+
 def leg_cut():
-    """Opens the bottom of the R with a thin diagonal break (as in Gilbert's
-    reference R's): from the bottom corner of the door to the crown's right
-    edge, a third of the way up. Once the mark turns, it splits the leg from
-    the stem below the bowl. Crown only, not the base line."""
-    x0, y0, x1, y1 = 36.5, 47, 54, 47 - 26 / 3
-    m = (y1 - y0) / (x1 - x0)
-    y = lambda x: y0 + (x - x0) * m
-    h = LOGO_GAP / 2 * math.sqrt(1 + m * m)
+    y = lambda x: 32 + LEG_SLOPE * (x - 54)
+    h = LOGO_GAP / 2 * math.sqrt(1 + LEG_SLOPE * LEG_SLOPE)
     xl = 20 + LOGO_GAP / 2
     up = f"{xl},0 64,0 64,{y(64) - h:.2f} {xl},{y(xl) - h:.2f}"
     down = f"64,{y(64) + h:.2f} 64,64 {xl},64 {xl},{y(xl) + h:.2f}"
     return f'<polygon points="{up}"/><polygon points="{down}"/>'
+
+
+def bar_cut():
+    g = LOGO_GAP / 2
+    return (f'<rect x="{20 + g}" y="0" width="{LEG_X - g - 20 - g:.2f}" height="64"/>'
+            f'<rect x="{LEG_X + g:.2f}" y="0" width="{64 - LEG_X - g:.2f}" height="64"/>')
 
 
 def logo3d():
@@ -328,7 +336,7 @@ def logo3d():
         f'<svg class="logo3d-layer" style="--i:{i}" viewBox="0 0 64 64" focusable="false">'
         f'<g clip-path="url(#logo3d-cut-l)"><path class="logo3d-ink" d="{LOGO_LEFT}"/><rect class="logo3d-ink" x="10" y="50.5" width="10" height="3.5"/></g>'
         f'<g clip-path="url(#logo3d-cut-leg)"><path class="logo3d-r" fill-rule="evenodd" d="{LOGO_R}"/></g>'
-        f'<g clip-path="url(#logo3d-cut-r)"><rect class="logo3d-r" x="20" y="50.5" width="34" height="3.5"/></g></svg>'
+        f'<g clip-path="url(#logo3d-cut-bar)"><rect class="logo3d-r" x="20" y="50.5" width="34" height="3.5"/></g></svg>'
         for i in range(LOGO_LAYERS)
     )
     # A break where the blue R meets the ink: LOGO_GAP viewBox units wide,
@@ -337,6 +345,7 @@ def logo3d():
             f'<clipPath id="logo3d-cut-l"><rect x="0" y="0" width="{20 - LOGO_GAP / 2}" height="64"/></clipPath>'
             f'<clipPath id="logo3d-cut-r"><rect x="{20 + LOGO_GAP / 2}" y="0" width="64" height="64"/></clipPath>'
             f'<clipPath id="logo3d-cut-leg">{leg_cut()}</clipPath>'
+            f'<clipPath id="logo3d-cut-bar">{bar_cut()}</clipPath>'
             f'</defs></svg>')
     return f"""<div class="logo3d" aria-hidden="true" data-logo3d>{cuts}
       <div class="logo3d-tilt" data-logo3d-tilt>
