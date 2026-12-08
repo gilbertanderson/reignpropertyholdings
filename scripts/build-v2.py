@@ -120,7 +120,7 @@ def footer(scripts=()):
         <p>A Louisiana-based, woman-owned real estate investment company acquiring and renovating quality rental housing across the Greater New Orleans area, professionally managed by StrikeWorks, a veteran-owned company.</p>
       </div>
       <div>
-        <h4>Renters</h4>
+        <h2>Renters</h2>
         <ul>
           <li><a href="/v2/properties.html">Browse homes</a></li>
           <li><a href="/v2/apply.html">How to apply</a></li>
@@ -129,7 +129,7 @@ def footer(scripts=()):
         </ul>
       </div>
       <div>
-        <h4>Residents</h4>
+        <h2>Residents</h2>
         <ul>
           <li><a href="/portal">Resident login</a></li>
           <li><a href="/portal">Pay rent</a></li>
@@ -137,7 +137,7 @@ def footer(scripts=()):
         </ul>
       </div>
       <div>
-        <h4>Contact</h4>
+        <h2>Contact</h2>
         <ul>
           <li><a href="tel:5043502120">(504) 350-2120</a></li>
           <li><a href="mailto:admin@reignpropertyholdings.com">admin@reignpropertyholdings.com</a></li>
@@ -214,7 +214,7 @@ PROPS = [
 ]
 
 
-def card(p, lazy=True):
+def card(p, lazy=True, level=3):
     srcset = ", ".join(f"/images/properties/{p['img']}-{w}.webp {w}w" for w in p["widths"])
     if p["stays"]:
         body_attr = f' data-stays="{p["slug"]}"'
@@ -244,7 +244,7 @@ def card(p, lazy=True):
         </a>
         <div class="card-body"{body_attr}>
           {pill}
-          <h3 class="card-address"><a href="/v2/{p['page']}">{p['name']}</a></h3>
+          <h{level} class="card-address"><a href="/v2/{p['page']}">{p['name']}</a></h{level}>
           <div class="card-city">{p['city']}</div>
           <div class="card-specs">{p['specs']}</div>
           {status_line}
@@ -262,8 +262,9 @@ def card(p, lazy=True):
       </article>"""
 
 
-def cards():
-    return "".join(card(p) for p in PROPS)
+def cards(level=3):
+    # The homes page has no h2 above its cards, so they are h2 there (headings never skip a level).
+    return "".join(card(p, level=level) for p in PROPS)
 
 
 # ---------------------------------------------------------------------------
@@ -457,7 +458,7 @@ def page_properties():
 
 <section class="v2-section v2-section-tight">
   <div class="container">
-    <div class="property-grid">{cards()}
+    <div class="property-grid">{cards(2)}
     </div>
     <div class="callout">
       <div>

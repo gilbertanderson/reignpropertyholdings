@@ -333,6 +333,17 @@ primary button and the accent focus ring. Navy panels became a neutral
 light and dark. If a token changes upstream, copy the new value here; that
 tokens.json wins where they differ.
 
+Dec 8 2026: `design/ga-tokens.json` is a copy of that tokens.json, and
+`test/design-tokens.test.mjs` checks every value `public/v2/css/base.css` mirrors
+(light, dark and OS-dark) against it. The name mapping is the Foundations/Sites
+story in that Storybook. When the system changes, copy its tokens.json over
+`design/ga-tokens.json` and run `npm test`. Same day, an accessibility pass fixed
+the footer's "Start your application" link (now underlined, WCAG 1.4.1), footer
+column headings (h4 to h2) and the homes page cards (h3 to h2) so headings never
+skip a level, and the header Apply button on phones (40px to 44px). Still open:
+the contact page's "Contact information" h3 and its nested aside (lifted from
+/v1/), and the 404 page, which has no main landmark and still uses the old design.
+
 ## 5b. Apply page as a renter journey — shipped (Dec 2026)
 
 `apply.html` walks a prospective tenant through five steps: pick a home, get
