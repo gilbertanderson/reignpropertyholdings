@@ -86,11 +86,16 @@
   var hover = window.matchMedia("(any-hover: hover)").matches;
 
   var blueTargets = [];
+  var blueLabel = /^(Browse homes)$/;
   document.querySelectorAll(".headline .hl, .now-leasing, .card").forEach(function (el) {
     if (el.classList.contains("hl") && !el.hasAttribute("tabindex")) {
       el.setAttribute("tabindex", "0");
     }
     blueTargets.push(el);
+  });
+  document.querySelectorAll("a.btn, button.btn").forEach(function (el) {
+    var label = (el.textContent || "").replace(/\s+/g, " ").trim();
+    if (blueLabel.test(label)) blueTargets.push(el);
   });
   var syncBlue = function () {
     var active = document.activeElement;

@@ -546,9 +546,9 @@ html.is-logo-warm .logo3d-layer .logo3d-r { animation: none; }
 }
 
 /* Hover-driven turn (desktop): the mark rests as the crown and turns into the
-   blue R while the pointer is on "home" or a home card (header R/Reign
-   go blue via html.is-logo-blue at the same time). Touch screens have no
-   hover, so they keep the slow loop above. */
+   blue R while the pointer is on "home", Browse homes, or a home card
+   (header R/Reign go blue via html.is-logo-blue at the same time). Touch
+   screens have no hover, so they keep the slow loop above. */
 .logo3d.is-hover-mode .logo3d-turn,
 .logo3d.is-hover-mode .logo3d-r { animation: none; }
 .logo3d.is-hover-mode .logo3d-turn {
