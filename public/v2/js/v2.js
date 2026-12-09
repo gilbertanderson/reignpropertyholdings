@@ -76,6 +76,8 @@
 // Home / property hover: blue the header R + Reign (same as brand hover).
 // On the home hero, also turn the 3D crown into the blue R. A click (or tap)
 // on the 3D logo pins that turn until the next click.
+// Warm CTAs (New Orleans, How applying works, Book, See the home) only tint
+// logos --warm — even when nested inside a blue target like .now-leasing/.card.
 (function () {
   var root = document.documentElement;
   var logo = document.querySelector("[data-logo3d]");
@@ -84,9 +86,19 @@
   // any-hover, not hover: a touchscreen laptop reports its touch screen as
   // the primary pointer, but its mouse or trackpad can still hover.
   var hover = window.matchMedia("(any-hover: hover)").matches;
+  var isActive = function (el) {
+    var active = document.activeElement;
+    return el.matches(":hover") || el === active || (active && el.contains(active));
+  };
 
-  var blueTargets = [];
+  var warmLabel = /^(How applying works|Book|See the home)$/;
   var blueLabel = /^(Browse homes)$/;
+  var warmTargets = [];
+  var blueTargets = [];
+  document.querySelectorAll(".headline .hl-warm").forEach(function (el) {
+    if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "0");
+    warmTargets.push(el);
+  });
   document.querySelectorAll(".headline .hl, .now-leasing, .card").forEach(function (el) {
     if (el.classList.contains("hl") && !el.hasAttribute("tabindex")) {
       el.setAttribute("tabindex", "0");
@@ -95,29 +107,36 @@
   });
   document.querySelectorAll("a.btn, button.btn").forEach(function (el) {
     var label = (el.textContent || "").replace(/\s+/g, " ").trim();
-    if (blueLabel.test(label)) blueTargets.push(el);
+    if (warmLabel.test(label)) warmTargets.push(el);
+    else if (blueLabel.test(label)) blueTargets.push(el);
   });
+
+  var syncWarm = function () {
+    root.classList.toggle("is-logo-warm", warmTargets.some(isActive));
+  };
   var syncBlue = function () {
-    var active = document.activeElement;
-    var on = blueTargets.some(function (el) {
-      return el.matches(":hover") || el === active || (active && el.contains(active));
-    });
+    // Warm wins over blue so nested CTAs (See the home, Book) do not rotate
+    // or blue the 3D logo — same as How applying works.
+    var on = !warmTargets.some(isActive) && blueTargets.some(isActive);
     root.classList.toggle("is-logo-blue", on);
     if (logo) {
       if (on) logo.classList.add("is-r");
       else if (!pinned) logo.classList.remove("is-r");
     }
   };
-  var blueOn = function () { syncBlue(); };
-  var blueOff = function () { requestAnimationFrame(syncBlue); };
-  if (hover && blueTargets.length) {
-    blueTargets.forEach(function (el) {
-      el.addEventListener("mouseenter", blueOn);
-      el.addEventListener("mouseleave", blueOff);
-      el.addEventListener("focusin", blueOn);
-      el.addEventListener("focusout", blueOff);
-    });
-  }
+  var syncAll = function () {
+    syncWarm();
+    syncBlue();
+  };
+  var onEnter = function () { syncAll(); };
+  var onLeave = function () { requestAnimationFrame(syncAll); };
+
+  blueTargets.concat(warmTargets).forEach(function (el) {
+    el.addEventListener("mouseenter", onEnter);
+    el.addEventListener("mouseleave", onLeave);
+    el.addEventListener("focusin", onEnter);
+    el.addEventListener("focusout", onLeave);
+  });
 
   if (logo) {
     if (hover) logo.classList.add("is-hover-mode");
@@ -128,31 +147,4 @@
       logo.classList.toggle("is-r", pinned);
     });
   }
-
-  // New Orleans, apply/book CTAs: warm the header mark, Reign, and hero 3D logo.
-  var warmLabel = /^(How applying works|Book|See the home)$/;
-  var syncWarm = function () {
-    var active = document.activeElement;
-    var on = warmTargets.some(function (el) {
-      return el.matches(":hover") || el === active || (active && el.contains(active));
-    });
-    root.classList.toggle("is-logo-warm", on);
-  };
-  var warmOn = function () { syncWarm(); };
-  var warmOff = function () { requestAnimationFrame(syncWarm); };
-  var warmTargets = [];
-  document.querySelectorAll(".headline .hl-warm").forEach(function (el) {
-    if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "0");
-    warmTargets.push(el);
-  });
-  document.querySelectorAll("a.btn, button.btn").forEach(function (el) {
-    var label = (el.textContent || "").replace(/\s+/g, " ").trim();
-    if (warmLabel.test(label)) warmTargets.push(el);
-  });
-  warmTargets.forEach(function (el) {
-    el.addEventListener("mouseenter", warmOn);
-    el.addEventListener("mouseleave", warmOff);
-    el.addEventListener("focusin", warmOn);
-    el.addEventListener("focusout", warmOff);
-  });
 })();

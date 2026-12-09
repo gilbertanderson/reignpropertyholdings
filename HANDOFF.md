@@ -405,8 +405,9 @@ before anything replaces the current pages. Nothing outside `public/v2/` and
   with a favicon that flips for dark mode and PNG icons at 32/180/192/512.
   Hover/focus on headline "home", Browse homes, the featured home, or a property
   card also blues the header mark's R and "Reign" and turns the hero 3D logo
-  (`html.is-logo-blue`); New Orleans and apply/book CTAs still warm the logos
-  (`html.is-logo-warm`).
+  (`html.is-logo-blue`); New Orleans / How applying works / Book / See the home
+  warm the logos instead (`html.is-logo-warm`) and suppress the blue turn even
+  when those CTAs sit inside a blue target.
 - Layout on the gilbertanderson.com design system: display headline with accent
   and warm words, mono kickers, hairlines instead of shadows, ink primary buttons.
 - Flow is renter-first: header Apply button and Resident login on every page, a
