@@ -19,3 +19,21 @@ jobs:
       # No install step: both suites are dependency-free ESM run straight by
       # node, so there is no lockfile to restore or cache.
       - run: npm test
+      # design2code: Reign's public/v2/css/theme.css must match design-sync/tokens.json.
+      - run: npm run design2code:check
+
+  storybook:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: storybook
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: storybook/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm run design2code:check
+      - run: npm run build-storybook
