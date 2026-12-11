@@ -51,7 +51,7 @@ const local = !process.env.E2E_BASE;
 const { server, base } = local ? await serve() : { server: null, base: process.env.E2E_BASE.replace(/\/$/, '') };
 const launch = { ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {}), args: ['--no-sandbox'] };
 const browser = await playwright.chromium.launch(launch);
-const PAGES = ['/', '/properties.html', '/apply.html', '/about.html', '/contact.html', '/property-1332-tricou-st.html'];
+const PAGES = ['/', '/properties.html', '/apply.html', '/about.html', '/contact.html', '/property-1332-tricou-st.html', '/v3/', '/v3/properties.html', '/v3/about.html'];
 
 for (const path of PAGES) {
   const ctx = await browser.newContext({ viewport: { width: 320, height: 700 } });
@@ -72,6 +72,40 @@ for (const path of PAGES) {
   });
   t(`${path}: brand link label contains its visible text`, !!brand && brand.label.includes(brand.visible), brand ? `"${brand.label}" vs "${brand.visible}"` : 'no brand link');
   await ctx2.close();
+}
+
+// Primary buttons: hovering each one turns it the accent blue, and the label keeps 4.5:1.
+const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+const HOVER = { light: { bg: '#0B63CE', fg: '#FFFFFF' }, dark: { bg: '#6CB2FF', fg: '#0E1020' } };
+for (const scheme of ['light', 'dark']) {
+  for (const path of ['/', '/properties.html', '/about.html', '/contact.html', '/apply.html', '/property-1332-tricou-st.html', '/v3/', '/v3/properties.html']) {
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, colorScheme: scheme });
+    const page = await ctx.newPage();
+    await page.goto(base + path, { waitUntil: 'load' });
+    await page.waitForTimeout(800);
+    const btns = page.locator('.btn-primary');
+    const n = await btns.count();
+    let checked = 0;
+    for (let i = 0; i < n; i++) {
+      const b = btns.nth(i);
+      if (!(await b.isVisible())) continue;
+      await b.scrollIntoViewIfNeeded();
+      await page.mouse.move(0, 0);
+      await page.waitForTimeout(250);
+      await b.hover();
+      await page.waitForTimeout(400);
+      const c = await b.evaluate((e) => { const s = getComputedStyle(e); return { bg: s.backgroundColor, fg: s.color, h: e.getBoundingClientRect().height }; });
+      const want = HOVER[scheme];
+      const label = (await b.innerText()).trim();
+      t(`${path} (${scheme}): "${label}" turns accent blue on hover`, c.bg === `rgb(${hex(want.bg).join(', ')})` && c.fg === `rgb(${hex(want.fg).join(', ')})`, `${c.bg} / ${c.fg}`);
+      const ratio = contrast(parse(c.fg), parse(c.bg));
+      t(`${path} (${scheme}): "${label}" hover label contrast is at least 4.5:1`, ratio >= 4.5, `${ratio.toFixed(2)}:1`);
+      t(`${path} (${scheme}): "${label}" is at least 44px tall`, c.h >= 44, `${c.h}px`);
+      checked++;
+    }
+    t(`${path} (${scheme}): found primary buttons`, checked > 0, `${checked}`);
+    await ctx.close();
+  }
 }
 
 // Booked days. Stub the availability feed so some days of the shown months are booked.

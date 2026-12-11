@@ -35,7 +35,7 @@ for (const [mode, b] of [['light', light], ['dark', dark]]) {
 }
 
 // Brand link: the accessible name must contain the visible text (WCAG 2.5.3).
-const pages = readdirSync(pub).filter((f) => f.endsWith('.html'));
+const pages = [...readdirSync(pub).filter((f) => f.endsWith('.html')), ...readdirSync(join(pub, 'v3')).filter((f) => f.endsWith('.html')).map((f) => `v3/${f}`)];
 let checked = 0;
 for (const f of pages) {
   const html = readFileSync(join(pub, f), 'utf8');
@@ -46,7 +46,7 @@ for (const f of pages) {
   const label = m[1].replace(/\s+/g, ' ').trim().toLowerCase();
   t(`${f}: brand link label "${m[1]}" contains its visible text "${visible}"`, label.includes(visible));
 }
-t('found the brand link on the pages', checked >= 9, `${checked} pages`);
+t('found the brand link on the pages', checked >= 17, `${checked} pages`);
 
 // design2code output is shipped and loaded before base.css on every root page.
 const theme = readFileSync(join(pub, 'v2', 'css', 'theme.css'), 'utf8');
@@ -59,6 +59,12 @@ for (const f of pages) {
 // Its palette agrees with Reign's own variables.
 t('theme.css primary matches --blue-600', theme.includes(`--color-primary-main: ${val(light, '--blue-600')};`));
 t('theme.css text matches --ink-900', theme.includes(`--color-text-primary: ${val(light, '--ink-900')};`));
+
+// Primary buttons: hover and keyboard focus turn the accent blue from the shared token.
+const v2 = readFileSync(join(pub, 'v2', 'css', 'v2.css'), 'utf8');
+const hoverRule = /\.v2 \.btn-primary:hover,\s*\.v2 \.btn-primary:focus-visible\s*\{([^}]*)\}/.exec(v2)?.[1] ?? '';
+t('primary button hover and focus-visible use --color-primary-hover', /background:\s*var\(--color-primary-hover/.test(hoverRule));
+t('primary button hover label uses --color-primary-hover-contrast', /color:\s*var\(--color-primary-hover-contrast/.test(hoverRule));
 
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
