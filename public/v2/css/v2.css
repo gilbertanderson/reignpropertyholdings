@@ -658,3 +658,13 @@ html.is-logo-warm .logo3d-layer .logo3d-r { animation: none; }
   :root:not([data-theme="light"]) .v2 .site-footer .theme-flip-sun { color: #8A8B86; }
   :root:not([data-theme="light"]) .v2 .site-footer .theme-flip-moon { color: #111214; }
 }
+
+/* Narrowest phones (320px): the header's theme switch, Apply button and menu button plus the
+   brand were 5px wider than the screen. Tighter gaps and Apply padding bring it inside, and the
+   menu button keeps a 44px target by trading its side padding for a fixed size (WCAG 1.4.10, 2.5.8). */
+@media (max-width: 380px) {
+  .v2 .site-header .nav-cta { gap: 4px; }
+  .v2 .nav-cta .btn-primary { padding: 0 12px; }
+  .v2 .site-header .nav-toggle { padding: 0; width: 44px; min-height: 44px; display: inline-grid; place-content: center; }
+  .v2 .site-header .brand { gap: 8px; }
+}
