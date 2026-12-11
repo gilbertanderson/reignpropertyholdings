@@ -14,7 +14,9 @@ import { extname, join, normalize } from 'node:path';
 const require = createRequire(import.meta.url);
 let playwright;
 try { playwright = require('playwright'); } catch {
-  playwright = createRequire('/usr/lib/node_modules/')('playwright');
+  try { playwright = require('playwright-core'); } catch {
+    playwright = createRequire('/usr/lib/node_modules/')('playwright');
+  }
 }
 
 const PUBLIC = join(import.meta.dirname, '..', '..', 'public');
@@ -47,7 +49,7 @@ const t = (name, cond, detail = '') => {
 
 const local = !process.env.E2E_BASE;
 const { server, base } = local ? await serve() : { server: null, base: process.env.E2E_BASE.replace(/\/$/, '') };
-const browser = await playwright.chromium.launch();
+const browser = await playwright.chromium.launch({ ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {}), args: ['--no-sandbox'] });
 
 const SITES = [
   { name: 'root', prefix: '/', toggle: true },
