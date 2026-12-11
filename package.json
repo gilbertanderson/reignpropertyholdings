@@ -10,7 +10,9 @@
     "cf:preview": "npm run build && wrangler versions upload",
     "cf:deploy": "npm run build && wrangler deploy",
     "e2e": "node test/e2e/header.e2e.mjs",
-    "e2e:a11y": "node test/e2e/a11y.e2e.mjs"
+    "e2e:a11y": "node test/e2e/a11y.e2e.mjs",
+    "design2code": "node design-sync/sync.mjs reign",
+    "design2code:check": "node design-sync/sync.mjs reign --check"
   },
   "devDependencies": {
     "wrangler": "^4.127.1"
